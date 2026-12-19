@@ -1,473 +1,598 @@
-import io
-import json
-import time
-import zipfile
-import datetime
-import xml.etree.ElementTree as ET
-import requests
-import pandas as pd
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "*/*",
-    "Accept-Language": "en-US,en;q=0.9",
-}
-
-MAX_DAYS_TO_EXPIRY = 31
-
-# Split host and path so URLs never get truncated
-KITE_INSTRUMENTS_URL = "https://" + "api.kite.trade" + "/instruments"
-NSE_HOME_URL = "https://" + "www.nseindia.com"
-NSE_ARCHIVE_HOST = "https://" + "nseindia.com"
-BSE_HOME_URL = "https://" + "bseindia.com"
-BSE_API_HOST = "https://" + "bseindia.com"
-MCX_HOME_URL = "https://" + "www.mcxindia.com"
-
-EMERGENCY_LOT_SIZES = {
-    ("NSE", "NIFTY"): 65,
-    ("NSE", "BANKNIFTY"): 30,
-    ("NSE", "FINNIFTY"): 60,
-    ("NSE", "MIDCPNIFTY"): 120,
-    ("BSE", "SENSEX"): 20,
-    ("BSE", "BANKEX"): 30,
-    ("MCX", "CRUDEOIL"): 100,
-    ("MCX", "NATURALGAS"): 1250,
-    ("MCX", "GOLDM"): 10,
-}
-
-
-def load_dynamic_lot_sizes():
-    exact_map = {}
-    symbol_map = {}
-
-    try:
-        r = requests.get(KITE_INSTRUMENTS_URL, headers=HEADERS, timeout=20)
-        if r.status_code == 200 and "instrument_token" in r.text[:200]:
-            df = pd.read_csv(io.StringIO(r.text))
-            df = df[df["exchange"].isin(["NFO", "BFO", "MCX"]) & df["instrument_type"].isin(["CE", "PE"])].copy()
-            ex_rename = {"NFO": "NSE", "BFO": "BSE", "MCX": "MCX"}
-            df["ui_ex"] = df["exchange"].map(ex_rename)
-            df["expiry_iso"] = pd.to_datetime(df["expiry"], errors="coerce").dt.strftime("%Y-%m-%d")
-
-            for _, row in df.dropna(subset=["expiry_iso", "lot_size"]).iterrows():
-                ui_ex = str(row["ui_ex"])
-                sym = str(row["name"]).strip().upper()
-                exp_iso = str(row["expiry_iso"])
-                lot = int(float(row["lot_size"]))
-                if lot > 0:
-                    exact_map[(ui_ex, sym, exp_iso)] = lot
-                    if (ui_ex, sym) not in symbol_map:
-                        symbol_map[(ui_ex, sym)] = lot
-    except Exception as e:
-        print(f"Master instruments lot size fetch warning: {e}")
-
-    try:
-        session = requests.Session()
-        session.headers.update({**HEADERS, "Referer": NSE_HOME_URL})
-        session.get(NSE_HOME_URL, timeout=10)
-        mktlots_url = NSE_ARCHIVE_HOST + "/content/fo/fo_mktlots.csv"
-        r_nse = session.get(mktlots_url, timeout=15)
-        if r_nse.status_code == 200 and "SYMBOL" in r_nse.text[:300].upper():
-            df_lots = pd.read_csv(io.StringIO(r_nse.text))
-            df_lots.columns = [c.strip() for c in df_lots.columns]
-            sym_col = next((c for c in df_lots.columns if "SYMBOL" in c.upper()), None)
-            if sym_col:
-                month_cols = [c for c in df_lots.columns if c != sym_col and "UNDERLYING" not in c.upper()]
-                for _, row in df_lots.iterrows():
-                    sym = str(row[sym_col]).strip().upper()
-                    for mc in month_cols:
-                        val = str(row[mc]).strip()
-                        if val.isdigit() and int(val) > 0:
-                            lot = int(val)
-                            symbol_map[("NSE", sym)] = lot
-                            try:
-                                dt_m = datetime.datetime.strptime(mc.strip(), "%b-%y")
-                                ym_prefix = dt_m.strftime("%Y-%m")
-                                for (ex_k, s_k, exp_k) in list(exact_map.keys()):
-                                    if ex_k == "NSE" and s_k == sym and exp_k.startswith(ym_prefix):
-                                        exact_map[(ex_k, s_k, exp_k)] = lot
-                            except Exception:
-                                pass
-    except Exception as e:
-        print(f"NSE fo_mktlots.csv warning: {e}")
-
-    return exact_map, symbol_map
-
-
-def resolve_lot_size(ui_exchange, symbol, expiry_iso, exact_map, symbol_map):
-    sym_u = symbol.upper()
-    if (ui_exchange, sym_u, expiry_iso) in exact_map:
-        return exact_map[(ui_exchange, sym_u, expiry_iso)]
-    if (ui_exchange, sym_u) in symbol_map:
-        return symbol_map[(ui_exchange, sym_u)]
-    return EMERGENCY_LOT_SIZES.get((ui_exchange, sym_u), 1)
-
-
-def classify_expiries(expiry_dates):
-    today = datetime.date.today()
-    sorted_dates = sorted(set(expiry_dates))
-    last_of_month = {}
-    for d in sorted_dates:
-        ym = (d.year, d.month)
-        if ym not in last_of_month or d > last_of_month[ym]:
-            last_of_month[ym] = d
-
-    valid_map = {}
-    for d in sorted_dates:
-        days_out = (d - today).days
-        if 0 <= days_out <= MAX_DAYS_TO_EXPIRY:
-            is_monthly = (d == last_of_month[(d.year, d.month)])
-            valid_map[d] = "MONTHLY" if is_monthly else "WEEKLY"
-    return valid_map
-
-
-def load_nse_span_and_elm():
-    session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": NSE_HOME_URL + "/all-reports-derivatives"})
-    try:
-        session.get(NSE_HOME_URL, timeout=10)
-    except Exception:
-        pass
-
-    span_lookup = {}
-    elm_lookup = {}
-
-    for days_back in range(5):
-        dt = datetime.datetime.now() - datetime.timedelta(days=days_back)
-        ymd = dt.strftime("%Y%m%d")
-        dmy = dt.strftime("%d%m%Y")
-
-        span_url = NSE_ARCHIVE_HOST + f"/archives/nsccl/span/nsccl.{ymd}.s.zip"
-        try:
-            r = session.get(span_url, timeout=20)
-            if r.status_code == 200:
-                with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
-                    spn_file = [f for f in zf.namelist() if f.endswith((".spn", ".xml"))][0]
-                    xml_bytes = zf.read(spn_file)
-
-                root = ET.fromstring(xml_bytes)
-                for oop in root.findall(".//oopPf"):
-                    sym = oop.findtext("pfCode", "").strip()
-                    for series in oop.findall(".//series"):
-                        exp = series.findtext("pe", "").strip()
-                        for opt in series.findall(".//opt"):
-                            strike = float(opt.findtext("k", "0"))
-                            otype = opt.findtext("o", "").strip()
-                            opt_type = "CE" if otype == "C" else "PE"
-                            scenarios = [float(a.text) for a in opt.findall("./ra/a") if a.text]
-                            if scenarios:
-                                span_lookup[(sym, exp, strike, opt_type)] = max(scenarios)
-
-                elm_url = NSE_ARCHIVE_HOST + f"/archives/nsccl/volt/ael_{dmy}.csv"
-                r_elm = session.get(elm_url, timeout=15)
-                if r_elm.status_code == 200:
-                    df_elm = pd.read_csv(io.StringIO(r_elm.text))
-                    df_elm.columns = [c.strip() for c in df_elm.columns]
-                    for _, row in df_elm.iterrows():
-                        sym = str(row.get("Symbol", "")).strip()
-                        tot_elm = float(row.get("Total ELM%", row.get("Normal ELM%", 2.0)))
-                        elm_lookup[sym] = tot_elm / 100.0
-                break
-        except Exception as e:
-            print(f"SPAN check ({ymd}) warning: {e}")
-
-    return span_lookup, elm_lookup
-
-
-def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
-    session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": NSE_HOME_URL + "/option-chain"})
-    session.get(NSE_HOME_URL, timeout=10)
-    time.sleep(1)
-
-    url = NSE_HOME_URL + f"/api/option-chain-indices?symbol={symbol}"
-    resp = session.get(url, timeout=15)
-    resp.raise_for_status()
-    data = resp.json()
-
-    records = data.get("records", {})
-    spot = float(records.get("underlyingValue", 0))
-    raw_expiries = records.get("expiryDates", [])
-    if not raw_expiries or not spot:
-        return []
-
-    parsed_map = {
-        raw_str: datetime.datetime.strptime(raw_str, "%d-%b-%Y").date()
-        for raw_str in raw_expiries
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTM Option Seller Margin & Yield Scanner (NSE • BSE • MCX • NCO)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
     }
-    valid_expiry_types = classify_expiries(list(parsed_map.values()))
-    today = datetime.date.today()
-    base_elm = elm_lookup.get(symbol, 0.02)
-
-    rows = []
-    for item in records.get("data", []):
-        raw_exp = item.get("expiryDate")
-        dt_exp = parsed_map.get(raw_exp)
-        if not dt_exp or dt_exp not in valid_expiry_types:
-            continue
-
-        exp_type = valid_expiry_types[dt_exp]
-        exp_ymd = dt_exp.strftime("%Y%m%d")
-        exp_iso = dt_exp.strftime("%Y-%m-%d")
-        lot_size = resolve_lot_size("NSE", symbol, exp_iso, exact_lots, symbol_lots)
-        effective_elm = base_elm + (0.02 if dt_exp == today else 0.0)
-        strike = float(item["strikePrice"])
-
-        for opt_type in ("CE", "PE"):
-            leg = item.get(opt_type)
-            if not leg:
-                continue
-            ltp = float(leg.get("lastPrice", 0))
-            vol = int(leg.get("totalTradedVolume", 0))
-            if ltp <= 0 or vol <= 0:
-                continue
-
-            otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-            if not (1.0 <= otm_pct <= 20.0):
-                continue
-
-            premium_per_lot = round(ltp * lot_size, 2)
-            scan_val = span_lookup.get((symbol, exp_ymd, strike, opt_type))
-
-            if span_lookup and scan_val is None:
-                rows.append({
-                    "exchange": "NSE",
-                    "symbol": symbol,
-                    "expiry": exp_iso,
-                    "expiryType": exp_type,
-                    "spot": spot,
-                    "strike": strike,
-                    "type": opt_type,
-                    "ltp": ltp,
-                    "volume": vol,
-                    "lotSize": lot_size,
-                    "otmPct": round(otm_pct, 2),
-                    "spanMargin": None,
-                    "exposureMargin": None,
-                    "totalMarginPerLot": None,
-                    "premiumPerLot": premium_per_lot,
-                    "roiPct": 0,
-                    "marginStatus": "FAILED",
-                    "marginError": "No SPAN data available for this strike",
-                })
-                continue
-
-            if scan_val is not None:
-                span_margin = max(0.0, (scan_val + ltp) * lot_size)
-                source = "NSE SPAN XML"
-            else:
-                otm_disc = max(0.50, 1.0 - otm_pct * 0.04)
-                span_margin = (spot * lot_size) * 0.105 * otm_disc
-                source = "NSE Calibrated"
-
-            exposure_margin = (spot * lot_size) * effective_elm
-            total_margin = round(span_margin + exposure_margin, 2)
-
-            rows.append({
-                "exchange": "NSE",
-                "symbol": symbol,
-                "expiry": exp_iso,
-                "expiryType": exp_type,
-                "spot": spot,
-                "strike": strike,
-                "type": opt_type,
-                "ltp": ltp,
-                "volume": vol,
-                "lotSize": lot_size,
-                "otmPct": round(otm_pct, 2),
-                "spanMargin": round(span_margin, 2),
-                "exposureMargin": round(exposure_margin, 2),
-                "totalMarginPerLot": total_margin,
-                "premiumPerLot": premium_per_lot,
-                "roiPct": round((premium_per_lot / total_margin) * 100, 2),
-                "marginStatus": "OK",
-                "marginSource": source,
-            })
-    return rows
-
-
-def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
-    session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": BSE_HOME_URL + "/markets/Derivatives/DeriReports/DeriOptionchain.html"})
-    session.get(BSE_HOME_URL, timeout=10)
-
-    exp_url = BSE_API_HOST + f"/BseIndiaAPI/api/ddlExpiry_New/w?ProductType=IO&scrip_cd={scrip_cd}"
-    exp_list = session.get(exp_url, timeout=15).json().get("Table1", [])
-    if not exp_list:
-        return []
-
-    parsed_map = {
-        e["ExpiryDate"]: datetime.datetime.strptime(e["ExpiryDate"], "%d %b %Y").date()
-        for e in exp_list
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1420px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { font-size: 1.4rem; margin: 0; }
+    .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
     }
-    valid_expiry_types = classify_expiries(list(parsed_map.values()))
-    today = datetime.date.today()
-    rows = []
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, button {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; border: none; }
+    button:hover { opacity: 0.92; }
+    .auto-notice {
+      display: none;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--amber);
+      color: #fde68a;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .top-pick {
+      background: linear-gradient(135deg, #064e3b, #1e293b);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .top-pick h2 { margin: 0 0 6px 0; font-size: 1.12rem; color: var(--green); }
+    .top-pick p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
+    .fallback-note {
+      margin-top: 8px !important;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border-left: 3px solid var(--amber);
+      color: #fde68a !important;
+      font-size: 0.85rem !important;
+    }
+    .stats-grid { display: flex; gap: 22px; flex-wrap: wrap; }
+    .stat-box span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .stat-box strong { font-size: 1.15rem; color: #fff; }
+    .table-wrap { overflow-x: auto; background: var(--card); border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.87rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.73rem; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
+    tr:hover { background: rgba(56, 189, 248, 0.06); }
+    tr.row-failed { background: rgba(248, 113, 113, 0.06); color: var(--muted); }
+    .pill-ce { color: #f87171; font-weight: 700; }
+    .pill-pe { color: #4ade80; font-weight: 700; }
+    .tag-exp {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: 4px;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .tag-monthly { background: #1d4ed8; color: #dbeafe; }
+    .highlight-profit { color: var(--green); font-weight: 700; }
+    .failed-badge { color: var(--amber); font-weight: 600; font-size: 0.8rem; }
+    .sub-muted { font-size: 0.76rem; color: var(--muted); display: block; }
+    .lot-edit {
+      width: 72px;
+      text-align: right;
+      padding: 4px 6px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      border-radius: 4px;
+    }
+    .lot-edit:focus { border-color: var(--accent); outline: none; }
+    .disclaimer { margin-top: 14px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>OTM Option Seller Margin & Yield Scanner</h1>
+      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (≤ 1 month expiry) by maximum return on fixed capital</small>
+    </div>
+    <span class="badge" id="dataModeBadge">LOADING DATA...</span>
+  </header>
 
-    for raw_exp, dt_exp in parsed_map.items():
-        if dt_exp not in valid_expiry_types:
-            continue
+  <div class="controls">
+    <div>
+      <label for="capitalInput">Available Margin (₹)</label>
+      <input type="number" id="capitalInput" value="300000" min="10000" step="10000" />
+    </div>
+    <div>
+      <label for="equityExchangeFilter">Equity Exchange</label>
+      <select id="equityExchangeFilter">
+        <option value="ALL_EQ" selected>All Exchanges</option>
+        <option value="NSE">NSE</option>
+        <option value="BSE">BSE</option>
+        <option value="NONE">NONE</option>
+      </select>
+    </div>
+    <div>
+      <label for="commodityExchangeFilter">Commodity Exchange</label>
+      <select id="commodityExchangeFilter">
+        <option value="ALL_COM" selected>All Exchanges</option>
+        <option value="MCX">MCX</option>
+        <option value="NCO">NCO</option>
+        <option value="NONE">NONE</option>
+      </select>
+    </div>
+    <div>
+      <label for="symbolFilter">Index / Underlying</label>
+      <select id="symbolFilter">
+        <option value="ALL">All Contracts</option>
+      </select>
+    </div>
+    <div>
+      <label for="expiryTypeFilter">Expiry Type (≤ 1 Mo)</label>
+      <select id="expiryTypeFilter">
+        <option value="WEEKLY" selected>Weekly</option>
+        <option value="MONTHLY">Monthly</option>
+      </select>
+    </div>
+    <div>
+      <label for="optionTypeFilter">Option Type</label>
+      <select id="optionTypeFilter">
+        <option value="BOTH" selected>CE + PE</option>
+        <option value="CE">CE</option>
+        <option value="PE">PE</option>
+      </select>
+    </div>
+    <div>
+      <label for="minVolumeInput">Min Traded Volume</label>
+      <input type="number" id="minVolumeInput" value="1" min="1" step="1" />
+    </div>
+    <div>
+      <label for="minOtmInput">Min OTM Distance (%)</label>
+      <input type="number" id="minOtmInput" value="5.0" min="0" max="30" step="0.5" />
+    </div>
+    <div style="display:flex; align-items:flex-end;">
+      <button id="recalcBtn">Calculate Best Strike</button>
+    </div>
+  </div>
 
-        exp_type = valid_expiry_types[dt_exp]
-        exp_iso = dt_exp.strftime("%Y-%m-%d")
-        lot_size = resolve_lot_size("BSE", symbol, exp_iso, exact_lots, symbol_lots)
-        effective_elm = 0.02 + (0.02 if dt_exp == today else 0.0)
+  <div class="auto-notice" id="autoNoticeBanner"></div>
 
-        oc_url = BSE_API_HOST + f"/BseIndiaAPI/api/DerivOptionChain_IV/w?Expiry={raw_exp}&scrip_cd={scrip_cd}&strprice=0"
-        table = session.get(oc_url, timeout=15).json().get("Table", [])
-        if not table:
-            continue
+  <div class="top-pick">
+    <div>
+      <h2 id="topPickTitle">N/A</h2>
+      <p id="topPickDesc">N/A</p>
+      <p class="fallback-note" id="marginFallbackNote" style="display:none;"></p>
+    </div>
+    <div class="stats-grid" id="topPickStats">
+      <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+    </div>
+  </div>
 
-        spot = float(str(table[0].get("UlaValue", "0")).replace(",", ""))
-        for item in table:
-            strike = float(str(item.get("Strike_Price", "0")).replace(",", ""))
-            for opt_type, prefix in (("CE", "C_"), ("PE", "P_")):
-                ltp = float(str(item.get(f"{prefix}Last_Trd_Price", "0")).replace(",", "") or 0)
-                vol = int(float(str(item.get(f"{prefix}Vol_Traded", "0")).replace(",", "") or 0))
-                if ltp <= 0 or vol <= 0 or spot <= 0:
-                    continue
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Exchange</th>
+          <th>Contract / Strike</th>
+          <th>Expiry Date</th>
+          <th>Spot</th>
+          <th>OTM %</th>
+          <th>LTP (₹)</th>
+          <th>Volume</th>
+          <th>Lot Size</th>
+          <th>SPAN + Exposure / Lot</th>
+          <th>Sellable Lots</th>
+          <th>Max Profit (₹)</th>
+          <th>ROI / Lot</th>
+        </tr>
+      </thead>
+      <tbody id="scannerBody">
+        <tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-                otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-                if not (1.0 <= otm_pct <= 20.0):
-                    continue
+  <div class="disclaimer">
+    * Only live contracts from <code>data.json</code> expiring within 1 month (≤ 31 calendar days) are shown. Strikes without valid margin calculations are excluded from suggested picks and step down to the next lower strike with calculable margin.
+  </div>
+</div>
 
-                otm_disc = max(0.50, 1.0 - otm_pct * 0.04)
-                span_margin = (spot * lot_size) * 0.106 * otm_disc
-                exposure_margin = (spot * lot_size) * effective_elm
-                total_margin = round(span_margin + exposure_margin, 2)
-                premium_per_lot = round(ltp * lot_size, 2)
+<script>
+  let activeContracts = [];
 
-                rows.append({
-                    "exchange": "BSE",
-                    "symbol": symbol,
-                    "expiry": exp_iso,
-                    "expiryType": exp_type,
-                    "spot": spot,
-                    "strike": strike,
-                    "type": opt_type,
-                    "ltp": ltp,
-                    "volume": vol,
-                    "lotSize": lot_size,
-                    "otmPct": round(otm_pct, 2),
-                    "spanMargin": round(span_margin, 2),
-                    "exposureMargin": round(exposure_margin, 2),
-                    "totalMarginPerLot": total_margin,
-                    "premiumPerLot": premium_per_lot,
-                    "roiPct": round((premium_per_lot / total_margin) * 100, 2),
-                    "marginStatus": "OK",
-                    "marginSource": "BSE Calibrated",
-                })
-    return rows
+  function formatINR(num) {
+    return "₹" + Math.round(num).toLocaleString("en-IN");
+  }
 
+  function contractLabel(c) {
+    return `${c.exchange} ${c.symbol} ${c.strike} ${c.type}`;
+  }
 
-def fetch_mcx_chain(commodity, exact_lots, symbol_lots, base_span_pct=0.165, elm_pct=0.03):
-    session = requests.Session()
-    session.headers.update({
-        **HEADERS,
-        "Content-Type": "application/json; charset=utf-8",
-        "Referer": MCX_HOME_URL + "/market-data/option-chain",
-    })
-    session.get(MCX_HOME_URL + "/market-data/option-chain", timeout=10)
+  function isWithinOneMonth(expiryStr) {
+    if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const expDate = new Date(expiryStr + "T00:00:00");
+    const diffDays = (expDate - today) / (1000 * 60 * 60 * 24);
+    return diffDays >= 0 && diffDays <= 31;
+  }
 
-    url = MCX_HOME_URL + "/backpage.aspx/GetOptionChain"
-    resp = session.post(url, json={"Commodity": commodity, "Expiry": ""}, timeout=15)
-    resp.raise_for_status()
-    records = resp.json().get("d", {}).get("Data", [])
-    if not records:
-        return []
+  function getAllowedExchanges() {
+    const eqVal = document.getElementById("equityExchangeFilter").value;
+    const comVal = document.getElementById("commodityExchangeFilter").value;
+    const allowed = new Set();
 
-    spot = float(records[0].get("UnderlyingValue", 0))
-    raw_expiries = {r.get("ExpiryDate", "") for r in records if r.get("ExpiryDate")}
-    parsed_map = {raw: datetime.datetime.strptime(raw, "%d%b%Y").date() for raw in raw_expiries}
-    valid_expiry_types = classify_expiries(list(parsed_map.values()))
-
-    rows = []
-    for item in records:
-        raw_exp = item.get("ExpiryDate", "")
-        dt_exp = parsed_map.get(raw_exp)
-        if not dt_exp or dt_exp not in valid_expiry_types:
-            continue
-
-        exp_type = valid_expiry_types[dt_exp]
-        exp_iso = dt_exp.strftime("%Y-%m-%d")
-        lot_size = resolve_lot_size("MCX", commodity, exp_iso, exact_lots, symbol_lots)
-        strike = float(item.get("StrikePrice", 0))
-
-        for opt_type, prefix in (("CE", "CE_"), ("PE", "PE_")):
-            ltp = float(item.get(f"{prefix}LTP", 0) or 0)
-            vol = int(item.get(f"{prefix}Volume", 0) or 0)
-            if ltp <= 0 or vol <= 0 or spot <= 0:
-                continue
-
-            otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-            if not (1.0 <= otm_pct <= 22.0):
-                continue
-
-            otm_disc = max(0.50, 1.0 - otm_pct * 0.035)
-            span_margin = (spot * lot_size) * base_span_pct * otm_disc
-            exposure_margin = (spot * lot_size) * elm_pct
-            total_margin = round(span_margin + exposure_margin, 2)
-            premium_per_lot = round(ltp * lot_size, 2)
-
-            rows.append({
-                "exchange": "MCX",
-                "symbol": commodity,
-                "expiry": exp_iso,
-                "expiryType": exp_type,
-                "spot": spot,
-                "strike": strike,
-                "type": opt_type,
-                "ltp": ltp,
-                "volume": vol,
-                "lotSize": lot_size,
-                "otmPct": round(otm_pct, 2),
-                "spanMargin": round(span_margin, 2),
-                "exposureMargin": round(exposure_margin, 2),
-                "totalMarginPerLot": total_margin,
-                "premiumPerLot": premium_per_lot,
-                "roiPct": round((premium_per_lot / total_margin) * 100, 2),
-                "marginStatus": "OK",
-                "marginSource": "MCX Calibrated",
-            })
-    return rows
-
-
-if __name__ == "__main__":
-    exact_lots, symbol_lots = load_dynamic_lot_sizes()
-    print(f"Loaded {len(exact_lots)} exact expiry lot sizes across exchanges.")
-    span_map, elm_map = load_nse_span_and_elm()
-    all_contracts = []
-
-    for sym in ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"]:
-        try:
-            all_contracts.extend(fetch_nse_chain(sym, exact_lots, symbol_lots, span_map, elm_map))
-        except Exception as e:
-            print(f"NSE {sym} error: {e}")
-
-    for scrip_cd, sym in [("1", "SENSEX"), ("12", "BANKEX")]:
-        try:
-            all_contracts.extend(fetch_bse_chain(scrip_cd, sym, exact_lots, symbol_lots))
-        except Exception as e:
-            print(f"BSE {sym} error: {e}")
-
-    for comm, sp_pct, el_pct in [
-        ("CRUDEOIL", 0.165, 0.03),
-        ("NATURALGAS", 0.210, 0.035),
-        ("GOLDM", 0.095, 0.025),
-    ]:
-        try:
-            all_contracts.extend(fetch_mcx_chain(comm, exact_lots, symbol_lots, sp_pct, el_pct))
-        except Exception as e:
-            print(f"MCX {comm} error: {e}")
-
-    all_contracts.sort(key=lambda x: x["premiumPerLot"], reverse=True)
-
-    payload = {
-        "updated_at_ist": (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %H:%M:%S IST"),
-        "count": len(all_contracts),
-        "contracts": all_contracts,
+    if (eqVal === "ALL_EQ") {
+      allowed.add("NSE");
+      allowed.add("BSE");
+    } else if (eqVal !== "NONE") {
+      allowed.add(eqVal);
     }
 
-    with open("data.json", "w") as f:
-        json.dump(payload, f, indent=2)
-    print(f"Saved {len(all_contracts)} OTM contracts with dynamic lot sizes to data.json")
+    if (comVal === "ALL_COM") {
+      allowed.add("MCX");
+      allowed.add("NCO");
+    } else if (comVal !== "NONE") {
+      allowed.add(comVal);
+    }
+
+    return allowed;
+  }
+
+  function showAutoNotice(msg) {
+    const banner = document.getElementById("autoNoticeBanner");
+    if (!msg) {
+      banner.style.display = "none";
+      banner.textContent = "";
+    } else {
+      banner.style.display = "block";
+      banner.textContent = msg;
+    }
+  }
+
+  function populateSymbolDropdown() {
+    const allowedEx = getAllowedExchanges();
+    const symbolSelect = document.getElementById("symbolFilter");
+    const currentVal = symbolSelect.value;
+
+    const symbols = [...new Set(
+      activeContracts
+        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry))
+        .map(c => c.symbol)
+    )];
+
+    symbolSelect.innerHTML = `<option value="ALL">All Contracts</option>` +
+      symbols.map(s => `<option value="${s}">${s}</option>`).join("");
+
+    if (symbols.includes(currentVal)) {
+      symbolSelect.value = currentVal;
+    } else {
+      symbolSelect.value = "ALL";
+    }
+  }
+
+  function syncDependentFilters(changedControlId) {
+    let noticeMessages = [];
+    const eqSelect = document.getElementById("equityExchangeFilter");
+    const comSelect = document.getElementById("commodityExchangeFilter");
+    const symSelect = document.getElementById("symbolFilter");
+    const expSelect = document.getElementById("expiryTypeFilter");
+
+    if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
+      if (changedControlId === "equityExchangeFilter") {
+        comSelect.value = "ALL_COM";
+        noticeMessages.push("Auto-selected All Exchanges for Commodity because Equity was set to NONE.");
+      } else {
+        eqSelect.value = "ALL_EQ";
+        noticeMessages.push("Auto-selected All Exchanges for Equity because Commodity was set to NONE.");
+      }
+    }
+
+    populateSymbolDropdown();
+
+    const allowedEx = getAllowedExchanges();
+    const selectedSym = symSelect.value;
+
+    if (changedControlId !== "expiryTypeFilter") {
+      expSelect.value = "WEEKLY";
+    }
+
+    const selectedExp = expSelect.value;
+
+    const matchingScope = activeContracts.filter(c =>
+      isWithinOneMonth(c.expiry) &&
+      allowedEx.has(c.exchange) &&
+      (selectedSym === "ALL" || c.symbol === selectedSym)
+    );
+
+    if (matchingScope.length > 0) {
+      const hasSelectedExpiry = matchingScope.some(c => (c.expiryType || "MONTHLY") === selectedExp);
+      if (!hasSelectedExpiry) {
+        const hasMonthly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "MONTHLY");
+        const hasWeekly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "WEEKLY");
+
+        const targetLabel = selectedSym !== "ALL" ? selectedSym : "selected exchange";
+        if (selectedExp === "WEEKLY" && hasMonthly) {
+          expSelect.value = "MONTHLY";
+          noticeMessages.push(`Auto-switched Expiry Type to Monthly because ${targetLabel} does not have Weekly expiries.`);
+        } else if (selectedExp === "MONTHLY" && hasWeekly) {
+          expSelect.value = "WEEKLY";
+          noticeMessages.push(`Auto-switched Expiry Type to Weekly because ${targetLabel} only has Weekly expiries available.`);
+        }
+      }
+    }
+
+    showAutoNotice(noticeMessages.join(" "));
+  }
+
+  function bindLotSizeEditors(evaluatedList) {
+    document.querySelectorAll(".lot-edit").forEach(inp => {
+      inp.addEventListener("change", (e) => {
+        const idx = parseInt(e.target.dataset.idx, 10);
+        const newLot = parseInt(e.target.value, 10);
+        const target = evaluatedList[idx];
+        if (!target || !newLot || newLot <= 0) return;
+
+        const ratio = newLot / target.lotSize;
+        const orig = activeContracts.find(c =>
+          c.exchange === target.exchange &&
+          c.symbol === target.symbol &&
+          c.expiry === target.expiry &&
+          c.strike === target.strike &&
+          c.type === target.type
+        );
+        if (orig) {
+          orig.lotSize = newLot;
+          if (orig.spanMargin) orig.spanMargin = Math.round(orig.spanMargin * ratio);
+          if (orig.exposureMargin) orig.exposureMargin = Math.round(orig.exposureMargin * ratio);
+          if (orig.totalMarginPerLot) orig.totalMarginPerLot = Math.round(orig.totalMarginPerLot * ratio);
+        }
+        renderScanner();
+      });
+    });
+  }
+
+  function renderNAState(message) {
+    document.getElementById("scannerBody").innerHTML =
+      `<tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
+    document.getElementById("topPickTitle").textContent = "N/A";
+    document.getElementById("topPickDesc").textContent = message || "N/A";
+    document.getElementById("marginFallbackNote").style.display = "none";
+    document.getElementById("topPickStats").innerHTML = `
+      <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+    `;
+  }
+
+  function renderScanner() {
+    if (!activeContracts || activeContracts.length === 0) {
+      renderNAState("N/A — No live market data loaded yet.");
+      return;
+    }
+
+    const capital = parseFloat(document.getElementById("capitalInput").value) || 0;
+    const allowedEx = getAllowedExchanges();
+    const symFilter = document.getElementById("symbolFilter").value;
+    const expTypeFilter = document.getElementById("expiryTypeFilter").value;
+    const typeFilter = document.getElementById("optionTypeFilter").value;
+    const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 1;
+    const minOtm = parseFloat(document.getElementById("minOtmInput").value) || 0;
+
+    const validEvaluated = [];
+    const failedCandidates = [];
+
+    for (const c of activeContracts) {
+      if (!isWithinOneMonth(c.expiry)) continue;
+      if (!allowedEx.has(c.exchange)) continue;
+      if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
+      if ((c.expiryType || "MONTHLY") !== expTypeFilter) continue;
+      if (typeFilter !== "BOTH" && c.type !== typeFilter) continue;
+      if (c.volume < minVol) continue;
+      if (c.otmPct < minOtm) continue;
+
+      const premiumPerLot = c.ltp * c.lotSize;
+      const marginPerLot = c.totalMarginPerLot;
+      const isFailed = c.marginStatus === "FAILED" || !marginPerLot || marginPerLot <= 0;
+
+      if (isFailed) {
+        failedCandidates.push({
+          ...c,
+          expiryType: c.expiryType || "MONTHLY",
+          premiumPerLot,
+          isFailed: true
+        });
+        continue;
+      }
+
+      const sellableLots = Math.floor(capital / marginPerLot);
+      const totalMaxProfit = sellableLots * premiumPerLot;
+      const roiPct = (premiumPerLot / marginPerLot) * 100;
+
+      validEvaluated.push({
+        ...c,
+        expiryType: c.expiryType || "MONTHLY",
+        premiumPerLot,
+        sellableLots,
+        totalMaxProfit,
+        roiPct,
+        isFailed: false
+      });
+    }
+
+    validEvaluated.sort((a, b) => b.totalMaxProfit - a.totalMaxProfit || b.roiPct - a.roiPct);
+    failedCandidates.sort((a, b) => b.premiumPerLot - a.premiumPerLot);
+
+    for (const fc of failedCandidates) {
+      const sameSymbolFallback = validEvaluated.find(v =>
+        v.exchange === fc.exchange &&
+        v.symbol === fc.symbol &&
+        v.type === fc.type &&
+        (fc.type === "PE" ? v.strike < fc.strike : v.strike > fc.strike)
+      ) || validEvaluated.find(v => v.exchange === fc.exchange && v.symbol === fc.symbol) || validEvaluated[0];
+
+      fc.fallbackUsed = sameSymbolFallback || null;
+    }
+
+    const tbody = document.getElementById("scannerBody");
+    const fallbackNoteEl = document.getElementById("marginFallbackNote");
+
+    if (validEvaluated.length === 0) {
+      const msg = failedCandidates.length > 0
+        ? `N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} and no lower strike had valid margin data.`
+        : "N/A — No matching contracts found for current filters.";
+      renderNAState(msg);
+      return;
+    }
+
+    const best = validEvaluated[0];
+    const spotFormatted = best.spot.toLocaleString("en-IN");
+
+    document.getElementById("topPickTitle").textContent =
+      best.sellableLots > 0
+        ? `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`
+        : `Highest Yield Strike (Needs More Capital): ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`;
+
+    document.getElementById("topPickDesc").textContent =
+      best.sellableLots > 0
+        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM (${best.volume.toLocaleString("en-IN")} volume).`
+        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
+
+    const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
+    if (skippedTop) {
+      fallbackNoteEl.style.display = "block";
+      fallbackNoteEl.innerHTML = `No margin data available for <strong>${contractLabel(skippedTop)}</strong> (LTP ₹${skippedTop.ltp.toFixed(2)}, ${skippedTop.otmPct.toFixed(2)}% OTM) — used <strong>${contractLabel(best)}</strong> instead.`;
+    } else {
+      fallbackNoteEl.style.display = "none";
+      fallbackNoteEl.textContent = "";
+    }
+
+    document.getElementById("topPickStats").innerHTML = `
+      <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>
+      <div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
+    `;
+
+    const allRowsHtml = validEvaluated.map((row, idx) => `
+      <tr>
+        <td><strong>${row.exchange}</strong></td>
+        <td>
+          <strong>${row.symbol} ${row.strike}</strong>
+          <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span>
+        </td>
+        <td>
+          <strong>${row.expiry}</strong>
+          <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span>
+        </td>
+        <td>${row.spot.toLocaleString("en-IN")}</td>
+        <td>${row.otmPct.toFixed(2)}%</td>
+        <td>₹${row.ltp.toFixed(2)}</td>
+        <td>${row.volume.toLocaleString("en-IN")}</td>
+        <td>
+          <input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" />
+        </td>
+        <td>
+          <strong>${formatINR(row.totalMarginPerLot)}</strong>
+          <span class="sub-muted">SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}</span>
+        </td>
+        <td><strong>${row.sellableLots}</strong></td>
+        <td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td>
+        <td>${row.roiPct.toFixed(2)}%</td>
+      </tr>
+    `).join("") + failedCandidates.map(row => `
+      <tr class="row-failed">
+        <td><strong>${row.exchange}</strong></td>
+        <td>
+          <strong>${row.symbol} ${row.strike}</strong>
+          <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span>
+        </td>
+        <td>
+          <strong>${row.expiry}</strong>
+          <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span>
+        </td>
+        <td>${row.spot.toLocaleString("en-IN")}</td>
+        <td>${row.otmPct.toFixed(2)}%</td>
+        <td>₹${row.ltp.toFixed(2)}</td>
+        <td>${row.volume.toLocaleString("en-IN")}</td>
+        <td>${row.lotSize}</td>
+        <td>N/A</td>
+        <td>N/A</td>
+        <td>N/A</td>
+        <td style="text-align:left;">
+          <span class="failed-badge">No data available for ${contractLabel(row)} — used ${row.fallbackUsed ? contractLabel(row.fallbackUsed) : "N/A"}</span>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.innerHTML = allRowsHtml;
+    bindLotSizeEditors(validEvaluated);
+  }
+
+  async function initData() {
+    const badge = document.getElementById("dataModeBadge");
+    try {
+      const res = await fetch("./data.json?t=" + Date.now());
+      if (!res.ok) throw new Error("data.json not available");
+      const payload = await res.json();
+      if (payload.contracts && payload.contracts.length > 0) {
+        activeContracts = payload.contracts;
+        badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
+        badge.style.background = "#15803d";
+      } else {
+        throw new Error("No contracts in data.json");
+      }
+    } catch (err) {
+      activeContracts = [];
+      badge.textContent = "DATA: N/A";
+      badge.style.background = "#475569";
+    }
+    syncDependentFilters("init");
+    renderScanner();
+  }
+
+  ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => {
+      syncDependentFilters(id);
+      renderScanner();
+    });
+  });
+
+  document.getElementById("optionTypeFilter").addEventListener("change", renderScanner);
+  document.getElementById("capitalInput").addEventListener("input", renderScanner);
+  document.getElementById("recalcBtn").addEventListener("click", renderScanner);
+
+  initData();
+</script>
+</body>
+</html>
