@@ -23,26 +23,58 @@
     .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
       background: var(--card);
-      padding: 16px;
+      padding: 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
+      align-items: end;
     }
-    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
+    .controls > div {
+      min-width: 0;
+    }
+    label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     input, select, button {
       width: 100%;
-      padding: 9px 10px;
+      min-width: 0;
+      padding: 8px 6px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.8rem;
     }
-    button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; border: none; }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     button:hover { opacity: 0.92; }
+    @media (max-width: 1024px) {
+      .controls {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
     .auto-notice {
       display: none;
       background: rgba(245, 158, 11, 0.14);
@@ -61,24 +93,25 @@
       padding: 16px 20px;
       margin-bottom: 20px;
       display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pick-row {
+      display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
     }
-    .top-pick h2 { margin: 0 0 6px 0; font-size: 1.12rem; color: var(--green); }
-    .top-pick p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
-    .last-pe-note {
-      margin-top: 10px !important;
-      padding: 7px 11px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      border-left: 3px solid var(--accent);
-      color: #e0f2fe !important;
-      font-size: 0.88rem !important;
+    .pick-row.secondary-pick {
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
+    .top-pick h2 { margin: 0 0 6px 0; font-size: 1.12rem; color: var(--green); }
+    .secondary-pick h2 { color: var(--accent); }
+    .top-pick p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
     .fallback-note {
-      margin-top: 8px !important;
+      margin-top: 4px !important;
       padding: 6px 10px;
       border-radius: 6px;
       background: rgba(245, 158, 11, 0.18);
@@ -146,11 +179,11 @@
 
   <div class="controls">
     <div>
-      <label for="capitalInput">Available Margin (₹)</label>
+      <label for="capitalInput" title="Available Margin (₹)">Margin (₹)</label>
       <input type="number" id="capitalInput" value="2000000" min="10000" step="10000" />
     </div>
     <div>
-      <label for="equityExchangeFilter">Equity Exchange</label>
+      <label for="equityExchangeFilter" title="Equity Exchange">Equity Exch</label>
       <select id="equityExchangeFilter">
         <option value="ALL_EQ" selected>Exchanges</option>
         <option value="NSE">NSE</option>
@@ -159,7 +192,7 @@
       </select>
     </div>
     <div>
-      <label for="commodityExchangeFilter">Commodity Exchange</label>
+      <label for="commodityExchangeFilter" title="Commodity Exchange">Commodity Exch</label>
       <select id="commodityExchangeFilter">
         <option value="ALL_COM" selected>Exchanges</option>
         <option value="MCX">MCX</option>
@@ -168,26 +201,26 @@
       </select>
     </div>
     <div>
-      <label for="symbolFilter">Index / Underlying</label>
+      <label for="symbolFilter" title="Index / Underlying">Underlying</label>
       <select id="symbolFilter">
         <option value="ALL">Contracts</option>
       </select>
     </div>
     <div>
-      <label for="expiryTypeFilter">Expiry Type (≤ 1 Mo)</label>
+      <label for="expiryTypeFilter" title="Expiry Type (≤ 1 Mo)">Expiry Type</label>
       <select id="expiryTypeFilter">
         <option value="WEEKLY" selected>Weekly</option>
         <option value="MONTHLY">Monthly</option>
       </select>
     </div>
     <div>
-      <label for="expiryDateFilter">Expiry Date</label>
+      <label for="expiryDateFilter" title="Expiry Date">Expiry Date</label>
       <select id="expiryDateFilter">
         <option value="NONE">N/A</option>
       </select>
     </div>
     <div>
-      <label for="optionTypeFilter">Option Type</label>
+      <label for="optionTypeFilter" title="Option Type">Option Type</label>
       <select id="optionTypeFilter">
         <option value="CE" selected>CE</option>
         <option value="PE">PE</option>
@@ -195,32 +228,42 @@
       </select>
     </div>
     <div>
-      <label for="minVolumeInput">Min Traded Volume</label>
+      <label for="minVolumeInput" title="Min Traded Volume">Min Volume</label>
       <input type="number" id="minVolumeInput" value="1" min="0" step="1" />
     </div>
     <div>
-      <label for="minOtmInput">OTM %</label>
+      <label for="minOtmInput" title="OTM %">OTM %</label>
       <input type="number" id="minOtmInput" value="5.0" min="0" max="30" step="0.5" />
     </div>
-    <div style="display:flex; align-items:flex-end;">
-      <button id="recalcBtn">Calculate Best Strike</button>
+    <div>
+      <button id="recalcBtn" title="Calculate Best Strike">Calculate</button>
     </div>
   </div>
 
   <div class="auto-notice" id="autoNoticeBanner"></div>
 
   <div class="top-pick">
-    <div>
-      <h2 id="topPickTitle">N/A</h2>
-      <p id="topPickDesc">N/A</p>
-      <p class="last-pe-note" id="lastLiquidPeNote" style="display:none;"></p>
-      <p class="fallback-note" id="marginFallbackNote" style="display:none;"></p>
+    <div class="pick-row">
+      <div>
+        <h2 id="topPickTitle">N/A</h2>
+        <p id="topPickDesc">N/A</p>
+      </div>
+      <div class="stats-grid" id="topPickStats">
+        <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
+        <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
+        <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+      </div>
     </div>
-    <div class="stats-grid" id="topPickStats">
-      <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
-      <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
-      <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+
+    <div class="pick-row secondary-pick" id="lastLiquidPeRow" style="display:none;">
+      <div>
+        <h2 id="lastLiquidPeTitle">N/A</h2>
+        <p id="lastLiquidPeDesc">N/A</p>
+      </div>
+      <div class="stats-grid" id="lastLiquidPeStats"></div>
     </div>
+
+    <p class="fallback-note" id="marginFallbackNote" style="display:none;"></p>
   </div>
 
   <div class="table-wrap">
@@ -425,7 +468,6 @@
   }
 
   function findLastReasonableVolumePE(bestContract, capital, minVol, minOtm) {
-    // Look for furthest OTM PE contracts on the same underlying & expiry with valid margin and reasonable volume
     const reasonableVolThreshold = Math.max(minVol, 100);
     const sameChainPEs = activeContracts.filter(c =>
       c.exchange === bestContract.exchange &&
@@ -440,7 +482,6 @@
 
     if (sameChainPEs.length === 0) return null;
 
-    // Prefer strikes with volume >= reasonableVolThreshold (or >= minVol if market is quiet)
     let liquidPEs = sameChainPEs.filter(c => c.volume >= reasonableVolThreshold);
     if (liquidPEs.length === 0) {
       liquidPEs = sameChainPEs.filter(c => c.volume >= Math.max(1, minVol));
@@ -449,16 +490,18 @@
       liquidPEs = sameChainPEs;
     }
 
-    // Sort by furthest OTM distance (lowest strike for PE) to get the "last" OTM PE with reasonable volume
     liquidPEs.sort((a, b) => b.otmPct - a.otmPct || b.volume - a.volume);
     const lastPe = liquidPEs[0];
+    const premiumPerLot = lastPe.ltp * lastPe.lotSize;
     const sellableLots = Math.floor(capital / lastPe.totalMarginPerLot);
-    const maxProfit = sellableLots * (lastPe.ltp * lastPe.lotSize);
+    const maxProfit = sellableLots * premiumPerLot;
+    const roiPct = (premiumPerLot / lastPe.totalMarginPerLot) * 100;
 
     return {
       ...lastPe,
       sellableLots,
-      maxProfit
+      maxProfit,
+      roiPct
     };
   }
 
@@ -494,7 +537,7 @@
       `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
     document.getElementById("topPickTitle").textContent = "N/A";
     document.getElementById("topPickDesc").textContent = message || "N/A";
-    document.getElementById("lastLiquidPeNote").style.display = "none";
+    document.getElementById("lastLiquidPeRow").style.display = "none";
     document.getElementById("marginFallbackNote").style.display = "none";
     document.getElementById("topPickStats").innerHTML = `
       <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
@@ -577,7 +620,7 @@
 
     const tbody = document.getElementById("scannerBody");
     const fallbackNoteEl = document.getElementById("marginFallbackNote");
-    const lastPeNoteEl = document.getElementById("lastLiquidPeNote");
+    const lastPeRowEl = document.getElementById("lastLiquidPeRow");
 
     if (validEvaluated.length === 0) {
       const msg = failedCandidates.length > 0
@@ -587,7 +630,6 @@
       return;
     }
 
-    // Best pick is always evaluated from top yield regardless of visual table reversal
     const best = validEvaluated[0];
     const spotFormatted = best.spot.toLocaleString("en-IN");
 
@@ -598,17 +640,36 @@
 
     document.getElementById("topPickDesc").textContent =
       best.sellableLots > 0
-        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`
-        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
+        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`
+        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
 
-    // Render Last Reasonable-Volume OTM PE entry right below Best Pick
+    document.getElementById("topPickStats").innerHTML = `
+      <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>
+      <div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
+    `;
+
     const lastLiquidPe = findLastReasonableVolumePE(best, capital, minVol, minOtm);
     if (lastLiquidPe) {
-      lastPeNoteEl.style.display = "block";
-      lastPeNoteEl.innerHTML = `<strong>Last Liquid OTM PE:</strong> Sell ${lastLiquidPe.sellableLots} Lot(s) of <strong>${contractLabel(lastLiquidPe)}</strong> (${lastLiquidPe.otmPct.toFixed(2)}% OTM) • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Max Profit: <strong>${formatINR(lastLiquidPe.maxProfit)}</strong>`;
+      const peSpotFormatted = lastLiquidPe.spot.toLocaleString("en-IN");
+      lastPeRowEl.style.display = "flex";
+      document.getElementById("lastLiquidPeTitle").textContent =
+        lastLiquidPe.sellableLots > 0
+          ? `Last Liquid OTM PE: Sell ${lastLiquidPe.sellableLots} Lot(s) of ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`
+          : `Last Liquid OTM PE (Needs More Capital): ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`;
+
+      document.getElementById("lastLiquidPeDesc").textContent =
+        lastLiquidPe.sellableLots > 0
+          ? `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Captures ${formatINR(lastLiquidPe.maxProfit)} max profit at ${lastLiquidPe.otmPct.toFixed(2)}% OTM.`
+          : `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Requires ${formatINR(lastLiquidPe.totalMarginPerLot)} per lot (${lastLiquidPe.roiPct.toFixed(2)}% yield per lot).`;
+
+      document.getElementById("lastLiquidPeStats").innerHTML = `
+        <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastLiquidPe.totalMarginPerLot)}</strong></div>
+        <div class="stat-box"><span>Max Profit (${lastLiquidPe.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastLiquidPe.maxProfit)}</strong></div>
+        <div class="stat-box"><span>Yield / Lot</span><strong>${lastLiquidPe.roiPct.toFixed(2)}%</strong></div>
+      `;
     } else {
-      lastPeNoteEl.style.display = "none";
-      lastPeNoteEl.textContent = "";
+      lastPeRowEl.style.display = "none";
     }
 
     const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
@@ -620,13 +681,6 @@
       fallbackNoteEl.textContent = "";
     }
 
-    document.getElementById("topPickStats").innerHTML = `
-      <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>
-      <div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>
-      <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
-    `;
-
-    // Apply reverse toggle if user clicked Contract / Strike column header
     const displayList = isTableReversed ? [...validEvaluated].reverse() : validEvaluated;
     document.getElementById("contractHeader").textContent =
       `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
