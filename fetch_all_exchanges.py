@@ -11,14 +11,14 @@ import pandas as pd
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "*/*",
+    "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-US,en;q=0.9",
 }
 
 MAX_DAYS_TO_EXPIRY = 31
 RELAY_URL = os.environ.get("RELAY_URL", "").strip().rstrip("/")
 
-# Full URLs constructed safely
+# Exact subdomains required by each exchange
 KITE_INSTRUMENTS_URL = "".join(["https://", "api.kite.trade", "/instruments"])
 NSE_BASE = "".join(["https://", "nseindia.com"])
 NSE_ARCHIVE_BASE = "".join(["https://", "nseindia.com"])
@@ -30,6 +30,44 @@ def via_relay(target_url):
     if not RELAY_URL:
         return target_url
     return f"{RELAY_URL}/?url={urllib.parse.quote(target_url, safe='')}"
+
+class RelaySession:
+    """Carries exchange session cookies & Referer cleanly across Cloudflare Worker calls."""
+    def __init__(self, referer=""):
+        self.sess = requests.Session()
+        self.cookie_jar = {}
+        self.referer = referer
+
+    def _update_cookies(self, resp):
+        raw = resp.headers.get("X-Set-Cookie", "")
+        for part in raw.split(";"):
+            part = part.strip()
+            if "=" in part:
+                k, v = part.split("=", 1)
+                if k.lower() not in ("path", "domain", "expires", "max-age", "samesite", "secure", "httponly"):
+                    self.cookie_jar[k.strip()] = v.strip()
+
+    def _build_headers(self, extra=None):
+        h = dict(HEADERS)
+        if self.referer:
+            h["X-Forward-Referer"] = self.referer
+            h["Referer"] = self.referer
+        if self.cookie_jar:
+            h["X-Forward-Cookie"] = "; ".join(f"{k}={v}" for k, v in self.cookie_jar.items())
+        if extra:
+            h.update(extra)
+        return h
+
+    def get(self, url, timeout=20, extra_headers=None):
+        r = self.sess.get(via_relay(url), headers=self._build_headers(extra_headers), timeout=timeout)
+        self._update_cookies(r)
+        return r
+
+    def post(self, url, json_body=None, timeout=20, extra_headers=None):
+        h = self._build_headers({"Content-Type": "application/json; charset=utf-8", **(extra_headers or {})})
+        r = self.sess.post(via_relay(url), json=json_body, headers=h, timeout=timeout)
+        self._update_cookies(r)
+        return r
 
 EMERGENCY_LOT_SIZES = {
     ("NSE", "NIFTY"): 65,
@@ -68,36 +106,6 @@ def load_dynamic_lot_sizes():
     except Exception as e:
         print(f"Master instruments lot size fetch warning: {e}")
 
-    try:
-        session = requests.Session()
-        session.headers.update({**HEADERS, "Referer": NSE_BASE})
-        session.get(via_relay(NSE_BASE), timeout=15)
-        mktlots_url = NSE_ARCHIVE_BASE + "/content/fo/fo_mktlots.csv"
-        r_nse = session.get(via_relay(mktlots_url), timeout=20)
-        if r_nse.status_code == 200 and "SYMBOL" in r_nse.text[:300].upper():
-            df_lots = pd.read_csv(io.StringIO(r_nse.text))
-            df_lots.columns = [c.strip() for c in df_lots.columns]
-            sym_col = next((c for c in df_lots.columns if "SYMBOL" in c.upper()), None)
-            if sym_col:
-                month_cols = [c for c in df_lots.columns if c != sym_col and "UNDERLYING" not in c.upper()]
-                for _, row in df_lots.iterrows():
-                    sym = str(row[sym_col]).strip().upper()
-                    for mc in month_cols:
-                        val = str(row[mc]).strip()
-                        if val.isdigit() and int(val) > 0:
-                            lot = int(val)
-                            symbol_map[("NSE", sym)] = lot
-                            try:
-                                dt_m = datetime.datetime.strptime(mc.strip(), "%b-%y")
-                                ym_prefix = dt_m.strftime("%Y-%m")
-                                for (ex_k, s_k, exp_k) in list(exact_map.keys()):
-                                    if ex_k == "NSE" and s_k == sym and exp_k.startswith(ym_prefix):
-                                        exact_map[(ex_k, s_k, exp_k)] = lot
-                            except Exception:
-                                pass
-    except Exception as e:
-        print(f"NSE fo_mktlots.csv warning: {e}")
-
     return exact_map, symbol_map
 
 def resolve_lot_size(ui_exchange, symbol, expiry_iso, exact_map, symbol_map):
@@ -126,10 +134,9 @@ def classify_expiries(expiry_dates):
     return valid_map
 
 def load_nse_span_and_elm():
-    session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": NSE_BASE + "/all-reports-derivatives"})
+    rs = RelaySession(referer=NSE_BASE + "/all-reports-derivatives")
     try:
-        session.get(via_relay(NSE_BASE), timeout=15)
+        rs.get(NSE_BASE, timeout=15)
     except Exception:
         pass
 
@@ -143,7 +150,7 @@ def load_nse_span_and_elm():
 
         span_url = NSE_ARCHIVE_BASE + f"/archives/nsccl/span/nsccl.{ymd}.s.zip"
         try:
-            r = session.get(via_relay(span_url), timeout=25)
+            r = rs.get(span_url, timeout=25)
             if r.status_code == 200 and r.content[:2] == b"PK":
                 with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
                     spn_file = [f for f in zf.namelist() if f.endswith((".spn", ".xml"))][0]
@@ -163,7 +170,7 @@ def load_nse_span_and_elm():
                                 span_lookup[(sym, exp, strike, opt_type)] = max(scenarios)
 
                 elm_url = NSE_ARCHIVE_BASE + f"/archives/nsccl/volt/ael_{dmy}.csv"
-                r_elm = session.get(via_relay(elm_url), timeout=20)
+                r_elm = rs.get(elm_url, timeout=20)
                 if r_elm.status_code == 200 and "SYMBOL" in r_elm.text[:200].upper():
                     df_elm = pd.read_csv(io.StringIO(r_elm.text))
                     df_elm.columns = [c.strip() for c in df_elm.columns]
@@ -171,20 +178,16 @@ def load_nse_span_and_elm():
                         sym = str(row.get("Symbol", "")).strip()
                         tot_elm = float(row.get("Total ELM%", row.get("Normal ELM%", 2.0)))
                         elm_lookup[sym] = tot_elm / 100.0
+                print(f"Loaded NSE SPAN XML for {ymd} ({len(span_lookup)} strikes)")
                 break
         except Exception as e:
             print(f"SPAN check ({ymd}) warning: {e}")
 
     return span_lookup, elm_lookup
 
-def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
-    session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": NSE_BASE + "/option-chain"})
-    session.get(via_relay(NSE_BASE), timeout=15)
-    time.sleep(1)
-
+def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup, nse_session):
     url = NSE_BASE + f"/api/option-chain-indices?symbol={symbol}"
-    resp = session.get(via_relay(url), timeout=20)
+    resp = nse_session.get(url, timeout=20)
     resp.raise_for_status()
     data = resp.json()
 
@@ -289,12 +292,11 @@ def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
     return rows
 
 def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
-    session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": BSE_BASE + "/markets/Derivatives/DeriReports/DeriOptionchain.html"})
-    session.get(via_relay(BSE_BASE), timeout=15)
-
+    rs = RelaySession(referer=BSE_BASE + "/markets/Derivatives/DeriReports/DeriOptionchain.html")
     exp_url = BSE_API_BASE + f"/BseIndiaAPI/api/ddlExpiry_New/w?ProductType=IO&scrip_cd={scrip_cd}"
-    exp_list = session.get(via_relay(exp_url), timeout=20).json().get("Table1", [])
+    exp_resp = rs.get(exp_url, timeout=20)
+    exp_resp.raise_for_status()
+    exp_list = exp_resp.json().get("Table1", [])
     if not exp_list:
         return []
 
@@ -316,7 +318,9 @@ def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
         effective_elm = 0.02 + (0.02 if dt_exp == today else 0.0)
 
         oc_url = BSE_API_BASE + f"/BseIndiaAPI/api/DerivOptionChain_IV/w?Expiry={urllib.parse.quote(raw_exp)}&scrip_cd={scrip_cd}&strprice=0"
-        table = session.get(via_relay(oc_url), timeout=20).json().get("Table", [])
+        oc_resp = rs.get(oc_url, timeout=20)
+        oc_resp.raise_for_status()
+        table = oc_resp.json().get("Table", [])
         if not table:
             continue
 
@@ -361,17 +365,9 @@ def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
                 })
     return rows
 
-def fetch_mcx_chain(commodity, exact_lots, symbol_lots, base_span_pct=0.165, elm_pct=0.03):
-    session = requests.Session()
-    session.headers.update({
-        **HEADERS,
-        "Content-Type": "application/json; charset=utf-8",
-        "Referer": MCX_BASE + "/market-data/option-chain",
-    })
-    session.get(via_relay(MCX_BASE + "/market-data/option-chain"), timeout=15)
-
+def fetch_mcx_chain(commodity, exact_lots, symbol_lots, mcx_session, base_span_pct=0.165, elm_pct=0.03):
     url = MCX_BASE + "/backpage.aspx/GetOptionChain"
-    resp = session.post(via_relay(url), json={"Commodity": commodity, "Expiry": ""}, timeout=20)
+    resp = mcx_session.post(url, json_body={"Commodity": commodity, "Expiry": ""}, timeout=20)
     resp.raise_for_status()
     records = resp.json().get("d", {}).get("Data", [])
     if not records:
@@ -438,17 +434,37 @@ if __name__ == "__main__":
     span_map, elm_map = load_nse_span_and_elm()
     all_contracts = []
 
+    # Prime NSE session once for all indices
+    nse_sess = RelaySession(referer=NSE_BASE + "/option-chain")
+    try:
+        nse_sess.get(NSE_BASE + "/option-chain", timeout=15)
+        time.sleep(1)
+    except Exception:
+        pass
+
     for sym in ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"]:
         try:
-            all_contracts.extend(fetch_nse_chain(sym, exact_lots, symbol_lots, span_map, elm_map))
+            res = fetch_nse_chain(sym, exact_lots, symbol_lots, span_map, elm_map, nse_sess)
+            print(f"NSE {sym}: {len(res)} contracts")
+            all_contracts.extend(res)
         except Exception as e:
             print(f"NSE {sym} error: {e}")
 
     for scrip_cd, sym in [("1", "SENSEX"), ("12", "BANKEX")]:
         try:
-            all_contracts.extend(fetch_bse_chain(scrip_cd, sym, exact_lots, symbol_lots))
+            res = fetch_bse_chain(scrip_cd, sym, exact_lots, symbol_lots)
+            print(f"BSE {sym}: {len(res)} contracts")
+            all_contracts.extend(res)
         except Exception as e:
             print(f"BSE {sym} error: {e}")
+
+    # Prime MCX session once for all commodities
+    mcx_sess = RelaySession(referer=MCX_BASE + "/market-data/option-chain")
+    try:
+        mcx_sess.get(MCX_BASE + "/market-data/option-chain", timeout=15)
+        time.sleep(1)
+    except Exception:
+        pass
 
     for comm, sp_pct, el_pct in [
         ("CRUDEOIL", 0.165, 0.03),
@@ -456,7 +472,9 @@ if __name__ == "__main__":
         ("GOLDM", 0.095, 0.025),
     ]:
         try:
-            all_contracts.extend(fetch_mcx_chain(comm, exact_lots, symbol_lots, sp_pct, el_pct))
+            res = fetch_mcx_chain(comm, exact_lots, symbol_lots, mcx_sess, sp_pct, el_pct)
+            print(f"MCX {comm}: {len(res)} contracts")
+            all_contracts.extend(res)
         except Exception as e:
             print(f"MCX {comm} error: {e}")
 
