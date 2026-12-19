@@ -25,6 +25,8 @@ jobs:
         run: pip install requests pandas
 
       - name: Run Option Chain & SPAN Margin Fetcher
+        env:
+          RELAY_URL: ${{ vars.RELAY_URL }}
         run: python fetch_all_exchanges.py
 
       - name: Commit data.json if updated
