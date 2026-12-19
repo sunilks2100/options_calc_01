@@ -68,6 +68,15 @@
     }
     .top-pick h2 { margin: 0 0 6px 0; font-size: 1.12rem; color: var(--green); }
     .top-pick p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
+    .last-pe-note {
+      margin-top: 10px !important;
+      padding: 7px 11px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border-left: 3px solid var(--accent);
+      color: #e0f2fe !important;
+      font-size: 0.88rem !important;
+    }
     .fallback-note {
       margin-top: 8px !important;
       padding: 6px 10px;
@@ -85,6 +94,14 @@
     th, td { padding: 11px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
+    th.sortable-header {
+      cursor: pointer;
+      user-select: none;
+      color: var(--accent);
+    }
+    th.sortable-header:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
     tr:hover { background: rgba(56, 189, 248, 0.06); }
     tr.row-failed { background: rgba(248, 113, 113, 0.06); color: var(--muted); }
     .pill-ce { color: #f87171; font-weight: 700; }
@@ -196,6 +213,7 @@
     <div>
       <h2 id="topPickTitle">N/A</h2>
       <p id="topPickDesc">N/A</p>
+      <p class="last-pe-note" id="lastLiquidPeNote" style="display:none;"></p>
       <p class="fallback-note" id="marginFallbackNote" style="display:none;"></p>
     </div>
     <div class="stats-grid" id="topPickStats">
@@ -210,7 +228,7 @@
       <thead>
         <tr>
           <th>Exchange</th>
-          <th>Contract / Strike</th>
+          <th id="contractHeader" class="sortable-header" title="Click to reverse table order">Contract / Strike ▼</th>
           <th>Expiry Date</th>
           <th>Spot</th>
           <th>OTM %</th>
@@ -231,12 +249,13 @@
   </div>
 
   <div class="disclaimer">
-    * Only live contracts from <code>data.json</code> with Open Interest (OI) &gt; 0 and expiring within 1 month (≤ 31 calendar days) are included. Defaults to the next upcoming Weekly expiry (or Monthly expiry if no Weekly contract exists).
+    * Only live contracts from <code>data.json</code> with Open Interest (OI) &gt; 0 and expiring within 1 month (≤ 31 calendar days) are included. Click <strong>Contract / Strike</strong> in the table header to reverse the list order.
   </div>
 </div>
 
 <script>
   let activeContracts = [];
+  let isTableReversed = false;
 
   function formatINR(num) {
     return "₹" + Math.round(num).toLocaleString("en-IN");
@@ -338,7 +357,6 @@
       return;
     }
 
-    // Default to the earliest upcoming expiry date without "(Next)" text
     dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
 
     if (preserveSelection && dates.includes(prevVal)) {
@@ -406,12 +424,50 @@
     showAutoNotice(noticeMessages.join(" "));
   }
 
-  function bindLotSizeEditors(evaluatedList) {
+  function findLastReasonableVolumePE(bestContract, capital, minVol, minOtm) {
+    // Look for furthest OTM PE contracts on the same underlying & expiry with valid margin and reasonable volume
+    const reasonableVolThreshold = Math.max(minVol, 100);
+    const sameChainPEs = activeContracts.filter(c =>
+      c.exchange === bestContract.exchange &&
+      c.symbol === bestContract.symbol &&
+      c.expiry === bestContract.expiry &&
+      c.type === "PE" &&
+      hasValidOI(c) &&
+      c.otmPct >= minOtm &&
+      c.marginStatus !== "FAILED" &&
+      c.totalMarginPerLot > 0
+    );
+
+    if (sameChainPEs.length === 0) return null;
+
+    // Prefer strikes with volume >= reasonableVolThreshold (or >= minVol if market is quiet)
+    let liquidPEs = sameChainPEs.filter(c => c.volume >= reasonableVolThreshold);
+    if (liquidPEs.length === 0) {
+      liquidPEs = sameChainPEs.filter(c => c.volume >= Math.max(1, minVol));
+    }
+    if (liquidPEs.length === 0) {
+      liquidPEs = sameChainPEs;
+    }
+
+    // Sort by furthest OTM distance (lowest strike for PE) to get the "last" OTM PE with reasonable volume
+    liquidPEs.sort((a, b) => b.otmPct - a.otmPct || b.volume - a.volume);
+    const lastPe = liquidPEs[0];
+    const sellableLots = Math.floor(capital / lastPe.totalMarginPerLot);
+    const maxProfit = sellableLots * (lastPe.ltp * lastPe.lotSize);
+
+    return {
+      ...lastPe,
+      sellableLots,
+      maxProfit
+    };
+  }
+
+  function bindLotSizeEditors(renderedList) {
     document.querySelectorAll(".lot-edit").forEach(inp => {
       inp.addEventListener("change", (e) => {
         const idx = parseInt(e.target.dataset.idx, 10);
         const newLot = parseInt(e.target.value, 10);
-        const target = evaluatedList[idx];
+        const target = renderedList[idx];
         if (!target || !newLot || newLot <= 0) return;
 
         const ratio = newLot / target.lotSize;
@@ -438,6 +494,7 @@
       `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
     document.getElementById("topPickTitle").textContent = "N/A";
     document.getElementById("topPickDesc").textContent = message || "N/A";
+    document.getElementById("lastLiquidPeNote").style.display = "none";
     document.getElementById("marginFallbackNote").style.display = "none";
     document.getElementById("topPickStats").innerHTML = `
       <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
@@ -520,6 +577,7 @@
 
     const tbody = document.getElementById("scannerBody");
     const fallbackNoteEl = document.getElementById("marginFallbackNote");
+    const lastPeNoteEl = document.getElementById("lastLiquidPeNote");
 
     if (validEvaluated.length === 0) {
       const msg = failedCandidates.length > 0
@@ -529,6 +587,7 @@
       return;
     }
 
+    // Best pick is always evaluated from top yield regardless of visual table reversal
     const best = validEvaluated[0];
     const spotFormatted = best.spot.toLocaleString("en-IN");
 
@@ -541,6 +600,16 @@
       best.sellableLots > 0
         ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`
         : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
+
+    // Render Last Reasonable-Volume OTM PE entry right below Best Pick
+    const lastLiquidPe = findLastReasonableVolumePE(best, capital, minVol, minOtm);
+    if (lastLiquidPe) {
+      lastPeNoteEl.style.display = "block";
+      lastPeNoteEl.innerHTML = `<strong>Last Liquid OTM PE:</strong> Sell ${lastLiquidPe.sellableLots} Lot(s) of <strong>${contractLabel(lastLiquidPe)}</strong> (${lastLiquidPe.otmPct.toFixed(2)}% OTM) • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Max Profit: <strong>${formatINR(lastLiquidPe.maxProfit)}</strong>`;
+    } else {
+      lastPeNoteEl.style.display = "none";
+      lastPeNoteEl.textContent = "";
+    }
 
     const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
     if (skippedTop) {
@@ -557,7 +626,12 @@
       <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
     `;
 
-    const allRowsHtml = validEvaluated.map((row, idx) => `
+    // Apply reverse toggle if user clicked Contract / Strike column header
+    const displayList = isTableReversed ? [...validEvaluated].reverse() : validEvaluated;
+    document.getElementById("contractHeader").textContent =
+      `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
+
+    const allRowsHtml = displayList.map((row, idx) => `
       <tr>
         <td><strong>${row.exchange}</strong></td>
         <td>
@@ -611,7 +685,7 @@
     `).join("");
 
     tbody.innerHTML = allRowsHtml;
-    bindLotSizeEditors(validEvaluated);
+    bindLotSizeEditors(displayList);
   }
 
   async function initData() {
@@ -641,6 +715,11 @@
       syncDependentFilters(id);
       renderScanner();
     });
+  });
+
+  document.getElementById("contractHeader").addEventListener("click", () => {
+    isTableReversed = !isTableReversed;
+    renderScanner();
   });
 
   document.getElementById("optionTypeFilter").addEventListener("change", renderScanner);
