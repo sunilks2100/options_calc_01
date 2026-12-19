@@ -17,13 +17,13 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 1420px; margin: 0 auto; }
+    .container { max-width: 1460px; margin: 0 auto; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
     h1 { font-size: 1.4rem; margin: 0; }
     .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       background: var(--card);
       padding: 16px;
@@ -31,15 +31,15 @@
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
     input, select, button {
       width: 100%;
-      padding: 9px 11px;
+      padding: 9px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; border: none; }
     button:hover { opacity: 0.92; }
@@ -81,9 +81,9 @@
     .stat-box span { display: block; font-size: 0.74rem; color: var(--muted); }
     .stat-box strong { font-size: 1.15rem; color: #fff; }
     .table-wrap { overflow-x: auto; background: var(--card); border-radius: 10px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.87rem; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.73rem; }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.86rem; }
+    th, td { padding: 11px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
     tr:hover { background: rgba(56, 189, 248, 0.06); }
     tr.row-failed { background: rgba(248, 113, 113, 0.06); color: var(--muted); }
@@ -102,12 +102,12 @@
     .tag-monthly { background: #1d4ed8; color: #dbeafe; }
     .highlight-profit { color: var(--green); font-weight: 700; }
     .failed-badge { color: var(--amber); font-weight: 600; font-size: 0.8rem; }
-    .sub-muted { font-size: 0.76rem; color: var(--muted); display: block; }
+    .sub-muted { font-size: 0.75rem; color: var(--muted); display: block; }
     .lot-edit {
-      width: 72px;
+      width: 68px;
       text-align: right;
       padding: 4px 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
@@ -122,7 +122,7 @@
   <header>
     <div>
       <h1>OTM Option Seller Margin & Yield Scanner</h1>
-      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (≤ 1 month expiry) by maximum return on fixed capital</small>
+      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (OI > 0, ≤ 1 month expiry) by maximum return on fixed capital</small>
     </div>
     <span class="badge" id="dataModeBadge">LOADING DATA...</span>
   </header>
@@ -164,6 +164,12 @@
       </select>
     </div>
     <div>
+      <label for="expiryDateFilter">Expiry Date</label>
+      <select id="expiryDateFilter">
+        <option value="NEAREST">Next Coming Expiry</option>
+      </select>
+    </div>
+    <div>
       <label for="optionTypeFilter">Option Type</label>
       <select id="optionTypeFilter">
         <option value="BOTH" selected>CE + PE</option>
@@ -173,7 +179,7 @@
     </div>
     <div>
       <label for="minVolumeInput">Min Traded Volume</label>
-      <input type="number" id="minVolumeInput" value="0" min="0" step="1" />
+      <input type="number" id="minVolumeInput" value="0" min="0" step="100" />
     </div>
     <div>
       <label for="minOtmInput">Min OTM Distance (%)</label>
@@ -209,6 +215,7 @@
           <th>Spot</th>
           <th>OTM %</th>
           <th>LTP (₹)</th>
+          <th>Open Int (OI)</th>
           <th>Volume</th>
           <th>Lot Size</th>
           <th>SPAN + Exposure / Lot</th>
@@ -218,13 +225,13 @@
         </tr>
       </thead>
       <tbody id="scannerBody">
-        <tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>
+        <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="disclaimer">
-    * Only live contracts from <code>data.json</code> expiring within 1 month (≤ 31 calendar days) are shown. Strikes without valid margin calculations are excluded from suggested picks and step down to the next lower strike with calculable margin.
+    * Only live contracts from <code>data.json</code> with Open Interest (OI) &gt; 0 and expiring within 1 month (≤ 31 calendar days) are included. Defaults to the next upcoming Weekly expiry (or Monthly expiry if no Weekly contract exists).
   </div>
 </div>
 
@@ -246,6 +253,12 @@
     const expDate = new Date(expiryStr + "T00:00:00");
     const diffDays = (expDate - today) / (1000 * 60 * 60 * 24);
     return diffDays >= 0 && diffDays <= 31;
+  }
+
+  function hasValidOI(c) {
+    // Exclude strikes with 0 Open Interest (when oi field is present)
+    if (typeof c.oi === "number") return c.oi > 0;
+    return true;
   }
 
   function getAllowedExchanges() {
@@ -288,7 +301,7 @@
 
     const symbols = [...new Set(
       activeContracts
-        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry))
+        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidOI(c))
         .map(c => c.symbol)
     )];
 
@@ -299,6 +312,42 @@
       symbolSelect.value = currentVal;
     } else {
       symbolSelect.value = "ALL";
+    }
+  }
+
+  function populateExpiryDateDropdown(preserveSelection) {
+    const allowedEx = getAllowedExchanges();
+    const selectedSym = document.getElementById("symbolFilter").value;
+    const selectedExpType = document.getElementById("expiryTypeFilter").value;
+    const dateSelect = document.getElementById("expiryDateFilter");
+    const prevVal = dateSelect.value;
+
+    const dates = [...new Set(
+      activeContracts
+        .filter(c =>
+          isWithinOneMonth(c.expiry) &&
+          hasValidOI(c) &&
+          allowedEx.has(c.exchange) &&
+          (selectedSym === "ALL" || c.symbol === selectedSym) &&
+          (c.expiryType || "MONTHLY") === selectedExpType
+        )
+        .map(c => c.expiry)
+    )].sort();
+
+    if (dates.length === 0) {
+      dateSelect.innerHTML = `<option value="NONE">N/A</option>`;
+      return;
+    }
+
+    // Default to the very next upcoming expiry date (dates[0])
+    dateSelect.innerHTML = dates.map((d, idx) =>
+      `<option value="${d}">${d}${idx === 0 ? " (Next)" : ""}</option>`
+    ).join("");
+
+    if (preserveSelection && dates.includes(prevVal)) {
+      dateSelect.value = prevVal;
+    } else {
+      dateSelect.value = dates[0];
     }
   }
 
@@ -319,12 +368,15 @@
       }
     }
 
-    populateSymbolDropdown();
+    if (changedControlId !== "expiryDateFilter") {
+      populateSymbolDropdown();
+    }
 
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
 
-    if (changedControlId !== "expiryTypeFilter") {
+    // Prefer WEEKLY whenever switching exchanges or symbols
+    if (changedControlId !== "expiryTypeFilter" && changedControlId !== "expiryDateFilter") {
       expSelect.value = "WEEKLY";
     }
 
@@ -332,6 +384,7 @@
 
     const matchingScope = activeContracts.filter(c =>
       isWithinOneMonth(c.expiry) &&
+      hasValidOI(c) &&
       allowedEx.has(c.exchange) &&
       (selectedSym === "ALL" || c.symbol === selectedSym)
     );
@@ -353,6 +406,8 @@
       }
     }
 
+    // Refresh Expiry Date dropdown and default to the next upcoming date
+    populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
   }
 
@@ -385,7 +440,7 @@
 
   function renderNAState(message) {
     document.getElementById("scannerBody").innerHTML =
-      `<tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
+      `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
     document.getElementById("topPickTitle").textContent = "N/A";
     document.getElementById("topPickDesc").textContent = message || "N/A";
     document.getElementById("marginFallbackNote").style.display = "none";
@@ -406,6 +461,7 @@
     const allowedEx = getAllowedExchanges();
     const symFilter = document.getElementById("symbolFilter").value;
     const expTypeFilter = document.getElementById("expiryTypeFilter").value;
+    const expDateFilter = document.getElementById("expiryDateFilter").value;
     const typeFilter = document.getElementById("optionTypeFilter").value;
     const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 0;
     const minOtm = parseFloat(document.getElementById("minOtmInput").value) || 0;
@@ -415,9 +471,11 @@
 
     for (const c of activeContracts) {
       if (!isWithinOneMonth(c.expiry)) continue;
+      if (!hasValidOI(c)) continue;
       if (!allowedEx.has(c.exchange)) continue;
       if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
       if ((c.expiryType || "MONTHLY") !== expTypeFilter) continue;
+      if (expDateFilter && expDateFilter !== "NONE" && c.expiry !== expDateFilter) continue;
       if (typeFilter !== "BOTH" && c.type !== typeFilter) continue;
       if (c.volume < minVol) continue;
       if (c.otmPct < minOtm) continue;
@@ -471,7 +529,7 @@
     if (validEvaluated.length === 0) {
       const msg = failedCandidates.length > 0
         ? `N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} and no lower strike had valid margin data.`
-        : "N/A — No matching contracts found for current filters.";
+        : "N/A — No matching contracts with OI > 0 found for current filters.";
       renderNAState(msg);
       return;
     }
@@ -486,8 +544,8 @@
 
     document.getElementById("topPickDesc").textContent =
       best.sellableLots > 0
-        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM (${best.volume.toLocaleString("en-IN")} volume).`
-        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
+        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`
+        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
 
     const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
     if (skippedTop) {
@@ -518,6 +576,7 @@
         <td>${row.spot.toLocaleString("en-IN")}</td>
         <td>${row.otmPct.toFixed(2)}%</td>
         <td>₹${row.ltp.toFixed(2)}</td>
+        <td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td>
         <td>${row.volume.toLocaleString("en-IN")}</td>
         <td>
           <input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" />
@@ -544,6 +603,7 @@
         <td>${row.spot.toLocaleString("en-IN")}</td>
         <td>${row.otmPct.toFixed(2)}%</td>
         <td>₹${row.ltp.toFixed(2)}</td>
+        <td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td>
         <td>${row.volume.toLocaleString("en-IN")}</td>
         <td>${row.lotSize}</td>
         <td>N/A</td>
@@ -581,7 +641,7 @@
     renderScanner();
   }
 
-  ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter"].forEach(id => {
+  ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter", "expiryDateFilter"].forEach(id => {
     document.getElementById(id).addEventListener("change", () => {
       syncDependentFilters(id);
       renderScanner();
