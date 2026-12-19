@@ -1,0 +1,36 @@
+name: Auto-Update OTM Option Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 15 mins from 9:15 AM IST (03:45 UTC) to 11:15 PM IST (17:45 UTC), Mon-Fri
+    - cron: "*/15 3-17 * * 1-5"
+
+permissions:
+  contents: write
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests pandas
+
+      - name: Run Option Chain & SPAN Margin Fetcher
+        run: python fetch_all_exchanges.py
+
+      - name: Commit data.json if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "chore: update OTM option chain & margins"
+          git push
