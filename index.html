@@ -104,6 +104,17 @@
     .highlight-profit { color: var(--green); font-weight: 700; }
     .failed-badge { color: var(--amber); font-weight: 600; font-size: 0.8rem; }
     .sub-muted { font-size: 0.76rem; color: var(--muted); display: block; }
+    .lot-edit {
+      width: 72px;
+      text-align: right;
+      padding: 4px 6px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      border-radius: 4px;
+    }
+    .lot-edit:focus { border-color: var(--accent); outline: none; }
     .disclaimer { margin-top: 14px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
   </style>
 </head>
@@ -112,7 +123,7 @@
   <header>
     <div>
       <h1>OTM Option Seller Margin & Yield Scanner</h1>
-      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (≤ 1 month expiry) by maximum return on fixed capital</small>
+      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (≤ 1 month expiry) by maximum return on fixed capital • Dynamic Lot Sizes</small>
     </div>
     <span class="badge" id="dataModeBadge">LOADING DATA...</span>
   </header>
@@ -197,7 +208,7 @@
           <th>OTM %</th>
           <th>LTP (₹)</th>
           <th>Volume</th>
-          <th>Lot Size</th>
+          <th>Lot Size (Editable)</th>
           <th>SPAN + Exposure / Lot</th>
           <th>Sellable Lots</th>
           <th>Max Profit (₹)</th>
@@ -209,22 +220,21 @@
   </div>
 
   <div class="disclaimer">
-    * Only contracts expiring within 1 month (≤ 31 calendar days) are included. If margin data is unavailable for a candidate strike, the scanner automatically falls back to the next strike below it where margin can be calculated and flags the skipped contract.
+    * Only contracts expiring within 1 month (≤ 31 calendar days) are included. Lot sizes refresh daily from official exchange/broker contract masters, and you can also click any Lot Size cell in the table to adjust it manually on the fly.
   </div>
 </div>
 
 <script>
   const FALLBACK_CONTRACTS = [
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-24", expiryType: "WEEKLY", spot: 24250, strike: 23050, type: "PE", ltp: 18.5, volume: 410200, lotSize: 75, otmPct: 5.05, spanMargin: null, exposureMargin: null, totalMarginPerLot: null, marginStatus: "FAILED", marginError: "No SPAN data available for 23050 PE" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-24", expiryType: "WEEKLY", spot: 24250, strike: 23000, type: "PE", ltp: 16.2, volume: 519400, lotSize: 75, otmPct: 5.15, spanMargin: 123800, exposureMargin: 36375, totalMarginPerLot: 160175, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-24", expiryType: "WEEKLY", spot: 24250, strike: 25500, type: "CE", ltp: 14.5, volume: 482100, lotSize: 75, otmPct: 5.15, spanMargin: 121500, exposureMargin: 36375, totalMarginPerLot: 157875, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-31", expiryType: "MONTHLY", spot: 24250, strike: 22950, type: "PE", ltp: 34.0, volume: 312000, lotSize: 75, otmPct: 5.36, spanMargin: 126400, exposureMargin: 36375, totalMarginPerLot: 162775, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "BANKNIFTY", expiry: "2026-12-30", expiryType: "MONTHLY", spot: 51800, strike: 54500, type: "CE", ltp: 42.5, volume: 245000, lotSize: 30, otmPct: 5.21, spanMargin: 118900, exposureMargin: 31080, totalMarginPerLot: 149980, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "BANKNIFTY", expiry: "2026-12-30", expiryType: "MONTHLY", spot: 51800, strike: 49100, type: "PE", ltp: 48.0, volume: 278400, lotSize: 30, otmPct: 5.21, spanMargin: 121200, exposureMargin: 31080, totalMarginPerLot: 152280, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "MIDCPNIFTY", expiry: "2026-12-28", expiryType: "MONTHLY", spot: 12650, strike: 13300, type: "CE", ltp: 19.5, volume: 185400, lotSize: 120, otmPct: 5.14, spanMargin: 116400, exposureMargin: 30360, totalMarginPerLot: 146760, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "MIDCPNIFTY", expiry: "2026-12-28", expiryType: "MONTHLY", spot: 12650, strike: 12000, type: "PE", ltp: 22.0, volume: 192300, lotSize: 120, otmPct: 5.14, spanMargin: 118200, exposureMargin: 30360, totalMarginPerLot: 148560, marginStatus: "OK" },
-    { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 79850, strike: 84000, type: "CE", ltp: 38.0, volume: 390500, lotSize: 20, otmPct: 5.20, spanMargin: 119400, exposureMargin: 31940, totalMarginPerLot: 151340, marginStatus: "OK" },
-    { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-29", expiryType: "MONTHLY", spot: 79850, strike: 75700, type: "PE", ltp: 82.0, volume: 214000, lotSize: 20, otmPct: 5.20, spanMargin: 122800, exposureMargin: 31940, totalMarginPerLot: 154740, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 24450, type: "PE", ltp: 1.15, volume: 642100, lotSize: 65, otmPct: 4.97, spanMargin: 112400, exposureMargin: 33447, totalMarginPerLot: 145847, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 24400, type: "PE", ltp: 1.05, volume: 812400, lotSize: 65, otmPct: 5.16, spanMargin: 110200, exposureMargin: 33447, totalMarginPerLot: 143647, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 27050, type: "CE", ltp: 0.95, volume: 530900, lotSize: 65, otmPct: 5.14, spanMargin: 109800, exposureMargin: 33447, totalMarginPerLot: 143247, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 23000, type: "PE", ltp: 0.50, volume: 750555, lotSize: 65, otmPct: 10.61, spanMargin: 89200, exposureMargin: 33447, totalMarginPerLot: 122647, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-29", expiryType: "MONTHLY", spot: 25728.55, strike: 24400, type: "PE", ltp: 14.80, volume: 418200, lotSize: 65, otmPct: 5.16, spanMargin: 118500, exposureMargin: 33447, totalMarginPerLot: 151947, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "BANKNIFTY", expiry: "2026-12-29", expiryType: "MONTHLY", spot: 53400, strike: 56100, type: "CE", ltp: 44.0, volume: 245000, lotSize: 30, otmPct: 5.06, spanMargin: 122400, exposureMargin: 32040, totalMarginPerLot: 154440, marginStatus: "OK" },
+    { exchange: "NSE", symbol: "MIDCPNIFTY", expiry: "2026-12-28", expiryType: "MONTHLY", spot: 12850, strike: 13500, type: "CE", ltp: 18.5, volume: 185400, lotSize: 120, otmPct: 5.06, spanMargin: 118200, exposureMargin: 30840, totalMarginPerLot: 149040, marginStatus: "OK" },
+    { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-24", expiryType: "WEEKLY", spot: 84600, strike: 88900, type: "CE", ltp: 36.0, volume: 390500, lotSize: 20, otmPct: 5.08, spanMargin: 124500, exposureMargin: 33840, totalMarginPerLot: 158340, marginStatus: "OK" },
+    { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-31", expiryType: "MONTHLY", spot: 84600, strike: 80300, type: "PE", ltp: 78.0, volume: 214000, lotSize: 20, otmPct: 5.08, spanMargin: 127200, exposureMargin: 33840, totalMarginPerLot: 161040, marginStatus: "OK" },
     { exchange: "MCX", symbol: "CRUDEOIL", expiry: "2027-01-16", expiryType: "MONTHLY", spot: 5920, strike: 6250, type: "CE", ltp: 24.5, volume: 34200, lotSize: 100, otmPct: 5.57, spanMargin: 74200, exposureMargin: 17760, totalMarginPerLot: 91960, marginStatus: "OK" },
     { exchange: "MCX", symbol: "NATURALGAS", expiry: "2027-01-15", expiryType: "MONTHLY", spot: 248, strike: 265, type: "CE", ltp: 5.4, volume: 94200, lotSize: 1250, otmPct: 6.85, spanMargin: 47200, exposureMargin: 10850, totalMarginPerLot: 58050, marginStatus: "OK" },
     { exchange: "NCO", symbol: "GUARSEED10", expiry: "2027-01-18", expiryType: "MONTHLY", spot: 5340, strike: 5650, type: "CE", ltp: 21.0, volume: 4100, lotSize: 5, otmPct: 5.81, spanMargin: 2750, exposureMargin: 801, totalMarginPerLot: 3551, marginStatus: "OK" }
@@ -359,6 +369,33 @@
     showAutoNotice(noticeMessages.join(" "));
   }
 
+  function bindLotSizeEditors(evaluatedList) {
+    document.querySelectorAll(".lot-edit").forEach(inp => {
+      inp.addEventListener("change", (e) => {
+        const idx = parseInt(e.target.dataset.idx, 10);
+        const newLot = parseInt(e.target.value, 10);
+        const target = evaluatedList[idx];
+        if (!target || !newLot || newLot <= 0) return;
+
+        const ratio = newLot / target.lotSize;
+        const orig = activeContracts.find(c =>
+          c.exchange === target.exchange &&
+          c.symbol === target.symbol &&
+          c.expiry === target.expiry &&
+          c.strike === target.strike &&
+          c.type === target.type
+        );
+        if (orig) {
+          orig.lotSize = newLot;
+          if (orig.spanMargin) orig.spanMargin = Math.round(orig.spanMargin * ratio);
+          if (orig.exposureMargin) orig.exposureMargin = Math.round(orig.exposureMargin * ratio);
+          if (orig.totalMarginPerLot) orig.totalMarginPerLot = Math.round(orig.totalMarginPerLot * ratio);
+        }
+        renderScanner();
+      });
+    });
+  }
+
   function renderScanner() {
     const capital = parseFloat(document.getElementById("capitalInput").value) || 0;
     const allowedEx = getAllowedExchanges();
@@ -412,7 +449,6 @@
     validEvaluated.sort((a, b) => b.totalMaxProfit - a.totalMaxProfit || b.roiPct - a.roiPct);
     failedCandidates.sort((a, b) => b.premiumPerLot - a.premiumPerLot);
 
-    // Map each failed strike to the best valid lower strike of the same underlying & option type (or overall best)
     for (const fc of failedCandidates) {
       const sameSymbolFallback = validEvaluated.find(v =>
         v.exchange === fc.exchange &&
@@ -449,10 +485,9 @@
 
     document.getElementById("topPickDesc").textContent =
       best.sellableLots > 0
-        ? `Expiry: ${best.expiry} (${best.expiryType}) • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM (${best.volume.toLocaleString("en-IN")} volume).`
-        : `Expiry: ${best.expiry} (${best.expiryType}) • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
+        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM (${best.volume.toLocaleString("en-IN")} volume).`
+        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
 
-    // Check if any higher-premium strike failed margin calculation and forced fallback to `best`
     const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
     if (skippedTop) {
       fallbackNoteEl.style.display = "block";
@@ -468,8 +503,7 @@
       <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
     `;
 
-    // Render valid contracts followed by any skipped failed-margin contracts with explicit fallback attribution
-    const allRowsHtml = validEvaluated.map(row => `
+    const allRowsHtml = validEvaluated.map((row, idx) => `
       <tr>
         <td><strong>${row.exchange}</strong></td>
         <td>
@@ -484,7 +518,9 @@
         <td>${row.otmPct.toFixed(2)}%</td>
         <td>₹${row.ltp.toFixed(2)}</td>
         <td>${row.volume.toLocaleString("en-IN")}</td>
-        <td>${row.lotSize}</td>
+        <td>
+          <input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" />
+        </td>
         <td>
           <strong>${formatINR(row.totalMarginPerLot)}</strong>
           <span class="sub-muted">SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}</span>
@@ -516,6 +552,7 @@
     `).join("");
 
     tbody.innerHTML = allRowsHtml;
+    bindLotSizeEditors(validEvaluated);
   }
 
   async function initData() {
@@ -548,6 +585,7 @@
   });
 
   document.getElementById("optionTypeFilter").addEventListener("change", renderScanner);
+  document.getElementById("capitalInput").addEventListener("input", renderScanner);
   document.getElementById("recalcBtn").addEventListener("click", renderScanner);
 
   initData();
