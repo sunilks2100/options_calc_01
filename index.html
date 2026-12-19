@@ -407,7 +407,7 @@
     const symFilter = document.getElementById("symbolFilter").value;
     const expTypeFilter = document.getElementById("expiryTypeFilter").value;
     const typeFilter = document.getElementById("optionTypeFilter").value;
-    const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 1;
+    const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 0;
     const minOtm = parseFloat(document.getElementById("minOtmInput").value) || 0;
 
     const validEvaluated = [];
