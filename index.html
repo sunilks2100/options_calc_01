@@ -14,7 +14,6 @@
       --accent: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
-      --red: #f87171;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
@@ -24,7 +23,7 @@
     .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
       background: var(--card);
       padding: 16px;
@@ -123,7 +122,7 @@
   <header>
     <div>
       <h1>OTM Option Seller Margin & Yield Scanner</h1>
-      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (≤ 1 month expiry) by maximum return on fixed capital • Dynamic Lot Sizes</small>
+      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (≤ 1 month expiry) by maximum return on fixed capital</small>
     </div>
     <span class="badge" id="dataModeBadge">LOADING DATA...</span>
   </header>
@@ -136,19 +135,19 @@
     <div>
       <label for="equityExchangeFilter">Equity Exchange</label>
       <select id="equityExchangeFilter">
-        <option value="ALL_EQ" selected>All Equity (NSE, BSE)</option>
-        <option value="NSE">NSE Only</option>
-        <option value="BSE">BSE Only</option>
-        <option value="NONE">None (Exclude Equity)</option>
+        <option value="ALL_EQ" selected>All Exchanges</option>
+        <option value="NSE">NSE</option>
+        <option value="BSE">BSE</option>
+        <option value="NONE">NONE</option>
       </select>
     </div>
     <div>
       <label for="commodityExchangeFilter">Commodity Exchange</label>
       <select id="commodityExchangeFilter">
-        <option value="ALL_COM" selected>All Commodity (MCX, NCO)</option>
-        <option value="MCX">MCX Only</option>
-        <option value="NCO">NCO Only</option>
-        <option value="NONE">None (Exclude Commodity)</option>
+        <option value="ALL_COM" selected>All Exchanges</option>
+        <option value="MCX">MCX</option>
+        <option value="NCO">NCO</option>
+        <option value="NONE">NONE</option>
       </select>
     </div>
     <div>
@@ -160,17 +159,16 @@
     <div>
       <label for="expiryTypeFilter">Expiry Type (≤ 1 Mo)</label>
       <select id="expiryTypeFilter">
-        <option value="WEEKLY" selected>Weekly Expiries Only</option>
-        <option value="MONTHLY">Monthly Expiries Only</option>
-        <option value="ALL">All (Weekly + Monthly)</option>
+        <option value="WEEKLY" selected>Weekly</option>
+        <option value="MONTHLY">Monthly</option>
       </select>
     </div>
     <div>
       <label for="optionTypeFilter">Option Type</label>
       <select id="optionTypeFilter">
-        <option value="ALL" selected>Calls & Puts (CE + PE)</option>
-        <option value="CE">OTM Calls Only (CE)</option>
-        <option value="PE">OTM Puts Only (PE)</option>
+        <option value="BOTH" selected>CE + PE</option>
+        <option value="CE">CE</option>
+        <option value="PE">PE</option>
       </select>
     </div>
     <div>
@@ -190,11 +188,15 @@
 
   <div class="top-pick">
     <div>
-      <h2 id="topPickTitle">Top Return-on-Margin Opportunity</h2>
-      <p id="topPickDesc">Evaluating liquid >5% OTM contracts...</p>
+      <h2 id="topPickTitle">N/A</h2>
+      <p id="topPickDesc">N/A</p>
       <p class="fallback-note" id="marginFallbackNote" style="display:none;"></p>
     </div>
-    <div class="stats-grid" id="topPickStats"></div>
+    <div class="stats-grid" id="topPickStats">
+      <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+    </div>
   </div>
 
   <div class="table-wrap">
@@ -208,39 +210,26 @@
           <th>OTM %</th>
           <th>LTP (₹)</th>
           <th>Volume</th>
-          <th>Lot Size (Editable)</th>
+          <th>Lot Size</th>
           <th>SPAN + Exposure / Lot</th>
           <th>Sellable Lots</th>
           <th>Max Profit (₹)</th>
           <th>ROI / Lot</th>
         </tr>
       </thead>
-      <tbody id="scannerBody"></tbody>
+      <tbody id="scannerBody">
+        <tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>
+      </tbody>
     </table>
   </div>
 
   <div class="disclaimer">
-    * Only contracts expiring within 1 month (≤ 31 calendar days) are included. Lot sizes refresh daily from official exchange/broker contract masters, and you can also click any Lot Size cell in the table to adjust it manually on the fly.
+    * Only live contracts from <code>data.json</code> expiring within 1 month (≤ 31 calendar days) are shown. Strikes without valid margin calculations are excluded from suggested picks and step down to the next lower strike with calculable margin.
   </div>
 </div>
 
 <script>
-  const FALLBACK_CONTRACTS = [
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 24450, type: "PE", ltp: 1.15, volume: 642100, lotSize: 65, otmPct: 4.97, spanMargin: 112400, exposureMargin: 33447, totalMarginPerLot: 145847, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 24400, type: "PE", ltp: 1.05, volume: 812400, lotSize: 65, otmPct: 5.16, spanMargin: 110200, exposureMargin: 33447, totalMarginPerLot: 143647, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 27050, type: "CE", ltp: 0.95, volume: 530900, lotSize: 65, otmPct: 5.14, spanMargin: 109800, exposureMargin: 33447, totalMarginPerLot: 143247, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 25728.55, strike: 23000, type: "PE", ltp: 0.50, volume: 750555, lotSize: 65, otmPct: 10.61, spanMargin: 89200, exposureMargin: 33447, totalMarginPerLot: 122647, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-29", expiryType: "MONTHLY", spot: 25728.55, strike: 24400, type: "PE", ltp: 14.80, volume: 418200, lotSize: 65, otmPct: 5.16, spanMargin: 118500, exposureMargin: 33447, totalMarginPerLot: 151947, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "BANKNIFTY", expiry: "2026-12-29", expiryType: "MONTHLY", spot: 53400, strike: 56100, type: "CE", ltp: 44.0, volume: 245000, lotSize: 30, otmPct: 5.06, spanMargin: 122400, exposureMargin: 32040, totalMarginPerLot: 154440, marginStatus: "OK" },
-    { exchange: "NSE", symbol: "MIDCPNIFTY", expiry: "2026-12-28", expiryType: "MONTHLY", spot: 12850, strike: 13500, type: "CE", ltp: 18.5, volume: 185400, lotSize: 120, otmPct: 5.06, spanMargin: 118200, exposureMargin: 30840, totalMarginPerLot: 149040, marginStatus: "OK" },
-    { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-24", expiryType: "WEEKLY", spot: 84600, strike: 88900, type: "CE", ltp: 36.0, volume: 390500, lotSize: 20, otmPct: 5.08, spanMargin: 124500, exposureMargin: 33840, totalMarginPerLot: 158340, marginStatus: "OK" },
-    { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-31", expiryType: "MONTHLY", spot: 84600, strike: 80300, type: "PE", ltp: 78.0, volume: 214000, lotSize: 20, otmPct: 5.08, spanMargin: 127200, exposureMargin: 33840, totalMarginPerLot: 161040, marginStatus: "OK" },
-    { exchange: "MCX", symbol: "CRUDEOIL", expiry: "2027-01-16", expiryType: "MONTHLY", spot: 5920, strike: 6250, type: "CE", ltp: 24.5, volume: 34200, lotSize: 100, otmPct: 5.57, spanMargin: 74200, exposureMargin: 17760, totalMarginPerLot: 91960, marginStatus: "OK" },
-    { exchange: "MCX", symbol: "NATURALGAS", expiry: "2027-01-15", expiryType: "MONTHLY", spot: 248, strike: 265, type: "CE", ltp: 5.4, volume: 94200, lotSize: 1250, otmPct: 6.85, spanMargin: 47200, exposureMargin: 10850, totalMarginPerLot: 58050, marginStatus: "OK" },
-    { exchange: "NCO", symbol: "GUARSEED10", expiry: "2027-01-18", expiryType: "MONTHLY", spot: 5340, strike: 5650, type: "CE", ltp: 21.0, volume: 4100, lotSize: 5, otmPct: 5.81, spanMargin: 2750, exposureMargin: 801, totalMarginPerLot: 3551, marginStatus: "OK" }
-  ];
-
-  let activeContracts = [...FALLBACK_CONTRACTS];
+  let activeContracts = [];
 
   function formatINR(num) {
     return "₹" + Math.round(num).toLocaleString("en-IN");
@@ -251,7 +240,7 @@
   }
 
   function isWithinOneMonth(expiryStr) {
-    if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return true;
+    if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return false;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const expDate = new Date(expiryStr + "T00:00:00");
@@ -323,10 +312,10 @@
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
       if (changedControlId === "equityExchangeFilter") {
         comSelect.value = "ALL_COM";
-        noticeMessages.push("Auto-selected All Commodity exchanges because Equity was set to None.");
+        noticeMessages.push("Auto-selected All Exchanges for Commodity because Equity was set to NONE.");
       } else {
         eqSelect.value = "ALL_EQ";
-        noticeMessages.push("Auto-selected All Equity exchanges because Commodity was set to None.");
+        noticeMessages.push("Auto-selected All Exchanges for Equity because Commodity was set to NONE.");
       }
     }
 
@@ -347,7 +336,7 @@
       (selectedSym === "ALL" || c.symbol === selectedSym)
     );
 
-    if (matchingScope.length > 0 && selectedExp !== "ALL") {
+    if (matchingScope.length > 0) {
       const hasSelectedExpiry = matchingScope.some(c => (c.expiryType || "MONTHLY") === selectedExp);
       if (!hasSelectedExpiry) {
         const hasMonthly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "MONTHLY");
@@ -360,8 +349,6 @@
         } else if (selectedExp === "MONTHLY" && hasWeekly) {
           expSelect.value = "WEEKLY";
           noticeMessages.push(`Auto-switched Expiry Type to Weekly because ${targetLabel} only has Weekly expiries available.`);
-        } else {
-          expSelect.value = "ALL";
         }
       }
     }
@@ -396,7 +383,25 @@
     });
   }
 
+  function renderNAState(message) {
+    document.getElementById("scannerBody").innerHTML =
+      `<tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
+    document.getElementById("topPickTitle").textContent = "N/A";
+    document.getElementById("topPickDesc").textContent = message || "N/A";
+    document.getElementById("marginFallbackNote").style.display = "none";
+    document.getElementById("topPickStats").innerHTML = `
+      <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+    `;
+  }
+
   function renderScanner() {
+    if (!activeContracts || activeContracts.length === 0) {
+      renderNAState("N/A — No live market data loaded yet.");
+      return;
+    }
+
     const capital = parseFloat(document.getElementById("capitalInput").value) || 0;
     const allowedEx = getAllowedExchanges();
     const symFilter = document.getElementById("symbolFilter").value;
@@ -412,8 +417,8 @@
       if (!isWithinOneMonth(c.expiry)) continue;
       if (!allowedEx.has(c.exchange)) continue;
       if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
-      if (expTypeFilter !== "ALL" && (c.expiryType || "MONTHLY") !== expTypeFilter) continue;
-      if (typeFilter !== "ALL" && c.type !== typeFilter) continue;
+      if ((c.expiryType || "MONTHLY") !== expTypeFilter) continue;
+      if (typeFilter !== "BOTH" && c.type !== typeFilter) continue;
       if (c.volume < minVol) continue;
       if (c.otmPct < minOtm) continue;
 
@@ -464,14 +469,10 @@
     const fallbackNoteEl = document.getElementById("marginFallbackNote");
 
     if (validEvaluated.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">No >${minOtm}% OTM contracts with calculable margins match your filters. Try lowering Min OTM % or changing Expiry Type.</td></tr>`;
-      document.getElementById("topPickTitle").textContent = "No Calculable Contracts Found";
-      document.getElementById("topPickDesc").textContent =
-        failedCandidates.length > 0
-          ? `Margin data was unavailable for ${contractLabel(failedCandidates[0])} and no lower strike had valid margin data.`
-          : "Adjust your filters or increase available capital.";
-      fallbackNoteEl.style.display = "none";
-      document.getElementById("topPickStats").innerHTML = "";
+      const msg = failedCandidates.length > 0
+        ? `N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} and no lower strike had valid margin data.`
+        : "N/A — No matching contracts found for current filters.";
+      renderNAState(msg);
       return;
     }
 
@@ -491,7 +492,7 @@
     const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
     if (skippedTop) {
       fallbackNoteEl.style.display = "block";
-      fallbackNoteEl.innerHTML = `⚠️ No margin data available for <strong>${contractLabel(skippedTop)}</strong> (LTP ₹${skippedTop.ltp.toFixed(2)}, ${skippedTop.otmPct.toFixed(2)}% OTM) — selected next available strike <strong>${contractLabel(best)}</strong> instead.`;
+      fallbackNoteEl.innerHTML = `No margin data available for <strong>${contractLabel(skippedTop)}</strong> (LTP ₹${skippedTop.ltp.toFixed(2)}, ${skippedTop.otmPct.toFixed(2)}% OTM) — used <strong>${contractLabel(best)}</strong> instead.`;
     } else {
       fallbackNoteEl.style.display = "none";
       fallbackNoteEl.textContent = "";
@@ -545,8 +546,11 @@
         <td>₹${row.ltp.toFixed(2)}</td>
         <td>${row.volume.toLocaleString("en-IN")}</td>
         <td>${row.lotSize}</td>
-        <td colspan="4" style="text-align:left;">
-          <span class="failed-badge">No margin data available for ${contractLabel(row)} — used ${row.fallbackUsed ? contractLabel(row.fallbackUsed) : "N/A"} instead</span>
+        <td>N/A</td>
+        <td>N/A</td>
+        <td>N/A</td>
+        <td style="text-align:left;">
+          <span class="failed-badge">No data available for ${contractLabel(row)} — used ${row.fallbackUsed ? contractLabel(row.fallbackUsed) : "N/A"}</span>
         </td>
       </tr>
     `).join("");
@@ -559,19 +563,19 @@
     const badge = document.getElementById("dataModeBadge");
     try {
       const res = await fetch("./data.json?t=" + Date.now());
-      if (!res.ok) throw new Error("data.json not generated yet");
+      if (!res.ok) throw new Error("data.json not available");
       const payload = await res.json();
       if (payload.contracts && payload.contracts.length > 0) {
         activeContracts = payload.contracts;
-        badge.textContent = "LIVE EXCHANGE SPAN • UPDATED " + payload.updated_at_ist;
+        badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
         badge.style.background = "#15803d";
       } else {
-        throw new Error("Empty data.json");
+        throw new Error("No contracts in data.json");
       }
     } catch (err) {
-      activeContracts = [...FALLBACK_CONTRACTS];
-      badge.textContent = "CALIBRATED SAMPLE DATA (RUN ACTION TO REFRESH)";
-      badge.style.background = "#0284c7";
+      activeContracts = [];
+      badge.textContent = "DATA: N/A";
+      badge.style.background = "#475569";
     }
     syncDependentFilters("init");
     renderScanner();
