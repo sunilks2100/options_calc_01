@@ -13,10 +13,11 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --green: #22c55e;
+      --amber: #f59e0b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 1400px; margin: 0 auto; }
+    .container { max-width: 1420px; margin: 0 auto; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
     h1 { font-size: 1.4rem; margin: 0; }
     .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
@@ -28,7 +29,7 @@
       padding: 16px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
     input, select, button {
@@ -38,10 +39,20 @@
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; border: none; }
     button:hover { opacity: 0.92; }
+    .auto-notice {
+      display: none;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--amber);
+      color: #fde68a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
     .top-pick {
       background: linear-gradient(135deg, #064e3b, #1e293b);
       border: 1px solid var(--green);
@@ -99,13 +110,21 @@
       <input type="number" id="capitalInput" value="300000" min="10000" step="10000" />
     </div>
     <div>
-      <label for="exchangeFilter">Exchange</label>
-      <select id="exchangeFilter">
-        <option value="ALL">All Exchanges (NSE, BSE, MCX, NCO)</option>
-        <option value="NSE">NSE (Indices)</option>
-        <option value="BSE">BSE (SENSEX / BANKEX)</option>
-        <option value="MCX">MCX (Commodities)</option>
-        <option value="NCO">NCO (NCDEX Agri)</option>
+      <label for="equityExchangeFilter">Equity Exchange</label>
+      <select id="equityExchangeFilter">
+        <option value="ALL_EQ" selected>All Equity (NSE, BSE)</option>
+        <option value="NSE">NSE Only</option>
+        <option value="BSE">BSE Only</option>
+        <option value="NONE">None (Exclude Equity)</option>
+      </select>
+    </div>
+    <div>
+      <label for="commodityExchangeFilter">Commodity Exchange</label>
+      <select id="commodityExchangeFilter">
+        <option value="ALL_COM" selected>All Commodity (MCX, NCO)</option>
+        <option value="MCX">MCX Only</option>
+        <option value="NCO">NCO Only</option>
+        <option value="NONE">None (Exclude Commodity)</option>
       </select>
     </div>
     <div>
@@ -117,22 +136,22 @@
     <div>
       <label for="expiryTypeFilter">Expiry Type (≤ 1 Mo)</label>
       <select id="expiryTypeFilter">
-        <option value="ALL">All (Weekly + Monthly)</option>
-        <option value="WEEKLY">Weekly Expiries Only</option>
+        <option value="WEEKLY" selected>Weekly Expiries Only</option>
         <option value="MONTHLY">Monthly Expiries Only</option>
+        <option value="ALL">All (Weekly + Monthly)</option>
       </select>
     </div>
     <div>
       <label for="optionTypeFilter">Option Type</label>
       <select id="optionTypeFilter">
-        <option value="ALL">Calls & Puts (CE + PE)</option>
+        <option value="ALL" selected>Calls & Puts (CE + PE)</option>
         <option value="CE">OTM Calls Only (CE)</option>
         <option value="PE">OTM Puts Only (PE)</option>
       </select>
     </div>
     <div>
       <label for="minVolumeInput">Min Traded Volume</label>
-      <input type="number" id="minVolumeInput" value="1000" min="0" step="500" />
+      <input type="number" id="minVolumeInput" value="1" min="1" step="1" />
     </div>
     <div>
       <label for="minOtmInput">Min OTM Distance (%)</label>
@@ -142,6 +161,8 @@
       <button id="recalcBtn">Calculate Best Strike</button>
     </div>
   </div>
+
+  <div class="auto-notice" id="autoNoticeBanner"></div>
 
   <div class="top-pick">
     <div>
@@ -174,7 +195,7 @@
   </div>
 
   <div class="disclaimer">
-    * Only contracts expiring within 1 month (≤ 31 calendar days) are included. Margin calculations combine exchange SPAN Risk Parameter arrays and Extreme Loss Margin (ELM). Verify exact portfolio margin on your broker terminal before placing orders.
+    * Only contracts expiring within 1 month (≤ 31 calendar days) are included. Weekly expiries are selected by default when available; when a selected underlying or exchange does not offer Weekly expiries (such as MIDCPNIFTY, BANKNIFTY, or commodities), the Expiry Type filter automatically switches to Monthly.
   </div>
 </div>
 
@@ -185,6 +206,8 @@
     { exchange: "NSE", symbol: "NIFTY", expiry: "2026-12-31", expiryType: "MONTHLY", spot: 24250, strike: 22950, type: "PE", ltp: 34.0, volume: 312000, lotSize: 75, otmPct: 5.36, spanMargin: 126400, exposureMargin: 36375, totalMarginPerLot: 162775 },
     { exchange: "NSE", symbol: "BANKNIFTY", expiry: "2026-12-30", expiryType: "MONTHLY", spot: 51800, strike: 54500, type: "CE", ltp: 42.5, volume: 245000, lotSize: 30, otmPct: 5.21, spanMargin: 118900, exposureMargin: 31080, totalMarginPerLot: 149980 },
     { exchange: "NSE", symbol: "BANKNIFTY", expiry: "2026-12-30", expiryType: "MONTHLY", spot: 51800, strike: 49100, type: "PE", ltp: 48.0, volume: 278400, lotSize: 30, otmPct: 5.21, spanMargin: 121200, exposureMargin: 31080, totalMarginPerLot: 152280 },
+    { exchange: "NSE", symbol: "MIDCPNIFTY", expiry: "2026-12-28", expiryType: "MONTHLY", spot: 12650, strike: 13300, type: "CE", ltp: 19.5, volume: 185400, lotSize: 120, otmPct: 5.14, spanMargin: 116400, exposureMargin: 30360, totalMarginPerLot: 146760 },
+    { exchange: "NSE", symbol: "MIDCPNIFTY", expiry: "2026-12-28", expiryType: "MONTHLY", spot: 12650, strike: 12000, type: "PE", ltp: 22.0, volume: 192300, lotSize: 120, otmPct: 5.14, spanMargin: 118200, exposureMargin: 30360, totalMarginPerLot: 148560 },
     { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-22", expiryType: "WEEKLY", spot: 79850, strike: 84000, type: "CE", ltp: 38.0, volume: 390500, lotSize: 20, otmPct: 5.20, spanMargin: 119400, exposureMargin: 31940, totalMarginPerLot: 151340 },
     { exchange: "BSE", symbol: "SENSEX", expiry: "2026-12-29", expiryType: "MONTHLY", spot: 79850, strike: 75700, type: "PE", ltp: 82.0, volume: 214000, lotSize: 20, otmPct: 5.20, spanMargin: 122800, exposureMargin: 31940, totalMarginPerLot: 154740 },
     { exchange: "MCX", symbol: "CRUDEOIL", expiry: "2027-01-16", expiryType: "MONTHLY", spot: 5920, strike: 6250, type: "CE", ltp: 24.5, volume: 34200, lotSize: 100, otmPct: 5.57, spanMargin: 74200, exposureMargin: 17760, totalMarginPerLot: 91960 },
@@ -207,39 +230,136 @@
     return diffDays >= 0 && diffDays <= 31;
   }
 
+  function getAllowedExchanges() {
+    const eqVal = document.getElementById("equityExchangeFilter").value;
+    const comVal = document.getElementById("commodityExchangeFilter").value;
+    const allowed = new Set();
+
+    if (eqVal === "ALL_EQ") {
+      allowed.add("NSE");
+      allowed.add("BSE");
+    } else if (eqVal !== "NONE") {
+      allowed.add(eqVal);
+    }
+
+    if (comVal === "ALL_COM") {
+      allowed.add("MCX");
+      allowed.add("NCO");
+    } else if (comVal !== "NONE") {
+      allowed.add(comVal);
+    }
+
+    return allowed;
+  }
+
+  function showAutoNotice(msg) {
+    const banner = document.getElementById("autoNoticeBanner");
+    if (!msg) {
+      banner.style.display = "none";
+      banner.textContent = "";
+    } else {
+      banner.style.display = "block";
+      banner.textContent = msg;
+    }
+  }
+
   function populateSymbolDropdown() {
-    const ex = document.getElementById("exchangeFilter").value;
+    const allowedEx = getAllowedExchanges();
     const symbolSelect = document.getElementById("symbolFilter");
     const currentVal = symbolSelect.value;
 
     const symbols = [...new Set(
       activeContracts
-        .filter(c => (ex === "ALL" || c.exchange === ex) && isWithinOneMonth(c.expiry))
+        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry))
         .map(c => c.symbol)
     )];
 
     symbolSelect.innerHTML = `<option value="ALL">All Contracts</option>` +
       symbols.map(s => `<option value="${s}">${s}</option>`).join("");
 
-    if (symbols.includes(currentVal)) symbolSelect.value = currentVal;
+    if (symbols.includes(currentVal)) {
+      symbolSelect.value = currentVal;
+    } else {
+      symbolSelect.value = "ALL";
+    }
+  }
+
+  function syncDependentFilters(changedControlId) {
+    let noticeMessages = [];
+    const eqSelect = document.getElementById("equityExchangeFilter");
+    const comSelect = document.getElementById("commodityExchangeFilter");
+    const symSelect = document.getElementById("symbolFilter");
+    const expSelect = document.getElementById("expiryTypeFilter");
+
+    // 1. Prevent both exchange groups from being NONE simultaneously
+    if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
+      if (changedControlId === "equityExchangeFilter") {
+        comSelect.value = "ALL_COM";
+        noticeMessages.push("Auto-selected All Commodity exchanges because Equity was set to None.");
+      } else {
+        eqSelect.value = "ALL_EQ";
+        noticeMessages.push("Auto-selected All Equity exchanges because Commodity was set to None.");
+      }
+    }
+
+    // 2. Refresh symbol list based on active exchanges
+    populateSymbolDropdown();
+
+    const allowedEx = getAllowedExchanges();
+    const selectedSym = symSelect.value;
+
+    // Prefer WEEKLY by default whenever switching exchanges or symbols (unless user explicitly picked MONTHLY/ALL)
+    if (changedControlId !== "expiryTypeFilter") {
+      expSelect.value = "WEEKLY";
+    }
+
+    const selectedExp = expSelect.value;
+
+    const matchingScope = activeContracts.filter(c =>
+      isWithinOneMonth(c.expiry) &&
+      allowedEx.has(c.exchange) &&
+      (selectedSym === "ALL" || c.symbol === selectedSym)
+    );
+
+    // 3. Check if selected Expiry Type exists for the chosen Symbol / Exchange
+    if (matchingScope.length > 0 && selectedExp !== "ALL") {
+      const hasSelectedExpiry = matchingScope.some(c => (c.expiryType || "MONTHLY") === selectedExp);
+      if (!hasSelectedExpiry) {
+        const hasMonthly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "MONTHLY");
+        const hasWeekly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "WEEKLY");
+
+        const targetLabel = selectedSym !== "ALL" ? selectedSym : "selected exchange";
+        if (selectedExp === "WEEKLY" && hasMonthly) {
+          expSelect.value = "MONTHLY";
+          noticeMessages.push(`Auto-switched Expiry Type to Monthly because ${targetLabel} does not have Weekly expiries.`);
+        } else if (selectedExp === "MONTHLY" && hasWeekly) {
+          expSelect.value = "WEEKLY";
+          noticeMessages.push(`Auto-switched Expiry Type to Weekly because ${targetLabel} only has Weekly expiries available.`);
+        } else {
+          expSelect.value = "ALL";
+        }
+      }
+    }
+
+    showAutoNotice(noticeMessages.join(" "));
   }
 
   function renderScanner() {
     const capital = parseFloat(document.getElementById("capitalInput").value) || 0;
-    const exFilter = document.getElementById("exchangeFilter").value;
+    const allowedEx = getAllowedExchanges();
     const symFilter = document.getElementById("symbolFilter").value;
     const expTypeFilter = document.getElementById("expiryTypeFilter").value;
     const typeFilter = document.getElementById("optionTypeFilter").value;
-    const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 0;
+    const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 1;
     const minOtm = parseFloat(document.getElementById("minOtmInput").value) || 0;
 
     const evaluated = [];
 
     for (const c of activeContracts) {
       if (!isWithinOneMonth(c.expiry)) continue;
-      if (exFilter !== "ALL" && c.exchange !== exFilter) continue;
+      if (!allowedEx.has(c.exchange)) continue;
       if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
-      if (expTypeFilter !== "ALL" && (c.expiryType || "WEEKLY") !== expTypeFilter) continue;
+      if (expTypeFilter !== "ALL" && (c.expiryType || "MONTHLY") !== expTypeFilter) continue;
       if (typeFilter !== "ALL" && c.type !== typeFilter) continue;
       if (c.volume < minVol) continue;
       if (c.otmPct < minOtm) continue;
@@ -254,7 +374,7 @@
 
       evaluated.push({
         ...c,
-        expiryType: c.expiryType || "WEEKLY",
+        expiryType: c.expiryType || "MONTHLY",
         premiumPerLot,
         sellableLots,
         totalMaxProfit,
@@ -266,7 +386,7 @@
 
     const tbody = document.getElementById("scannerBody");
     if (evaluated.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">No >${minOtm}% OTM contracts match your filters within 1 month expiry. Try lowering Minimum Volume or OTM %.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; color:var(--muted); padding:24px;">No >${minOtm}% OTM contracts match your filters within 1 month expiry. Try lowering Min OTM % or changing Expiry Type.</td></tr>`;
       document.getElementById("topPickTitle").textContent = "No Matching Contracts";
       document.getElementById("topPickDesc").textContent = "Adjust your filters or increase available capital.";
       document.getElementById("topPickStats").innerHTML = "";
@@ -337,16 +457,17 @@
       badge.textContent = "CALIBRATED SAMPLE DATA (RUN ACTION TO REFRESH)";
       badge.style.background = "#0284c7";
     }
-    populateSymbolDropdown();
+    syncDependentFilters("init");
     renderScanner();
   }
 
-  document.getElementById("exchangeFilter").addEventListener("change", () => {
-    populateSymbolDropdown();
-    renderScanner();
+  ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => {
+      syncDependentFilters(id);
+      renderScanner();
+    });
   });
-  document.getElementById("symbolFilter").addEventListener("change", renderScanner);
-  document.getElementById("expiryTypeFilter").addEventListener("change", renderScanner);
+
   document.getElementById("optionTypeFilter").addEventListener("change", renderScanner);
   document.getElementById("recalcBtn").addEventListener("click", renderScanner);
 
