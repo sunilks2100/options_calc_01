@@ -16,7 +16,11 @@ HEADERS = {
 
 MAX_DAYS_TO_EXPIRY = 31
 
-# Underlying index keys for NSE & BSE
+# Full Upstox v2 API & Instruments URLs
+INSTRUMENTS_URL = "".join(["https://", "upstox.com", "/market-quote/instruments/exchange/complete.json.gz"])
+OPTION_CHAIN_URL = "".join(["https://", "upstox.com", "/v2/option/chain"])
+MARGIN_API_URL = "".join(["https://", "upstox.com", "/v2/charges/margin"])
+
 UNDERLYINGS = [
     {"exchange": "NSE", "segment": "NSE_FO", "symbol": "NIFTY", "underlying_key": "NSE_INDEX|Nifty 50"},
     {"exchange": "NSE", "segment": "NSE_FO", "symbol": "BANKNIFTY", "underlying_key": "NSE_INDEX|Nifty Bank"},
@@ -46,14 +50,12 @@ def classify_expiries(expiry_dates):
     return valid_map
 
 def load_upstox_instruments():
-    """Download Upstox public daily instrument master (no auth needed) for dynamic lot sizes & MCX keys."""
-    url = "https://upstox.com"
-    resp = requests.get(url, timeout=30)
+    """Download Upstox public daily instrument master (complete.json.gz) for dynamic lot sizes & expiries."""
+    resp = requests.get(INSTRUMENTS_URL, timeout=30)
     resp.raise_for_status()
     with gzip.GzipFile(fileobj=io.BytesIO(resp.content)) as gz:
         instruments = json.loads(gz.read().decode("utf-8"))
 
-    # Map instrument_key -> lot_size, plus index expiries and MCX nearest futures underlying_key
     lot_map = {}
     expiries_by_underlying = {}
     mcx_underlyings = {}
@@ -69,7 +71,6 @@ def load_upstox_instruments():
         if lot > 0 and ikey:
             lot_map[ikey] = lot
 
-        # Collect option expiries for NSE_FO / BSE_FO / MCX_FO
         if seg in ("NSE_FO", "BSE_FO", "MCX_FO") and itype in ("CE", "PE"):
             exp_ms = item.get("expiry")
             if exp_ms:
@@ -78,7 +79,6 @@ def load_upstox_instruments():
                 if ukey:
                     expiries_by_underlying.setdefault(ukey, set()).add(dt_exp)
 
-        # Find active MCX futures contracts to use as underlying_key for MCX option chains
         if seg == "MCX_FO" and itype == "FUT":
             for comm in MCX_COMMODITIES:
                 if name == comm or tsym.startswith(comm):
@@ -99,9 +99,8 @@ def load_upstox_instruments():
 
 def fetch_upstox_option_chain(meta, expiry_iso, expiry_type, lot_map):
     """Fetch live OTM strikes, LTP, and volume from Upstox Option Chain API."""
-    url = "https://upstox.com"
     params = {"instrument_key": meta["underlying_key"], "expiry_date": expiry_iso}
-    resp = requests.get(url, headers=HEADERS, params=params, timeout=20)
+    resp = requests.get(OPTION_CHAIN_URL, headers=HEADERS, params=params, timeout=20)
     resp.raise_for_status()
     chain = resp.json().get("data", [])
     if not chain:
@@ -149,9 +148,8 @@ def fetch_upstox_option_chain(meta, expiry_iso, expiry_type, lot_map):
 
 def attach_upstox_margins(contracts):
     """Query Upstox Margin API in batches of 20 for exact SPAN + Exposure margins."""
-    url = "https://upstox.com"
     enriched = []
-    batch_size = 20  # Upstox margin endpoint accepts up to 20 instruments per request
+    batch_size = 20
 
     for i in range(0, len(contracts), batch_size):
         batch = contracts[i : i + batch_size]
@@ -160,20 +158,19 @@ def attach_upstox_margins(contracts):
                 "instrument_key": c["instrument_key"],
                 "quantity": c["lotSize"],
                 "transaction_type": "SELL",
-                "product": "D",  # Delivery / Carryforward (NRML)
+                "product": "D",
             }
             for c in batch
         ]
 
         try:
-            resp = requests.post(url, headers=HEADERS, json={"instruments": instruments_payload}, timeout=20)
+            resp = requests.post(MARGIN_API_URL, headers=HEADERS, json={"instruments": instruments_payload}, timeout=20)
             resp.raise_for_status()
             margins_list = resp.json().get("data", {}).get("margins", [])
         except Exception as e:
             print(f"Margin batch warning: {e}")
             margins_list = []
 
-        # Match returned margins back by instrument_key or position
         margin_by_key = {m.get("instrument_key"): m for m in margins_list if m.get("instrument_key")}
 
         for idx, c in enumerate(batch):
