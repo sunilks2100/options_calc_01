@@ -17,11 +17,6 @@ MAX_DAYS_TO_EXPIRY = 31  # Do not include contracts expiring beyond 1 month
 
 
 def classify_expiries(expiry_dates):
-    """
-    Given a list of datetime.date objects (all available expiries for an instrument),
-    return a dict mapping each date <= 31 days out to 'MONTHLY' (last expiry of that month)
-    or 'WEEKLY'.
-    """
     today = datetime.date.today()
     sorted_dates = sorted(set(expiry_dates))
     last_of_month = {}
@@ -94,7 +89,7 @@ def load_nse_span_and_elm():
 
 
 def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
-    """Fetch live NSE Option Chain for all expiries <= 1 month & compute SPAN + ELM."""
+    """Fetch live NSE Option Chain for expiries <= 1 month & flag strikes where SPAN lookup fails."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
     session.get("https://nseindia.com", timeout=10)
@@ -108,11 +103,10 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
     if not raw_expiries or not spot:
         return []
 
-    parsed_map = {}
-    for raw_str in raw_expiries:
-        d = datetime.datetime.strptime(raw_str, "%d-%b-%Y").date()
-        parsed_map[raw_str] = d
-
+    parsed_map = {
+        raw_str: datetime.datetime.strptime(raw_str, "%d-%b-%Y").date()
+        for raw_str in raw_expiries
+    }
     valid_expiry_types = classify_expiries(list(parsed_map.values()))
     today = datetime.date.today()
     base_elm = elm_lookup.get(symbol, 0.02)
@@ -143,7 +137,34 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
             if not (1.0 <= otm_pct <= 20.0):
                 continue
 
+            premium_per_lot = round(ltp * lot_size, 2)
             scan_val = span_lookup.get((symbol, exp_ymd, strike, opt_type))
+
+            # If SPAN XML file loaded but this strike is missing, mark marginStatus = FAILED
+            # so frontend skips it and explicitly names the lower strike it fell back to.
+            if span_lookup and scan_val is None:
+                rows.append({
+                    "exchange": "NSE",
+                    "symbol": symbol,
+                    "expiry": exp_iso,
+                    "expiryType": exp_type,
+                    "spot": spot,
+                    "strike": strike,
+                    "type": opt_type,
+                    "ltp": ltp,
+                    "volume": vol,
+                    "lotSize": lot_size,
+                    "otmPct": round(otm_pct, 2),
+                    "spanMargin": None,
+                    "exposureMargin": None,
+                    "totalMarginPerLot": None,
+                    "premiumPerLot": premium_per_lot,
+                    "roiPct": 0,
+                    "marginStatus": "FAILED",
+                    "marginError": "No SPAN data available for this strike",
+                })
+                continue
+
             if scan_val is not None:
                 span_margin = max(0.0, (scan_val + ltp) * lot_size)
                 source = "NSE SPAN XML"
@@ -154,7 +175,6 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
 
             exposure_margin = (spot * lot_size) * effective_elm
             total_margin = round(span_margin + exposure_margin, 2)
-            premium_per_lot = round(ltp * lot_size, 2)
 
             rows.append({
                 "exchange": "NSE",
@@ -173,13 +193,14 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
                 "totalMarginPerLot": total_margin,
                 "premiumPerLot": premium_per_lot,
                 "roiPct": round((premium_per_lot / total_margin) * 100, 2),
+                "marginStatus": "OK",
                 "marginSource": source,
             })
     return rows
 
 
 def fetch_bse_chain(scrip_cd, symbol, lot_size):
-    """Fetch live BSE Option Chain for all expiries <= 1 month & compute SPAN + ELM."""
+    """Fetch live BSE Option Chain for expiries <= 1 month & compute SPAN + ELM."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://bseindia.com"})
     session.get("https://bseindia.com", timeout=10)
@@ -189,12 +210,10 @@ def fetch_bse_chain(scrip_cd, symbol, lot_size):
     if not exp_list:
         return []
 
-    parsed_map = {}
-    for e in exp_list:
-        raw_str = e["ExpiryDate"]
-        d = datetime.datetime.strptime(raw_str, "%d %b %Y").date()
-        parsed_map[raw_str] = d
-
+    parsed_map = {
+        e["ExpiryDate"]: datetime.datetime.strptime(e["ExpiryDate"], "%d %b %Y").date()
+        for e in exp_list
+    }
     valid_expiry_types = classify_expiries(list(parsed_map.values()))
     today = datetime.date.today()
     rows = []
@@ -248,6 +267,7 @@ def fetch_bse_chain(scrip_cd, symbol, lot_size):
                     "totalMarginPerLot": total_margin,
                     "premiumPerLot": premium_per_lot,
                     "roiPct": round((premium_per_lot / total_margin) * 100, 2),
+                    "marginStatus": "OK",
                     "marginSource": "BSE Calibrated",
                 })
     return rows
@@ -313,6 +333,7 @@ def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
                 "totalMarginPerLot": total_margin,
                 "premiumPerLot": premium_per_lot,
                 "roiPct": round((premium_per_lot / total_margin) * 100, 2),
+                "marginStatus": "OK",
                 "marginSource": "MCX Calibrated",
             })
     return rows
@@ -344,7 +365,7 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"MCX {comm} error: {e}")
 
-    all_contracts.sort(key=lambda x: x["roiPct"], reverse=True)
+    all_contracts.sort(key=lambda x: x["premiumPerLot"], reverse=True)
 
     payload = {
         "updated_at_ist": (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %H:%M:%S IST"),
@@ -354,4 +375,4 @@ if __name__ == "__main__":
 
     with open("data.json", "w") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {len(all_contracts)} OTM contracts (<= 1 month expiry) to data.json")
+    print(f"Saved {len(all_contracts)} OTM contracts to data.json")
