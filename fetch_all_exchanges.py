@@ -1,8 +1,10 @@
 import io
+import os
 import json
 import time
 import zipfile
 import datetime
+import urllib.parse
 import xml.etree.ElementTree as ET
 import requests
 import pandas as pd
@@ -14,6 +16,12 @@ HEADERS = {
 }
 
 MAX_DAYS_TO_EXPIRY = 31
+RELAY_URL = os.environ.get("RELAY_URL", "").strip().rstrip("/")
+
+def via_relay(target_url):
+    if not RELAY_URL:
+        return target_url
+    return f"{RELAY_URL}/?url={urllib.parse.quote(target_url, safe='')}"
 
 EMERGENCY_LOT_SIZES = {
     ("NSE", "NIFTY"): 65,
@@ -27,15 +35,12 @@ EMERGENCY_LOT_SIZES = {
     ("MCX", "GOLDM"): 10,
 }
 
-
 def load_dynamic_lot_sizes():
-    """Fetch current lot sizes dynamically from public master CSVs (no API key required)."""
     exact_map = {}
     symbol_map = {}
 
-    # 1. Public daily instrument master CSV (NFO->NSE, BFO->BSE, MCX->MCX)
     try:
-        r = requests.get("https://kite.trade", headers=HEADERS, timeout=20)
+        r = requests.get(via_relay("https://kite.trade"), headers=HEADERS, timeout=25)
         if r.status_code == 200 and "instrument_token" in r.text[:200]:
             df = pd.read_csv(io.StringIO(r.text))
             df = df[df["exchange"].isin(["NFO", "BFO", "MCX"]) & df["instrument_type"].isin(["CE", "PE"])].copy()
@@ -55,12 +60,11 @@ def load_dynamic_lot_sizes():
     except Exception as e:
         print(f"Master instruments lot size fetch warning: {e}")
 
-    # 2. NSE official fo_mktlots.csv (tracks month-specific lot size revisions)
     try:
         session = requests.Session()
         session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
-        session.get("https://nseindia.com", timeout=10)
-        r_nse = session.get("https://nseindia.com", timeout=15)
+        session.get(via_relay("https://nseindia.com"), timeout=15)
+        r_nse = session.get(via_relay("https://nseindia.com"), timeout=20)
         if r_nse.status_code == 200 and "SYMBOL" in r_nse.text[:300].upper():
             df_lots = pd.read_csv(io.StringIO(r_nse.text))
             df_lots.columns = [c.strip() for c in df_lots.columns]
@@ -87,7 +91,6 @@ def load_dynamic_lot_sizes():
 
     return exact_map, symbol_map
 
-
 def resolve_lot_size(ui_exchange, symbol, expiry_iso, exact_map, symbol_map):
     sym_u = symbol.upper()
     if (ui_exchange, sym_u, expiry_iso) in exact_map:
@@ -95,7 +98,6 @@ def resolve_lot_size(ui_exchange, symbol, expiry_iso, exact_map, symbol_map):
     if (ui_exchange, sym_u) in symbol_map:
         return symbol_map[(ui_exchange, sym_u)]
     return EMERGENCY_LOT_SIZES.get((ui_exchange, sym_u), 1)
-
 
 def classify_expiries(expiry_dates):
     today = datetime.date.today()
@@ -114,13 +116,11 @@ def classify_expiries(expiry_dates):
             valid_map[d] = "MONTHLY" if is_monthly else "WEEKLY"
     return valid_map
 
-
 def load_nse_span_and_elm():
-    """Download NSE Clearing's official daily SPAN XML & Exposure Margin CSV."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
     try:
-        session.get("https://nseindia.com", timeout=10)
+        session.get(via_relay("https://nseindia.com"), timeout=15)
     except Exception:
         pass
 
@@ -134,8 +134,8 @@ def load_nse_span_and_elm():
 
         span_url = f"https://nseindia.com.{ymd}.s.zip"
         try:
-            r = session.get(span_url, timeout=20)
-            if r.status_code == 200:
+            r = session.get(via_relay(span_url), timeout=25)
+            if r.status_code == 200 and r.content[:2] == b"PK":
                 with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
                     spn_file = [f for f in zf.namelist() if f.endswith((".spn", ".xml"))][0]
                     xml_bytes = zf.read(spn_file)
@@ -154,8 +154,8 @@ def load_nse_span_and_elm():
                                 span_lookup[(sym, exp, strike, opt_type)] = max(scenarios)
 
                 elm_url = f"https://nseindia.com_{dmy}.csv"
-                r_elm = session.get(elm_url, timeout=15)
-                if r_elm.status_code == 200:
+                r_elm = session.get(via_relay(elm_url), timeout=20)
+                if r_elm.status_code == 200 and "SYMBOL" in r_elm.text[:200].upper():
                     df_elm = pd.read_csv(io.StringIO(r_elm.text))
                     df_elm.columns = [c.strip() for c in df_elm.columns]
                     for _, row in df_elm.iterrows():
@@ -168,16 +168,14 @@ def load_nse_span_and_elm():
 
     return span_lookup, elm_lookup
 
-
 def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
-    """Fetch live NSE Index Option Chain for expiries <= 1 month with dynamic lot sizes."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
-    session.get("https://nseindia.com", timeout=10)
+    session.get(via_relay("https://nseindia.com"), timeout=15)
     time.sleep(1)
 
     url = f"https://nseindia.com{symbol}"
-    resp = session.get(url, timeout=15)
+    resp = session.get(via_relay(url), timeout=20)
     resp.raise_for_status()
     data = resp.json()
 
@@ -281,15 +279,13 @@ def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
             })
     return rows
 
-
 def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
-    """Fetch live BSE Option Chain (SENSEX, BANKEX) with dynamic lot sizes."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://bseindia.com"})
-    session.get("https://bseindia.com", timeout=10)
+    session.get(via_relay("https://bseindia.com"), timeout=15)
 
     exp_url = f"https://bseindia.com{scrip_cd}"
-    exp_list = session.get(exp_url, timeout=15).json().get("Table1", [])
+    exp_list = session.get(via_relay(exp_url), timeout=20).json().get("Table1", [])
     if not exp_list:
         return []
 
@@ -310,8 +306,8 @@ def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
         lot_size = resolve_lot_size("BSE", symbol, exp_iso, exact_lots, symbol_lots)
         effective_elm = 0.02 + (0.02 if dt_exp == today else 0.0)
 
-        oc_url = f"https://bseindia.com{raw_exp}&scrip_cd={scrip_cd}&strprice=0"
-        table = session.get(oc_url, timeout=15).json().get("Table", [])
+        oc_url = f"https://bseindia.com{urllib.parse.quote(raw_exp)}&scrip_cd={scrip_cd}&strprice=0"
+        table = session.get(via_relay(oc_url), timeout=20).json().get("Table", [])
         if not table:
             continue
 
@@ -356,19 +352,17 @@ def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
                 })
     return rows
 
-
 def fetch_mcx_chain(commodity, exact_lots, symbol_lots, base_span_pct=0.165, elm_pct=0.03):
-    """Fetch live MCX Commodity Option Chain with dynamic lot sizes."""
     session = requests.Session()
     session.headers.update({
         **HEADERS,
         "Content-Type": "application/json; charset=utf-8",
         "Referer": "https://mcxindia.com",
     })
-    session.get("https://mcxindia.com", timeout=10)
+    session.get(via_relay("https://mcxindia.com"), timeout=15)
 
     url = "https://mcxindia.com"
-    resp = session.post(url, json={"Commodity": commodity, "Expiry": ""}, timeout=15)
+    resp = session.post(via_relay(url), json={"Commodity": commodity, "Expiry": ""}, timeout=20)
     resp.raise_for_status()
     records = resp.json().get("d", {}).get("Data", [])
     if not records:
@@ -428,7 +422,6 @@ def fetch_mcx_chain(commodity, exact_lots, symbol_lots, base_span_pct=0.165, elm
                 "marginSource": "MCX Calibrated",
             })
     return rows
-
 
 if __name__ == "__main__":
     exact_lots, symbol_lots = load_dynamic_lot_sizes()
