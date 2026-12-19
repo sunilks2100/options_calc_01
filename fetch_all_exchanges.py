@@ -13,6 +13,31 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
+MAX_DAYS_TO_EXPIRY = 31  # Do not include contracts expiring beyond 1 month
+
+
+def classify_expiries(expiry_dates):
+    """
+    Given a list of datetime.date objects (all available expiries for an instrument),
+    return a dict mapping each date <= 31 days out to 'MONTHLY' (last expiry of that month)
+    or 'WEEKLY'.
+    """
+    today = datetime.date.today()
+    sorted_dates = sorted(set(expiry_dates))
+    last_of_month = {}
+    for d in sorted_dates:
+        ym = (d.year, d.month)
+        if ym not in last_of_month or d > last_of_month[ym]:
+            last_of_month[ym] = d
+
+    valid_map = {}
+    for d in sorted_dates:
+        days_out = (d - today).days
+        if 0 <= days_out <= MAX_DAYS_TO_EXPIRY:
+            is_monthly = (d == last_of_month[(d.year, d.month)])
+            valid_map[d] = "MONTHLY" if is_monthly else "WEEKLY"
+    return valid_map
+
 
 def load_nse_span_and_elm():
     """Download NSE Clearing's official daily SPAN XML & Exposure Margin CSV (zero auth)."""
@@ -69,7 +94,7 @@ def load_nse_span_and_elm():
 
 
 def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
-    """Fetch live NSE Index Option Chain and compute exact SPAN + Exposure margin."""
+    """Fetch live NSE Option Chain for all expiries <= 1 month & compute SPAN + ELM."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
     session.get("https://nseindia.com", timeout=10)
@@ -79,24 +104,32 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
     data = session.get(url, timeout=15).json()
     records = data.get("records", {})
     spot = float(records.get("underlyingValue", 0))
-    expiries = records.get("expiryDates", [])
-    if not expiries or not spot:
+    raw_expiries = records.get("expiryDates", [])
+    if not raw_expiries or not spot:
         return []
 
-    nearest_raw = expiries[0]
-    dt_exp = datetime.datetime.strptime(nearest_raw, "%d-%b-%Y")
-    exp_ymd = dt_exp.strftime("%Y%m%d")
-    exp_iso = dt_exp.strftime("%Y-%m-%d")
-    is_expiry_day = dt_exp.date() == datetime.date.today()
+    parsed_map = {}
+    for raw_str in raw_expiries:
+        d = datetime.datetime.strptime(raw_str, "%d-%b-%Y").date()
+        parsed_map[raw_str] = d
 
+    valid_expiry_types = classify_expiries(list(parsed_map.values()))
+    today = datetime.date.today()
     base_elm = elm_lookup.get(symbol, 0.02)
-    effective_elm = base_elm + (0.02 if is_expiry_day else 0.0)
 
     rows = []
     for item in records.get("data", []):
-        if item.get("expiryDate") != nearest_raw:
+        raw_exp = item.get("expiryDate")
+        dt_exp = parsed_map.get(raw_exp)
+        if not dt_exp or dt_exp not in valid_expiry_types:
             continue
+
+        exp_type = valid_expiry_types[dt_exp]
+        exp_ymd = dt_exp.strftime("%Y%m%d")
+        exp_iso = dt_exp.strftime("%Y-%m-%d")
+        effective_elm = base_elm + (0.02 if dt_exp == today else 0.0)
         strike = float(item["strikePrice"])
+
         for opt_type in ("CE", "PE"):
             leg = item.get(opt_type)
             if not leg:
@@ -107,7 +140,7 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
                 continue
 
             otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-            if not (1.0 <= otm_pct <= 12.0):
+            if not (1.0 <= otm_pct <= 20.0):
                 continue
 
             scan_val = span_lookup.get((symbol, exp_ymd, strike, opt_type))
@@ -115,7 +148,7 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
                 span_margin = max(0.0, (scan_val + ltp) * lot_size)
                 source = "NSE SPAN XML"
             else:
-                otm_disc = max(0.55, 1.0 - otm_pct * 0.045)
+                otm_disc = max(0.50, 1.0 - otm_pct * 0.04)
                 span_margin = (spot * lot_size) * 0.105 * otm_disc
                 source = "NSE Calibrated"
 
@@ -127,6 +160,7 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
                 "exchange": "NSE",
                 "symbol": symbol,
                 "expiry": exp_iso,
+                "expiryType": exp_type,
                 "spot": spot,
                 "strike": strike,
                 "type": opt_type,
@@ -145,7 +179,7 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
 
 
 def fetch_bse_chain(scrip_cd, symbol, lot_size):
-    """Fetch live BSE Option Chain (SENSEX, BANKEX) & compute SPAN + ELM."""
+    """Fetch live BSE Option Chain for all expiries <= 1 month & compute SPAN + ELM."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://bseindia.com"})
     session.get("https://bseindia.com", timeout=10)
@@ -155,61 +189,72 @@ def fetch_bse_chain(scrip_cd, symbol, lot_size):
     if not exp_list:
         return []
 
-    nearest_exp = exp_list[0]["ExpiryDate"]
-    dt_exp = datetime.datetime.strptime(nearest_exp, "%d %b %Y")
-    exp_iso = dt_exp.strftime("%Y-%m-%d")
-    is_expiry_day = dt_exp.date() == datetime.date.today()
+    parsed_map = {}
+    for e in exp_list:
+        raw_str = e["ExpiryDate"]
+        d = datetime.datetime.strptime(raw_str, "%d %b %Y").date()
+        parsed_map[raw_str] = d
 
-    oc_url = f"https://bseindia.com{nearest_exp}&scrip_cd={scrip_cd}&strprice=0"
-    table = session.get(oc_url, timeout=15).json().get("Table", [])
-    if not table:
-        return []
-
-    spot = float(str(table[0].get("UlaValue", "0")).replace(",", ""))
-    effective_elm = 0.02 + (0.02 if is_expiry_day else 0.0)
-
+    valid_expiry_types = classify_expiries(list(parsed_map.values()))
+    today = datetime.date.today()
     rows = []
-    for item in table:
-        strike = float(str(item.get("Strike_Price", "0")).replace(",", ""))
-        for opt_type, prefix in (("CE", "C_"), ("PE", "P_")):
-            ltp = float(str(item.get(f"{prefix}Last_Trd_Price", "0")).replace(",", "") or 0)
-            vol = int(float(str(item.get(f"{prefix}Vol_Traded", "0")).replace(",", "") or 0))
-            if ltp <= 0 or vol <= 0 or spot <= 0:
-                continue
 
-            otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-            if not (1.0 <= otm_pct <= 12.0):
-                continue
+    for raw_exp, dt_exp in parsed_map.items():
+        if dt_exp not in valid_expiry_types:
+            continue
 
-            otm_disc = max(0.55, 1.0 - otm_pct * 0.045)
-            span_margin = (spot * lot_size) * 0.106 * otm_disc
-            exposure_margin = (spot * lot_size) * effective_elm
-            total_margin = round(span_margin + exposure_margin, 2)
-            premium_per_lot = round(ltp * lot_size, 2)
+        exp_type = valid_expiry_types[dt_exp]
+        exp_iso = dt_exp.strftime("%Y-%m-%d")
+        effective_elm = 0.02 + (0.02 if dt_exp == today else 0.0)
 
-            rows.append({
-                "exchange": "BSE",
-                "symbol": symbol,
-                "expiry": exp_iso,
-                "spot": spot,
-                "strike": strike,
-                "type": opt_type,
-                "ltp": ltp,
-                "volume": vol,
-                "lotSize": lot_size,
-                "otmPct": round(otm_pct, 2),
-                "spanMargin": round(span_margin, 2),
-                "exposureMargin": round(exposure_margin, 2),
-                "totalMarginPerLot": total_margin,
-                "premiumPerLot": premium_per_lot,
-                "roiPct": round((premium_per_lot / total_margin) * 100, 2),
-                "marginSource": "BSE Calibrated",
-            })
+        oc_url = f"https://bseindia.com{raw_exp}&scrip_cd={scrip_cd}&strprice=0"
+        table = session.get(oc_url, timeout=15).json().get("Table", [])
+        if not table:
+            continue
+
+        spot = float(str(table[0].get("UlaValue", "0")).replace(",", ""))
+        for item in table:
+            strike = float(str(item.get("Strike_Price", "0")).replace(",", ""))
+            for opt_type, prefix in (("CE", "C_"), ("PE", "P_")):
+                ltp = float(str(item.get(f"{prefix}Last_Trd_Price", "0")).replace(",", "") or 0)
+                vol = int(float(str(item.get(f"{prefix}Vol_Traded", "0")).replace(",", "") or 0))
+                if ltp <= 0 or vol <= 0 or spot <= 0:
+                    continue
+
+                otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
+                if not (1.0 <= otm_pct <= 20.0):
+                    continue
+
+                otm_disc = max(0.50, 1.0 - otm_pct * 0.04)
+                span_margin = (spot * lot_size) * 0.106 * otm_disc
+                exposure_margin = (spot * lot_size) * effective_elm
+                total_margin = round(span_margin + exposure_margin, 2)
+                premium_per_lot = round(ltp * lot_size, 2)
+
+                rows.append({
+                    "exchange": "BSE",
+                    "symbol": symbol,
+                    "expiry": exp_iso,
+                    "expiryType": exp_type,
+                    "spot": spot,
+                    "strike": strike,
+                    "type": opt_type,
+                    "ltp": ltp,
+                    "volume": vol,
+                    "lotSize": lot_size,
+                    "otmPct": round(otm_pct, 2),
+                    "spanMargin": round(span_margin, 2),
+                    "exposureMargin": round(exposure_margin, 2),
+                    "totalMarginPerLot": total_margin,
+                    "premiumPerLot": premium_per_lot,
+                    "roiPct": round((premium_per_lot / total_margin) * 100, 2),
+                    "marginSource": "BSE Calibrated",
+                })
     return rows
 
 
 def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
-    """Fetch live MCX Commodity Option Chain & compute SPAN + ELM."""
+    """Fetch live MCX Commodity Option Chain for expiries <= 1 month & compute SPAN + ELM."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://mcxindia.com"})
     session.get("https://mcxindia.com", timeout=10)
@@ -220,14 +265,21 @@ def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
         return []
 
     spot = float(records[0].get("UnderlyingValue", 0))
-    exp_raw = records[0].get("ExpiryDate", "")
-    exp_iso = datetime.datetime.strptime(exp_raw, "%d%b%Y").strftime("%Y-%m-%d")
+    raw_expiries = {r.get("ExpiryDate", "") for r in records if r.get("ExpiryDate")}
+    parsed_map = {raw: datetime.datetime.strptime(raw, "%d%b%Y").date() for raw in raw_expiries}
+    valid_expiry_types = classify_expiries(list(parsed_map.values()))
 
     rows = []
     for item in records:
-        if item.get("ExpiryDate") != exp_raw:
+        raw_exp = item.get("ExpiryDate", "")
+        dt_exp = parsed_map.get(raw_exp)
+        if not dt_exp or dt_exp not in valid_expiry_types:
             continue
+
+        exp_type = valid_expiry_types[dt_exp]
+        exp_iso = dt_exp.strftime("%Y-%m-%d")
         strike = float(item.get("StrikePrice", 0))
+
         for opt_type, prefix in (("CE", "CE_"), ("PE", "PE_")):
             ltp = float(item.get(f"{prefix}LTP", 0) or 0)
             vol = int(item.get(f"{prefix}Volume", 0) or 0)
@@ -235,10 +287,10 @@ def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
                 continue
 
             otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-            if not (1.0 <= otm_pct <= 15.0):
+            if not (1.0 <= otm_pct <= 22.0):
                 continue
 
-            otm_disc = max(0.55, 1.0 - otm_pct * 0.04)
+            otm_disc = max(0.50, 1.0 - otm_pct * 0.035)
             span_margin = (spot * lot_size) * base_span_pct * otm_disc
             exposure_margin = (spot * lot_size) * elm_pct
             total_margin = round(span_margin + exposure_margin, 2)
@@ -248,6 +300,7 @@ def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
                 "exchange": "MCX",
                 "symbol": commodity,
                 "expiry": exp_iso,
+                "expiryType": exp_type,
                 "spot": spot,
                 "strike": strike,
                 "type": opt_type,
@@ -301,4 +354,4 @@ if __name__ == "__main__":
 
     with open("data.json", "w") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {len(all_contracts)} OTM contracts to data.json")
+    print(f"Saved {len(all_contracts)} OTM contracts (<= 1 month expiry) to data.json")
