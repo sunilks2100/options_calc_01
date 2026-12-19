@@ -17,9 +17,10 @@ HEADERS = {
 MAX_DAYS_TO_EXPIRY = 31
 
 # Full Upstox v2 API & Instruments URLs
-INSTRUMENTS_URL = "".join(["https://", "upstox.com", "/market-quote/instruments/exchange/complete.json.gz"])
-OPTION_CHAIN_URL = "".join(["https://", "upstox.com", "/v2/option/chain"])
-MARGIN_API_URL = "".join(["https://", "upstox.com", "/v2/charges/margin"])
+INSTRUMENTS_URL = "".join(["https://", "assets.", "upstox.com", "/market-quote/instruments/exchange/complete.json.gz"])
+OPTION_CHAIN_URL = "".join(["https://", "api.", "upstox.com", "/v2/option/chain"])
+MARGIN_API_URL = "".join(["https://", "api.", "upstox.com", "/v2/charges/margin"])
+
 
 UNDERLYINGS = [
     {"exchange": "NSE", "segment": "NSE_FO", "symbol": "NIFTY", "underlying_key": "NSE_INDEX|Nifty 50"},
