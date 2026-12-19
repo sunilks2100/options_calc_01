@@ -55,7 +55,7 @@ def load_upstox_instruments():
         instruments = json.loads(gz.read().decode("utf-8"))
 
     lot_map = {}
-    expiries_by_sym = {}   # key: (segment, name) -> set of dates
+    expiries_by_sym = {}
     mcx_underlyings = {}
 
     for item in instruments:
@@ -69,7 +69,6 @@ def load_upstox_instruments():
         if lot > 0 and ikey:
             lot_map[ikey] = lot
 
-        # Match expiries reliably by (segment, name)
         if seg in ("NSE_FO", "BSE_FO", "MCX_FO") and itype in ("CE", "PE"):
             exp_ms = item.get("expiry")
             if exp_ms and name:
@@ -117,7 +116,10 @@ def fetch_upstox_option_chain(meta, expiry_iso, expiry_type, lot_map):
             mkt = leg.get("market_data", {})
             ltp = float(mkt.get("ltp", 0) or mkt.get("close_price", 0) or 0)
             vol = int(mkt.get("volume", 0) or 0)
-            if ltp <= 0 or not ikey:
+            oi = int(mkt.get("oi", 0) or 0)
+
+            # Avoid strikes with zero Open Interest or invalid price
+            if ltp <= 0 or oi <= 0 or not ikey:
                 continue
 
             otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
@@ -136,6 +138,7 @@ def fetch_upstox_option_chain(meta, expiry_iso, expiry_type, lot_map):
                 "type": opt_type,
                 "ltp": ltp,
                 "volume": vol,
+                "oi": oi,
                 "lotSize": lot_size,
                 "otmPct": round(otm_pct, 2),
                 "premiumPerLot": round(ltp * lot_size, 2),
@@ -214,7 +217,7 @@ if __name__ == "__main__":
         for exp_iso, exp_type in sorted(valid_expiries.items()):
             try:
                 rows = fetch_upstox_option_chain(meta, exp_iso, exp_type, lot_map)
-                print(f"  -> {exp_iso} ({exp_type}): {len(rows)} OTM strikes")
+                print(f"  -> {exp_iso} ({exp_type}): {len(rows)} OTM strikes with OI > 0")
                 raw_contracts.extend(rows)
                 time.sleep(0.2)
             except Exception as e:
