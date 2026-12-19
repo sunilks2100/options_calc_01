@@ -130,12 +130,12 @@
   <div class="controls">
     <div>
       <label for="capitalInput">Available Margin (₹)</label>
-      <input type="number" id="capitalInput" value="300000" min="10000" step="10000" />
+      <input type="number" id="capitalInput" value="2000000" min="10000" step="10000" />
     </div>
     <div>
       <label for="equityExchangeFilter">Equity Exchange</label>
       <select id="equityExchangeFilter">
-        <option value="ALL_EQ" selected>All Exchanges</option>
+        <option value="ALL_EQ" selected>Exchanges</option>
         <option value="NSE">NSE</option>
         <option value="BSE">BSE</option>
         <option value="NONE">NONE</option>
@@ -144,7 +144,7 @@
     <div>
       <label for="commodityExchangeFilter">Commodity Exchange</label>
       <select id="commodityExchangeFilter">
-        <option value="ALL_COM" selected>All Exchanges</option>
+        <option value="ALL_COM" selected>Exchanges</option>
         <option value="MCX">MCX</option>
         <option value="NCO">NCO</option>
         <option value="NONE">NONE</option>
@@ -153,7 +153,7 @@
     <div>
       <label for="symbolFilter">Index / Underlying</label>
       <select id="symbolFilter">
-        <option value="ALL">All Contracts</option>
+        <option value="ALL">Contracts</option>
       </select>
     </div>
     <div>
@@ -166,23 +166,23 @@
     <div>
       <label for="expiryDateFilter">Expiry Date</label>
       <select id="expiryDateFilter">
-        <option value="NEAREST">Next Coming Expiry</option>
+        <option value="NONE">N/A</option>
       </select>
     </div>
     <div>
       <label for="optionTypeFilter">Option Type</label>
       <select id="optionTypeFilter">
-        <option value="BOTH" selected>CE + PE</option>
-        <option value="CE">CE</option>
+        <option value="CE" selected>CE</option>
         <option value="PE">PE</option>
+        <option value="BOTH">CE + PE</option>
       </select>
     </div>
     <div>
       <label for="minVolumeInput">Min Traded Volume</label>
-      <input type="number" id="minVolumeInput" value="0" min="0" step="100" />
+      <input type="number" id="minVolumeInput" value="1" min="0" step="1" />
     </div>
     <div>
-      <label for="minOtmInput">Min OTM Distance (%)</label>
+      <label for="minOtmInput">OTM %</label>
       <input type="number" id="minOtmInput" value="5.0" min="0" max="30" step="0.5" />
     </div>
     <div style="display:flex; align-items:flex-end;">
@@ -256,7 +256,6 @@
   }
 
   function hasValidOI(c) {
-    // Exclude strikes with 0 Open Interest (when oi field is present)
     if (typeof c.oi === "number") return c.oi > 0;
     return true;
   }
@@ -305,7 +304,7 @@
         .map(c => c.symbol)
     )];
 
-    symbolSelect.innerHTML = `<option value="ALL">All Contracts</option>` +
+    symbolSelect.innerHTML = `<option value="ALL">Contracts</option>` +
       symbols.map(s => `<option value="${s}">${s}</option>`).join("");
 
     if (symbols.includes(currentVal)) {
@@ -339,10 +338,8 @@
       return;
     }
 
-    // Default to the very next upcoming expiry date (dates[0])
-    dateSelect.innerHTML = dates.map((d, idx) =>
-      `<option value="${d}">${d}${idx === 0 ? " (Next)" : ""}</option>`
-    ).join("");
+    // Default to the earliest upcoming expiry date without "(Next)" text
+    dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
 
     if (preserveSelection && dates.includes(prevVal)) {
       dateSelect.value = prevVal;
@@ -361,10 +358,10 @@
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
       if (changedControlId === "equityExchangeFilter") {
         comSelect.value = "ALL_COM";
-        noticeMessages.push("Auto-selected All Exchanges for Commodity because Equity was set to NONE.");
+        noticeMessages.push("Auto-selected Commodity Exchanges because Equity was set to NONE.");
       } else {
         eqSelect.value = "ALL_EQ";
-        noticeMessages.push("Auto-selected All Exchanges for Equity because Commodity was set to NONE.");
+        noticeMessages.push("Auto-selected Equity Exchanges because Commodity was set to NONE.");
       }
     }
 
@@ -375,7 +372,6 @@
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
 
-    // Prefer WEEKLY whenever switching exchanges or symbols
     if (changedControlId !== "expiryTypeFilter" && changedControlId !== "expiryDateFilter") {
       expSelect.value = "WEEKLY";
     }
@@ -406,7 +402,6 @@
       }
     }
 
-    // Refresh Expiry Date dropdown and default to the next upcoming date
     populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
   }
