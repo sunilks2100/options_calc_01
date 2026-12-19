@@ -18,6 +18,14 @@ HEADERS = {
 MAX_DAYS_TO_EXPIRY = 31
 RELAY_URL = os.environ.get("RELAY_URL", "").strip().rstrip("/")
 
+# Full URLs constructed safely
+KITE_INSTRUMENTS_URL = "".join(["https://", "api.kite.trade", "/instruments"])
+NSE_BASE = "".join(["https://", "nseindia.com"])
+NSE_ARCHIVE_BASE = "".join(["https://", "nseindia.com"])
+BSE_BASE = "".join(["https://", "bseindia.com"])
+BSE_API_BASE = "".join(["https://", "bseindia.com"])
+MCX_BASE = "".join(["https://", "mcxindia.com"])
+
 def via_relay(target_url):
     if not RELAY_URL:
         return target_url
@@ -40,7 +48,7 @@ def load_dynamic_lot_sizes():
     symbol_map = {}
 
     try:
-        r = requests.get(via_relay("https://kite.trade"), headers=HEADERS, timeout=25)
+        r = requests.get(via_relay(KITE_INSTRUMENTS_URL), headers=HEADERS, timeout=25)
         if r.status_code == 200 and "instrument_token" in r.text[:200]:
             df = pd.read_csv(io.StringIO(r.text))
             df = df[df["exchange"].isin(["NFO", "BFO", "MCX"]) & df["instrument_type"].isin(["CE", "PE"])].copy()
@@ -62,9 +70,10 @@ def load_dynamic_lot_sizes():
 
     try:
         session = requests.Session()
-        session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
-        session.get(via_relay("https://nseindia.com"), timeout=15)
-        r_nse = session.get(via_relay("https://nseindia.com"), timeout=20)
+        session.headers.update({**HEADERS, "Referer": NSE_BASE})
+        session.get(via_relay(NSE_BASE), timeout=15)
+        mktlots_url = NSE_ARCHIVE_BASE + "/content/fo/fo_mktlots.csv"
+        r_nse = session.get(via_relay(mktlots_url), timeout=20)
         if r_nse.status_code == 200 and "SYMBOL" in r_nse.text[:300].upper():
             df_lots = pd.read_csv(io.StringIO(r_nse.text))
             df_lots.columns = [c.strip() for c in df_lots.columns]
@@ -118,9 +127,9 @@ def classify_expiries(expiry_dates):
 
 def load_nse_span_and_elm():
     session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
+    session.headers.update({**HEADERS, "Referer": NSE_BASE + "/all-reports-derivatives"})
     try:
-        session.get(via_relay("https://nseindia.com"), timeout=15)
+        session.get(via_relay(NSE_BASE), timeout=15)
     except Exception:
         pass
 
@@ -132,7 +141,7 @@ def load_nse_span_and_elm():
         ymd = dt.strftime("%Y%m%d")
         dmy = dt.strftime("%d%m%Y")
 
-        span_url = f"https://nseindia.com.{ymd}.s.zip"
+        span_url = NSE_ARCHIVE_BASE + f"/archives/nsccl/span/nsccl.{ymd}.s.zip"
         try:
             r = session.get(via_relay(span_url), timeout=25)
             if r.status_code == 200 and r.content[:2] == b"PK":
@@ -153,7 +162,7 @@ def load_nse_span_and_elm():
                             if scenarios:
                                 span_lookup[(sym, exp, strike, opt_type)] = max(scenarios)
 
-                elm_url = f"https://nseindia.com_{dmy}.csv"
+                elm_url = NSE_ARCHIVE_BASE + f"/archives/nsccl/volt/ael_{dmy}.csv"
                 r_elm = session.get(via_relay(elm_url), timeout=20)
                 if r_elm.status_code == 200 and "SYMBOL" in r_elm.text[:200].upper():
                     df_elm = pd.read_csv(io.StringIO(r_elm.text))
@@ -170,11 +179,11 @@ def load_nse_span_and_elm():
 
 def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
     session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
-    session.get(via_relay("https://nseindia.com"), timeout=15)
+    session.headers.update({**HEADERS, "Referer": NSE_BASE + "/option-chain"})
+    session.get(via_relay(NSE_BASE), timeout=15)
     time.sleep(1)
 
-    url = f"https://nseindia.com{symbol}"
+    url = NSE_BASE + f"/api/option-chain-indices?symbol={symbol}"
     resp = session.get(via_relay(url), timeout=20)
     resp.raise_for_status()
     data = resp.json()
@@ -281,10 +290,10 @@ def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
 
 def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
     session = requests.Session()
-    session.headers.update({**HEADERS, "Referer": "https://bseindia.com"})
-    session.get(via_relay("https://bseindia.com"), timeout=15)
+    session.headers.update({**HEADERS, "Referer": BSE_BASE + "/markets/Derivatives/DeriReports/DeriOptionchain.html"})
+    session.get(via_relay(BSE_BASE), timeout=15)
 
-    exp_url = f"https://bseindia.com{scrip_cd}"
+    exp_url = BSE_API_BASE + f"/BseIndiaAPI/api/ddlExpiry_New/w?ProductType=IO&scrip_cd={scrip_cd}"
     exp_list = session.get(via_relay(exp_url), timeout=20).json().get("Table1", [])
     if not exp_list:
         return []
@@ -306,7 +315,7 @@ def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
         lot_size = resolve_lot_size("BSE", symbol, exp_iso, exact_lots, symbol_lots)
         effective_elm = 0.02 + (0.02 if dt_exp == today else 0.0)
 
-        oc_url = f"https://bseindia.com{urllib.parse.quote(raw_exp)}&scrip_cd={scrip_cd}&strprice=0"
+        oc_url = BSE_API_BASE + f"/BseIndiaAPI/api/DerivOptionChain_IV/w?Expiry={urllib.parse.quote(raw_exp)}&scrip_cd={scrip_cd}&strprice=0"
         table = session.get(via_relay(oc_url), timeout=20).json().get("Table", [])
         if not table:
             continue
@@ -357,11 +366,11 @@ def fetch_mcx_chain(commodity, exact_lots, symbol_lots, base_span_pct=0.165, elm
     session.headers.update({
         **HEADERS,
         "Content-Type": "application/json; charset=utf-8",
-        "Referer": "https://mcxindia.com",
+        "Referer": MCX_BASE + "/market-data/option-chain",
     })
-    session.get(via_relay("https://mcxindia.com"), timeout=15)
+    session.get(via_relay(MCX_BASE + "/market-data/option-chain"), timeout=15)
 
-    url = "https://mcxindia.com"
+    url = MCX_BASE + "/backpage.aspx/GetOptionChain"
     resp = session.post(via_relay(url), json={"Commodity": commodity, "Expiry": ""}, timeout=20)
     resp.raise_for_status()
     records = resp.json().get("d", {}).get("Data", [])
