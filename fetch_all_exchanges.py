@@ -20,11 +20,11 @@ RELAY_URL = os.environ.get("RELAY_URL", "").strip().rstrip("/")
 
 # Exact subdomains required by each exchange
 KITE_INSTRUMENTS_URL = "".join(["https://", "api.kite.trade", "/instruments"])
-NSE_BASE = "".join(["https://", "nseindia.com"])
-NSE_ARCHIVE_BASE = "".join(["https://", "nseindia.com"])
-BSE_BASE = "".join(["https://", "bseindia.com"])
-BSE_API_BASE = "".join(["https://", "bseindia.com"])
-MCX_BASE = "".join(["https://", "mcxindia.com"])
+NSE_BASE = "https://" + "www." + "nseindia.com"
+NSE_ARCHIVE_BASE = "https://" + "nsearchives." + "nseindia.com"
+BSE_BASE = "https://" + "www." + "bseindia.com"
+BSE_API_BASE = "https://" + "api." + "bseindia.com"
+MCX_BASE = "https://" + "www." + "mcxindia.com"
 
 def via_relay(target_url):
     if not RELAY_URL:
