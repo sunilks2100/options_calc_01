@@ -1,4 +1,4 @@
-name: Auto-Update OTM Option Scanner
+name: Auto-Update OTM Option Scanner (Upstox)
 
 on:
   workflow_dispatch:
@@ -22,17 +22,17 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests pandas
+        run: pip install requests
 
-      - name: Run Option Chain & SPAN Margin Fetcher
+      - name: Fetch Live Option Chains & Margins via Upstox
         env:
-          RELAY_URL: ${{ vars.RELAY_URL }}
-        run: python fetch_all_exchanges.py
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+        run: python fetch_upstox_chain.py
 
       - name: Commit data.json if updated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
           git add data.json
-          git diff --staged --quiet || git commit -m "chore: update OTM option chain & margins"
+          git diff --staged --quiet || git commit -m "chore: update Upstox option chain & margins"
           git push
