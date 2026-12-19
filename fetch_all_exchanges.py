@@ -13,7 +13,98 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-MAX_DAYS_TO_EXPIRY = 31  # Do not include contracts expiring beyond 1 month
+MAX_DAYS_TO_EXPIRY = 31
+
+# Emergency fallback lot sizes only if all live master CSV downloads fail
+EMERGENCY_LOT_SIZES = {
+    ("NSE", "NIFTY"): 65,
+    ("NSE", "BANKNIFTY"): 30,
+    ("NSE", "FINNIFTY"): 60,
+    ("NSE", "MIDCPNIFTY"): 120,
+    ("BSE", "SENSEX"): 20,
+    ("BSE", "BANKEX"): 30,
+    ("MCX", "CRUDEOIL"): 100,
+    ("MCX", "NATURALGAS"): 1250,
+    ("MCX", "GOLDM"): 10,
+}
+
+
+def load_dynamic_lot_sizes():
+    """
+    Fetch current lot sizes dynamically without any API key:
+    1. Public broker instrument master CSV (NFO, BFO, MCX) updated daily at 8:00 AM IST
+    2. NSE official fo_mktlots.csv (tracks month-wise lot size revisions)
+    Returns:
+      - exact_map: {(ui_exchange, symbol, expiry_iso): lot_size}
+      - symbol_map: {(ui_exchange, symbol): lot_size}
+    """
+    exact_map = {}
+    symbol_map = {}
+
+    # Source 1: Public daily instrument master (covers NFO->NSE, BFO->BSE, MCX->MCX)
+    try:
+        r = requests.get("https://kite.trade", headers=HEADERS, timeout=20)
+        if r.status_code == 200:
+            df = pd.read_csv(io.StringIO(r.text))
+            df = df[df["exchange"].isin(["NFO", "BFO", "MCX"]) & df["instrument_type"].isin(["CE", "PE"])].copy()
+            ex_rename = {"NFO": "NSE", "BFO": "BSE", "MCX": "MCX"}
+            df["ui_ex"] = df["exchange"].map(ex_rename)
+            df["expiry_iso"] = pd.to_datetime(df["expiry"], errors="coerce").dt.strftime("%Y-%m-%d")
+
+            for _, row in df.dropna(subset=["expiry_iso", "lot_size"]).iterrows():
+                ui_ex = str(row["ui_ex"])
+                sym = str(row["name"]).strip().upper()
+                exp_iso = str(row["expiry_iso"])
+                lot = int(float(row["lot_size"]))
+                if lot > 0:
+                    exact_map[(ui_ex, sym, exp_iso)] = lot
+                    if (ui_ex, sym) not in symbol_map:
+                        symbol_map[(ui_ex, sym)] = lot
+    except Exception as e:
+        print(f"Master instruments lot size fetch warning: {e}")
+
+    # Source 2: NSE official fo_mktlots.csv (captures month-specific lot changes)
+    try:
+        session = requests.Session()
+        session.headers.update({**HEADERS, "Referer": "https://www.nseindia.com"})
+        session.get("https://www.nseindia.com", timeout=10)
+        r_nse = session.get("https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv", timeout=15)
+        if r_nse.status_code == 200:
+            df_lots = pd.read_csv(io.StringIO(r_nse.text))
+            df_lots.columns = [c.strip() for c in df_lots.columns]
+            sym_col = next((c for c in df_lots.columns if "SYMBOL" in c.upper()), None)
+            if sym_col:
+                month_cols = [c for c in df_lots.columns if c != sym_col and "UNDERLYING" not in c.upper()]
+                for _, row in df_lots.iterrows():
+                    sym = str(row[sym_col]).strip().upper()
+                    for mc in month_cols:
+                        val = str(row[mc]).strip()
+                        if val.isdigit() and int(val) > 0:
+                            lot = int(val)
+                            symbol_map[("NSE", sym)] = lot
+                            try:
+                                dt_m = datetime.datetime.strptime(mc.strip(), "%b-%y")
+                                ym_prefix = dt_m.strftime("%Y-%m")
+                                # Apply to any expiry in that YYYY-MM
+                                for (ex_k, s_k, exp_k) in list(exact_map.keys()):
+                                    if ex_k == "NSE" and s_k == sym and exp_k.startswith(ym_prefix):
+                                        exact_map[(ex_k, s_k, exp_k)] = lot
+                            except Exception:
+                                pass
+    except Exception as e:
+        print(f"NSE fo_mktlots.csv warning: {e}")
+
+    return exact_map, symbol_map
+
+
+def resolve_lot_size(ui_exchange, symbol, expiry_iso, exact_map, symbol_map):
+    """Resolve exact lot size for (exchange, symbol, expiry), falling back cleanly."""
+    sym_u = symbol.upper()
+    if (ui_exchange, sym_u, expiry_iso) in exact_map:
+        return exact_map[(ui_exchange, sym_u, expiry_iso)]
+    if (ui_exchange, sym_u) in symbol_map:
+        return symbol_map[(ui_exchange, sym_u)]
+    return EMERGENCY_LOT_SIZES.get((ui_exchange, sym_u), 1)
 
 
 def classify_expiries(expiry_dates):
@@ -35,11 +126,11 @@ def classify_expiries(expiry_dates):
 
 
 def load_nse_span_and_elm():
-    """Download NSE Clearing's official daily SPAN XML & Exposure Margin CSV (zero auth)."""
+    """Download NSE Clearing's official daily SPAN XML & Exposure Margin CSV."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
     try:
-        session.get("https://nseindia.com", timeout=10)
+        session.get("https://www.nseindia.com", timeout=10)
     except Exception:
         pass
 
@@ -88,11 +179,11 @@ def load_nse_span_and_elm():
     return span_lookup, elm_lookup
 
 
-def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
-    """Fetch live NSE Option Chain for expiries <= 1 month & flag strikes where SPAN lookup fails."""
+def fetch_nse_chain(symbol, exact_lots, symbol_lots, span_lookup, elm_lookup):
+    """Fetch live NSE Index Option Chain for expiries <= 1 month with dynamic lot sizes."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://nseindia.com"})
-    session.get("https://nseindia.com", timeout=10)
+    session.get("https://www.nseindia.com", timeout=10)
     time.sleep(1)
 
     url = f"https://nseindia.com{symbol}"
@@ -121,6 +212,7 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
         exp_type = valid_expiry_types[dt_exp]
         exp_ymd = dt_exp.strftime("%Y%m%d")
         exp_iso = dt_exp.strftime("%Y-%m-%d")
+        lot_size = resolve_lot_size("NSE", symbol, exp_iso, exact_lots, symbol_lots)
         effective_elm = base_elm + (0.02 if dt_exp == today else 0.0)
         strike = float(item["strikePrice"])
 
@@ -140,8 +232,6 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
             premium_per_lot = round(ltp * lot_size, 2)
             scan_val = span_lookup.get((symbol, exp_ymd, strike, opt_type))
 
-            # If SPAN XML file loaded but this strike is missing, mark marginStatus = FAILED
-            # so frontend skips it and explicitly names the lower strike it fell back to.
             if span_lookup and scan_val is None:
                 rows.append({
                     "exchange": "NSE",
@@ -199,11 +289,11 @@ def fetch_nse_chain(symbol, lot_size, span_lookup, elm_lookup):
     return rows
 
 
-def fetch_bse_chain(scrip_cd, symbol, lot_size):
-    """Fetch live BSE Option Chain for expiries <= 1 month & compute SPAN + ELM."""
+def fetch_bse_chain(scrip_cd, symbol, exact_lots, symbol_lots):
+    """Fetch live BSE Option Chain (SENSEX, BANKEX) with dynamic lot sizes."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://bseindia.com"})
-    session.get("https://bseindia.com", timeout=10)
+    session.get("https://www.bseindia.com", timeout=10)
 
     exp_url = f"https://bseindia.com{scrip_cd}"
     exp_list = session.get(exp_url, timeout=15).json().get("Table1", [])
@@ -224,6 +314,7 @@ def fetch_bse_chain(scrip_cd, symbol, lot_size):
 
         exp_type = valid_expiry_types[dt_exp]
         exp_iso = dt_exp.strftime("%Y-%m-%d")
+        lot_size = resolve_lot_size("BSE", symbol, exp_iso, exact_lots, symbol_lots)
         effective_elm = 0.02 + (0.02 if dt_exp == today else 0.0)
 
         oc_url = f"https://bseindia.com{raw_exp}&scrip_cd={scrip_cd}&strprice=0"
@@ -273,8 +364,8 @@ def fetch_bse_chain(scrip_cd, symbol, lot_size):
     return rows
 
 
-def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
-    """Fetch live MCX Commodity Option Chain for expiries <= 1 month & compute SPAN + ELM."""
+def fetch_mcx_chain(commodity, exact_lots, symbol_lots, base_span_pct=0.165, elm_pct=0.03):
+    """Fetch live MCX Commodity Option Chain with dynamic lot sizes."""
     session = requests.Session()
     session.headers.update({**HEADERS, "Referer": "https://mcxindia.com"})
     session.get("https://mcxindia.com", timeout=10)
@@ -298,6 +389,7 @@ def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
 
         exp_type = valid_expiry_types[dt_exp]
         exp_iso = dt_exp.strftime("%Y-%m-%d")
+        lot_size = resolve_lot_size("MCX", commodity, exp_iso, exact_lots, symbol_lots)
         strike = float(item.get("StrikePrice", 0))
 
         for opt_type, prefix in (("CE", "CE_"), ("PE", "PE_")):
@@ -340,28 +432,29 @@ def fetch_mcx_chain(commodity, lot_size, base_span_pct=0.165, elm_pct=0.03):
 
 
 if __name__ == "__main__":
+    exact_lots, symbol_lots = load_dynamic_lot_sizes()
     span_map, elm_map = load_nse_span_and_elm()
     all_contracts = []
 
-    for sym, lot in [("NIFTY", 75), ("BANKNIFTY", 30), ("FINNIFTY", 65), ("MIDCPNIFTY", 120)]:
+    for sym in ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"]:
         try:
-            all_contracts.extend(fetch_nse_chain(sym, lot, span_map, elm_map))
+            all_contracts.extend(fetch_nse_chain(sym, exact_lots, symbol_lots, span_map, elm_map))
         except Exception as e:
             print(f"NSE {sym} error: {e}")
 
-    for scrip_cd, sym, lot in [("1", "SENSEX", 20), ("12", "BANKEX", 30)]:
+    for scrip_cd, sym in [("1", "SENSEX"), ("12", "BANKEX")]:
         try:
-            all_contracts.extend(fetch_bse_chain(scrip_cd, sym, lot))
+            all_contracts.extend(fetch_bse_chain(scrip_cd, sym, exact_lots, symbol_lots))
         except Exception as e:
             print(f"BSE {sym} error: {e}")
 
-    for comm, lot, sp_pct, el_pct in [
-        ("CRUDEOIL", 100, 0.165, 0.03),
-        ("NATURALGAS", 1250, 0.210, 0.035),
-        ("GOLDM", 10, 0.095, 0.025),
+    for comm, sp_pct, el_pct in [
+        ("CRUDEOIL", 0.165, 0.03),
+        ("NATURALGAS", 0.210, 0.035),
+        ("GOLDM", 0.095, 0.025),
     ]:
         try:
-            all_contracts.extend(fetch_mcx_chain(comm, lot, sp_pct, el_pct))
+            all_contracts.extend(fetch_mcx_chain(comm, exact_lots, symbol_lots, sp_pct, el_pct))
         except Exception as e:
             print(f"MCX {comm} error: {e}")
 
@@ -375,4 +468,4 @@ if __name__ == "__main__":
 
     with open("data.json", "w") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {len(all_contracts)} OTM contracts to data.json")
+    print(f"Saved {len(all_contracts)} OTM contracts with dynamic lot sizes to data.json")
