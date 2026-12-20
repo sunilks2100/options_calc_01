@@ -18,6 +18,7 @@ MAX_DAYS_TO_EXPIRY = 31
 
 INSTRUMENTS_URL = "".join(["https://", "assets.", "upstox.com", "/market-quote/instruments/exchange/complete.json.gz"])
 OPTION_CHAIN_URL = "".join(["https://", "api.", "upstox.com", "/v2/option/chain"])
+MARKET_QUOTES_URL = "".join(["https://", "api.", "upstox.com", "/v2/market-quote/quotes"])
 MARGIN_API_URL = "".join(["https://", "api.", "upstox.com", "/v2/charges/margin"])
 
 UNDERLYINGS = [
@@ -63,9 +64,11 @@ def load_upstox_instruments():
     with gzip.GzipFile(fileobj=io.BytesIO(resp.content)) as gz:
         instruments = json.loads(gz.read().decode("utf-8"))
 
+    today = datetime.date.today()
     lot_map = {}
     expiries_by_sym = {}
-    mcx_option_pairs = {}  # key: comm -> set of (underlying_key, dt_exp)
+    mcx_options = []          # list of MCX option dicts expiring <= 31 days
+    mcx_fut_by_key = {}       # underlying_key -> FUT instrument_key
 
     for item in instruments:
         seg = item.get("segment", "")
@@ -84,16 +87,36 @@ def load_upstox_instruments():
                 dt_exp = datetime.datetime.utcfromtimestamp(exp_ms / 1000.0 + 19800).date()
                 expiries_by_sym.setdefault((seg, name), set()).add(dt_exp)
 
-        if seg == "MCX_FO" and itype in ("CE", "PE"):
+        if seg == "MCX_FO":
             exp_ms = item.get("expiry")
-            ukey = item.get("underlying_key", "")
-            if exp_ms and ukey:
-                dt_exp = datetime.datetime.utcfromtimestamp(exp_ms / 1000.0 + 19800).date()
-                for comm in MCX_COMMODITIES:
-                    if name == comm or tsym.startswith(comm + " "):
-                        mcx_option_pairs.setdefault(comm, set()).add((ukey, dt_exp))
+            if not exp_ms:
+                continue
+            dt_exp = datetime.datetime.utcfromtimestamp(exp_ms / 1000.0 + 19800).date()
 
-    return lot_map, expiries_by_sym, mcx_option_pairs
+            if itype == "FUT" and ikey:
+                mcx_fut_by_key[ikey] = ikey
+
+            if itype in ("CE", "PE") and ikey:
+                days_out = (dt_exp - today).days
+                if 0 <= days_out <= MAX_DAYS_TO_EXPIRY:
+                    matched_comm = None
+                    for comm in MCX_COMMODITIES:
+                        if name == comm or tsym.startswith(comm + " "):
+                            matched_comm = comm
+                            break
+                    if matched_comm:
+                        mcx_options.append({
+                            "symbol": matched_comm,
+                            "instrument_key": ikey,
+                            "underlying_key": item.get("underlying_key", ""),
+                            "dt_exp": dt_exp,
+                            "expiry": dt_exp.strftime("%Y-%m-%d"),
+                            "strike": float(item.get("strike_price", 0) or 0),
+                            "type": itype,
+                            "lotSize": lot if lot > 0 else 1,
+                        })
+
+    return lot_map, expiries_by_sym, mcx_options, mcx_fut_by_key
 
 def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expiry_type, lot_map):
     params = {"instrument_key": underlying_key, "expiry_date": expiry_iso}
@@ -144,6 +167,95 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
                 "otmPct": round(otm_pct, 2),
                 "premiumPerLot": round(ltp * lot_size, 2),
             })
+    return rows
+
+def fetch_mcx_via_market_quotes(mcx_options):
+    """Fetch live MCX futures spot + option LTP/OI/volume via Upstox Full Market Quote API."""
+    if not mcx_options:
+        return []
+
+    # Classify expiry dates per MCX commodity (WEEKLY vs MONTHLY)
+    exp_type_by_comm = {}
+    for comm in MCX_COMMODITIES:
+        dates = [o["dt_exp"] for o in mcx_options if o["symbol"] == comm]
+        exp_type_by_comm[comm] = classify_expiries(dates)
+
+    # Collect all unique underlying futures keys + option keys to query in batches of 400
+    fut_keys = sorted({o["underlying_key"] for o in mcx_options if o["underlying_key"]})
+    opt_keys = sorted({o["instrument_key"] for o in mcx_options if o["instrument_key"]})
+    all_keys = fut_keys + opt_keys
+
+    quotes_by_token = {}
+    batch_size = 400
+    for i in range(0, len(all_keys), batch_size):
+        batch = all_keys[i : i + batch_size]
+        try:
+            resp = requests.get(
+                MARKET_QUOTES_URL,
+                headers=HEADERS,
+                params={"instrument_key": ",".join(batch)},
+                timeout=25,
+            )
+            resp.raise_for_status()
+            data_map = resp.json().get("data", {})
+            for _, q in data_map.items():
+                tok = q.get("instrument_token", "")
+                if tok:
+                    quotes_by_token[tok] = q
+        except Exception as e:
+            print(f"MCX market quotes batch warning: {e}")
+        time.sleep(0.25)
+
+    # Extract spot price for each underlying MCX futures contract
+    spot_by_ukey = {}
+    for ukey in fut_keys:
+        q = quotes_by_token.get(ukey, {})
+        ohlc = q.get("ohlc", {})
+        spot_val = float(q.get("last_price", 0) or ohlc.get("close", 0) or 0)
+        if spot_val > 0:
+            spot_by_ukey[ukey] = spot_val
+
+    rows = []
+    for opt in mcx_options:
+        spot = spot_by_ukey.get(opt["underlying_key"], 0)
+        if spot <= 0 or opt["strike"] <= 0:
+            continue
+
+        q = quotes_by_token.get(opt["instrument_key"], {})
+        ohlc = q.get("ohlc", {})
+        ltp = float(q.get("last_price", 0) or ohlc.get("close", 0) or 0)
+        vol = int(q.get("volume", 0) or 0)
+        oi = int(q.get("oi", 0) or 0)
+
+        if ltp <= 0 or oi <= 0:
+            continue
+
+        otm_pct = (
+            ((opt["strike"] - spot) / spot * 100)
+            if opt["type"] == "CE"
+            else ((spot - opt["strike"]) / spot * 100)
+        )
+        if not (1.0 <= otm_pct <= 22.0):
+            continue
+
+        exp_type = exp_type_by_comm.get(opt["symbol"], {}).get(opt["expiry"], "MONTHLY")
+        rows.append({
+            "exchange": "MCX",
+            "symbol": opt["symbol"],
+            "instrument_key": opt["instrument_key"],
+            "expiry": opt["expiry"],
+            "expiryType": exp_type,
+            "spot": spot,
+            "strike": opt["strike"],
+            "type": opt["type"],
+            "ltp": ltp,
+            "volume": vol,
+            "oi": oi,
+            "lotSize": opt["lotSize"],
+            "otmPct": round(otm_pct, 2),
+            "premiumPerLot": round(ltp * opt["lotSize"], 2),
+        })
+
     return rows
 
 def attach_upstox_margins(contracts):
@@ -204,8 +316,8 @@ def attach_upstox_margins(contracts):
     return enriched
 
 if __name__ == "__main__":
-    lot_map, expiries_by_sym, mcx_option_pairs = load_upstox_instruments()
-    print(f"Loaded {len(lot_map)} Upstox instrument lot sizes.")
+    lot_map, expiries_by_sym, mcx_options, _ = load_upstox_instruments()
+    print(f"Loaded {len(lot_map)} Upstox instrument lot sizes and {len(mcx_options)} MCX option contracts <= 31 days.")
 
     raw_contracts = []
 
@@ -225,24 +337,9 @@ if __name__ == "__main__":
             except Exception as e:
                 print(f"  -> {exp_iso} error: {e}")
 
-    for comm in MCX_COMMODITIES:
-        pairs = mcx_option_pairs.get(comm, set())
-        all_dates = [dt for (_, dt) in pairs]
-        valid_expiries = classify_expiries(all_dates)
-        print(f"Checking MCX {comm}: found {len(pairs)} option series, {len(valid_expiries)} expiries <= 31 days")
-
-        for ukey, dt_exp in sorted(pairs, key=lambda x: x[1]):
-            exp_iso = dt_exp.strftime("%Y-%m-%d")
-            if exp_iso not in valid_expiries:
-                continue
-            exp_type = valid_expiries[exp_iso]
-            try:
-                rows = fetch_upstox_option_chain("MCX", comm, ukey, exp_iso, exp_type, lot_map)
-                print(f"  -> {exp_iso} ({exp_type}) [{ukey}]: {len(rows)} OTM strikes with OI > 0")
-                raw_contracts.extend(rows)
-                time.sleep(0.2)
-            except Exception as e:
-                print(f"  -> {exp_iso} [{ukey}] error: {e}")
+    mcx_rows = fetch_mcx_via_market_quotes(mcx_options)
+    print(f"Fetched {len(mcx_rows)} liquid MCX OTM strikes with OI > 0 via Market Quotes API")
+    raw_contracts.extend(mcx_rows)
 
     final_contracts = attach_upstox_margins(raw_contracts)
     final_contracts.sort(key=lambda x: x["premiumPerLot"], reverse=True)
