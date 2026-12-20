@@ -139,6 +139,21 @@
       color: #e2e8f0;
     }
     .tag-monthly { background: #1d4ed8; color: #dbeafe; }
+    .tag-src {
+      display: inline-block;
+      font-size: 0.64rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700;
+      margin-left: 4px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      vertical-align: middle;
+    }
+    .tag-src.cached {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+    }
     .highlight-profit { color: var(--green); font-weight: 700; }
     .failed-badge { color: var(--amber); font-weight: 600; font-size: 0.8rem; }
     .sub-muted { font-size: 0.75rem; color: var(--muted); display: block; }
@@ -161,7 +176,7 @@
   <header>
     <div>
       <h1>OTM Option Seller Margin & Yield Scanner</h1>
-      <small style="color: var(--muted);">Ranks liquid >5% OTM strikes (OI > 0, ≤ 1 month expiry) by maximum return on fixed capital</small>
+      <small style="color: var(--muted);">Ranks liquid ≥5% OTM strikes (OI > 0, ≤ 1 month expiry) using direct Upstox SPAN + Exposure margins</small>
     </div>
     <span class="badge" id="dataModeBadge">LOADING DATA...</span>
   </header>
@@ -278,7 +293,7 @@
   </div>
 
   <div class="disclaimer">
-    * Only live contracts from <code>data.json</code> with Open Interest (OI) &gt; 0 and expiring within 1 month (≤ 31 calendar days) are included. Illiquid commodity strikes (Vol &lt; 25 or OI &lt; 10) and strikes requiring more margin than your Available Margin are excluded from suggested picks.
+    * Pulls direct Upstox SPAN + Exposure margins and auto-refreshes every 60s. On exchange holidays or weekends, preserves the last active trading session's Upstox margins independently for Equity and Commodity.
   </div>
 </div>
 
@@ -306,8 +321,8 @@
   function hasValidLiquidity(c) {
     if (typeof c.oi === "number" && c.oi <= 0) return false;
     if (c.exchange === "MCX" || c.exchange === "NCO") {
-      if ((c.volume || 0) < 25) return false;
-      if (typeof c.oi === "number" && c.oi < 10) return false;
+      if ((c.volume || 0) < 15) return false;
+      if (typeof c.oi === "number" && c.oi < 5) return false;
     }
     return true;
   }
@@ -406,7 +421,6 @@
     const symSelect = document.getElementById("symbolFilter");
     const expSelect = document.getElementById("expiryTypeFilter");
 
-    // 1. Selecting any active option in Equity Exchange sets Commodity Exchange to NONE, and vice versa
     if (changedControlId === "equityExchangeFilter" && eqSelect.value !== "NONE") {
       if (comSelect.value !== "NONE") {
         comSelect.value = "NONE";
@@ -421,7 +435,6 @@
       }
     }
 
-    // 2. Prevent both exchange groups from being NONE simultaneously
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
       if (changedControlId === "equityExchangeFilter") {
         comSelect.value = "ALL_COM";
@@ -432,7 +445,6 @@
       }
     }
 
-    // 3. Refresh Underlying dropdown for active exchanges
     if (changedControlId !== "expiryDateFilter") {
       populateSymbolDropdown();
     }
@@ -440,8 +452,7 @@
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
 
-    // 4. Default to WEEKLY when changing exchange/underlying, then auto-fallback to MONTHLY if unavailable
-    if (changedControlId !== "expiryTypeFilter" && changedControlId !== "expiryDateFilter") {
+    if (changedControlId === "equityExchangeFilter" || changedControlId === "commodityExchangeFilter" || changedControlId === "symbolFilter" || changedControlId === "init") {
       expSelect.value = "WEEKLY";
     }
 
@@ -471,7 +482,6 @@
       }
     }
 
-    // 5. Refresh Expiry Date dropdown and auto-select next upcoming date
     populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
   }
@@ -569,7 +579,7 @@
     const expDateFilter = document.getElementById("expiryDateFilter").value;
     const typeFilter = document.getElementById("optionTypeFilter").value;
     const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 0;
-    const minOtm = parseFloat(document.getElementById("minOtmInput").value) || 0;
+    const minOtm = Math.max(5.0, parseFloat(document.getElementById("minOtmInput").value) || 5.0);
 
     const validEvaluated = [];
     const failedCandidates = [];
@@ -695,34 +705,39 @@
     document.getElementById("contractHeader").textContent =
       `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
 
-    const allRowsHtml = displayList.map((row, idx) => `
-      <tr>
-        <td><strong>${row.exchange}</strong></td>
-        <td>
-          <strong>${row.symbol} ${row.strike}</strong>
-          <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span>
-        </td>
-        <td>
-          <strong>${row.expiry}</strong>
-          <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span>
-        </td>
-        <td>${row.spot.toLocaleString("en-IN")}</td>
-        <td>${row.otmPct.toFixed(2)}%</td>
-        <td>₹${row.ltp.toFixed(2)}</td>
-        <td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td>
-        <td>${row.volume.toLocaleString("en-IN")}</td>
-        <td>
-          <input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" />
-        </td>
-        <td>
-          <strong>${formatINR(row.totalMarginPerLot)}</strong>
-          <span class="sub-muted">SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}</span>
-        </td>
-        <td><strong>${row.sellableLots}</strong></td>
-        <td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td>
-        <td>${row.roiPct.toFixed(2)}%</td>
-      </tr>
-    `).join("") + failedCandidates.map(row => `
+    const allRowsHtml = displayList.map((row, idx) => {
+      const src = row.marginSource || "LIVE";
+      const isCached = src !== "LIVE";
+      return `
+        <tr>
+          <td><strong>${row.exchange}</strong></td>
+          <td>
+            <strong>${row.symbol} ${row.strike}</strong>
+            <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span>
+          </td>
+          <td>
+            <strong>${row.expiry}</strong>
+            <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span>
+          </td>
+          <td>${row.spot.toLocaleString("en-IN")}</td>
+          <td>${row.otmPct.toFixed(2)}%</td>
+          <td>₹${row.ltp.toFixed(2)}</td>
+          <td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td>
+          <td>${row.volume.toLocaleString("en-IN")}</td>
+          <td>
+            <input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" />
+          </td>
+          <td>
+            <strong>${formatINR(row.totalMarginPerLot)}</strong>
+            <span class="tag-src ${isCached ? 'cached' : ''}">${src}</span>
+            <span class="sub-muted">SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}</span>
+          </td>
+          <td><strong>${row.sellableLots}</strong></td>
+          <td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td>
+          <td>${row.roiPct.toFixed(2)}%</td>
+        </tr>
+      `;
+    }).join("") + failedCandidates.map(row => `
       <tr class="row-failed">
         <td><strong>${row.exchange}</strong></td>
         <td>
@@ -794,7 +809,8 @@
   });
 
   initData();
-  
+
+  // Silently refresh data.json every 60 seconds while preserving active user filter selections
   setInterval(async () => {
     try {
       const res = await fetch("./data.json?t=" + Date.now());
@@ -810,7 +826,6 @@
       }
     } catch (_) {}
   }, 60000);
-  
 </script>
 </body>
 </html>
