@@ -53,7 +53,7 @@
     }
     .controls {
       display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-columns: 2.35fr repeat(8, minmax(0, 1fr));
       gap: 8px;
       background: var(--card);
       padding: 5px 12px 7px 12px;
@@ -92,14 +92,86 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
     }
-    @media (max-width: 1024px) {
+    .margin-stepper-group {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      width: 100%;
+    }
+    .margin-stepper-group input {
+      text-align: center;
+      padding: 4px 4px;
+      font-weight: 600;
+      min-width: 78px;
+    }
+    .step-btn {
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+      user-select: none;
+    }
+    /* Increasing visual density for backward (-1L -> -2L -> -5L) */
+    .step-btn.dec-1 {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .step-btn.dec-2 {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-color: #fda4af;
+    }
+    .step-btn.dec-3 {
+      background: #fecdd3;
+      color: #881337;
+      border-color: #fb7185;
+    }
+    .step-btn.dec-1:hover, .step-btn.dec-2:hover, .step-btn.dec-3:hover {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #e11d48;
+    }
+    /* Increasing visual density for forward (+1L -> +2L -> +5L) */
+    .step-btn.inc-1 {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+    .step-btn.inc-2 {
+      background: #e0e7ff;
+      color: #3730a3;
+      border-color: #a5b4fc;
+    }
+    .step-btn.inc-3 {
+      background: #c7d2fe;
+      color: #312e81;
+      border-color: #818cf8;
+    }
+    .step-btn.inc-1:hover, .step-btn.inc-2:hover, .step-btn.inc-3:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    @media (max-width: 1180px) {
       .controls {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .margin-control-cell {
+        grid-column: span 2;
       }
     }
     @media (max-width: 600px) {
       .controls {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .margin-control-cell {
+        grid-column: span 2;
       }
     }
     .auto-notice {
@@ -355,9 +427,17 @@
   </header>
 
   <div class="controls">
-    <div>
+    <div class="margin-control-cell">
       <label for="capitalInput" title="Available Margin (₹)">Margin (₹)</label>
-      <input type="number" id="capitalInput" value="2000000" min="10000" step="10000" />
+      <div class="margin-stepper-group">
+        <button type="button" class="step-btn dec-3" data-delta="-500000" title="Decrease margin by ₹5 Lakh">«5L</button>
+        <button type="button" class="step-btn dec-2" data-delta="-200000" title="Decrease margin by ₹2 Lakh">‹2L</button>
+        <button type="button" class="step-btn dec-1" data-delta="-100000" title="Decrease margin by ₹1 Lakh">-1L</button>
+        <input type="number" id="capitalInput" value="2000000" min="10000" step="10000" />
+        <button type="button" class="step-btn inc-1" data-delta="100000" title="Increase margin by ₹1 Lakh">+1L</button>
+        <button type="button" class="step-btn inc-2" data-delta="200000" title="Increase margin by ₹2 Lakh">2L›</button>
+        <button type="button" class="step-btn inc-3" data-delta="500000" title="Increase margin by ₹5 Lakh">5L»</button>
+      </div>
     </div>
     <div>
       <label for="equityExchangeFilter" title="Equity Exchange">Equity Exch</label>
@@ -1153,6 +1233,19 @@
     renderScanner();
     refreshUpcomingExpiriesTicker(false);
   }
+
+  // Bind 3 backward (-5L, -2L, -1L) and 3 forward (+1L, +2L, +5L) margin stepper buttons
+  document.querySelectorAll(".step-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const delta = parseInt(btn.dataset.delta, 10) || 0;
+      const capInput = document.getElementById("capitalInput");
+      const currentVal = parseFloat(capInput.value) || 0;
+      const nextVal = Math.max(10000, currentVal + delta);
+      capInput.value = nextVal;
+      currentPage = 1;
+      renderScanner();
+    });
+  });
 
   ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter", "expiryDateFilter"].forEach(id => {
     document.getElementById(id).addEventListener("change", () => {
