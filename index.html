@@ -53,8 +53,8 @@
     }
     .controls {
       display: grid;
-      grid-template-columns: 2.35fr repeat(8, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: 2.25fr repeat(7, minmax(0, 1fr)) 2.05fr;
+      gap: 7px;
       background: var(--card);
       padding: 5px 12px 7px 12px;
       border-radius: 8px;
@@ -79,7 +79,7 @@
     input, select {
       width: 100%;
       min-width: 0;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 5px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
@@ -92,31 +92,36 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
     }
-    .margin-stepper-group {
+    .stepper-group {
       display: flex;
       align-items: stretch;
       gap: 2px;
       width: 100%;
     }
-    .margin-stepper-group input {
+    .stepper-group input {
       text-align: center;
-      padding: 4px 4px;
+      padding: 4px 3px;
       font-weight: 600;
-      min-width: 78px;
+    }
+    .margin-stepper input {
+      min-width: 72px;
+    }
+    .otm-stepper input {
+      min-width: 46px;
     }
     .step-btn {
-      padding: 0 5px;
+      padding: 0 4px;
       border-radius: 4px;
       border: 1px solid #cbd5e1;
       cursor: pointer;
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 700;
       line-height: 1;
       white-space: nowrap;
       transition: background 0.12s, border-color 0.12s, color 0.12s;
       user-select: none;
     }
-    /* Increasing visual density for backward (-1L -> -2L -> -5L) */
+    /* Increasing visual density for backward (-1 -> -2 -> -5) */
     .step-btn.dec-1 {
       background: #fff1f2;
       color: #be123c;
@@ -137,7 +142,7 @@
       color: #ffffff;
       border-color: #e11d48;
     }
-    /* Increasing visual density for forward (+1L -> +2L -> +5L) */
+    /* Increasing visual density for forward (+1 -> +2 -> +5) */
     .step-btn.inc-1 {
       background: #eef2ff;
       color: #4338ca;
@@ -158,11 +163,11 @@
       color: #ffffff;
       border-color: var(--accent);
     }
-    @media (max-width: 1180px) {
+    @media (max-width: 1240px) {
       .controls {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .margin-control-cell {
+      .stepper-control-cell {
         grid-column: span 2;
       }
     }
@@ -170,7 +175,7 @@
       .controls {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .margin-control-cell {
+      .stepper-control-cell {
         grid-column: span 2;
       }
     }
@@ -427,16 +432,16 @@
   </header>
 
   <div class="controls">
-    <div class="margin-control-cell">
+    <div class="stepper-control-cell">
       <label for="capitalInput" title="Available Margin (₹)">Margin (₹)</label>
-      <div class="margin-stepper-group">
-        <button type="button" class="step-btn dec-3" data-delta="-500000" title="Decrease margin by ₹5 Lakh">«5L</button>
-        <button type="button" class="step-btn dec-2" data-delta="-200000" title="Decrease margin by ₹2 Lakh">‹2L</button>
-        <button type="button" class="step-btn dec-1" data-delta="-100000" title="Decrease margin by ₹1 Lakh">-1L</button>
+      <div class="stepper-group margin-stepper">
+        <button type="button" class="step-btn dec-3" data-target="capitalInput" data-min="10000" data-delta="-500000" title="Decrease margin by ₹5 Lakh">«5L</button>
+        <button type="button" class="step-btn dec-2" data-target="capitalInput" data-min="10000" data-delta="-200000" title="Decrease margin by ₹2 Lakh">‹2L</button>
+        <button type="button" class="step-btn dec-1" data-target="capitalInput" data-min="10000" data-delta="-100000" title="Decrease margin by ₹1 Lakh">-1L</button>
         <input type="number" id="capitalInput" value="2000000" min="10000" step="10000" />
-        <button type="button" class="step-btn inc-1" data-delta="100000" title="Increase margin by ₹1 Lakh">+1L</button>
-        <button type="button" class="step-btn inc-2" data-delta="200000" title="Increase margin by ₹2 Lakh">2L›</button>
-        <button type="button" class="step-btn inc-3" data-delta="500000" title="Increase margin by ₹5 Lakh">5L»</button>
+        <button type="button" class="step-btn inc-1" data-target="capitalInput" data-min="10000" data-delta="100000" title="Increase margin by ₹1 Lakh">+1L</button>
+        <button type="button" class="step-btn inc-2" data-target="capitalInput" data-min="10000" data-delta="200000" title="Increase margin by ₹2 Lakh">2L›</button>
+        <button type="button" class="step-btn inc-3" data-target="capitalInput" data-min="10000" data-delta="500000" title="Increase margin by ₹5 Lakh">5L»</button>
       </div>
     </div>
     <div>
@@ -488,9 +493,17 @@
       <label for="minVolumeInput" title="Min Traded Volume">Min Volume</label>
       <input type="number" id="minVolumeInput" value="1" min="0" step="1" />
     </div>
-    <div>
+    <div class="stepper-control-cell">
       <label for="minOtmInput" title="OTM %">OTM %</label>
-      <input type="number" id="minOtmInput" value="5.0" min="5" max="100" step="1" />
+      <div class="stepper-group otm-stepper">
+        <button type="button" class="step-btn dec-3" data-target="minOtmInput" data-min="5" data-max="100" data-delta="-5" title="Decrease OTM % by 5%">«5%</button>
+        <button type="button" class="step-btn dec-2" data-target="minOtmInput" data-min="5" data-max="100" data-delta="-2" title="Decrease OTM % by 2%">‹2%</button>
+        <button type="button" class="step-btn dec-1" data-target="minOtmInput" data-min="5" data-max="100" data-delta="-1" title="Decrease OTM % by 1%">-1%</button>
+        <input type="number" id="minOtmInput" value="5.0" min="5" max="100" step="1" />
+        <button type="button" class="step-btn inc-1" data-target="minOtmInput" data-min="5" data-max="100" data-delta="1" title="Increase OTM % by 1%">+1%</button>
+        <button type="button" class="step-btn inc-2" data-target="minOtmInput" data-min="5" data-max="100" data-delta="2" title="Increase OTM % by 2%">2%›</button>
+        <button type="button" class="step-btn inc-3" data-target="minOtmInput" data-min="5" data-max="100" data-delta="5" title="Increase OTM % by 5%">5%»</button>
+      </div>
     </div>
   </div>
 
@@ -1234,14 +1247,21 @@
     refreshUpcomingExpiriesTicker(false);
   }
 
-  // Bind 3 backward (-5L, -2L, -1L) and 3 forward (+1L, +2L, +5L) margin stepper buttons
+  // Bind 3 backward & 3 forward stepper buttons for both Margin (₹) and OTM %
   document.querySelectorAll(".step-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      const delta = parseInt(btn.dataset.delta, 10) || 0;
-      const capInput = document.getElementById("capitalInput");
-      const currentVal = parseFloat(capInput.value) || 0;
-      const nextVal = Math.max(10000, currentVal + delta);
-      capInput.value = nextVal;
+      const targetId = btn.dataset.target;
+      const delta = parseFloat(btn.dataset.delta) || 0;
+      const minVal = parseFloat(btn.dataset.min);
+      const maxVal = btn.dataset.max ? parseFloat(btn.dataset.max) : Infinity;
+
+      const inputEl = document.getElementById(targetId);
+      const currentVal = parseFloat(inputEl.value) || 0;
+      let nextVal = currentVal + delta;
+      if (!isNaN(minVal)) nextVal = Math.max(minVal, nextVal);
+      if (!isNaN(maxVal)) nextVal = Math.min(maxVal, nextVal);
+
+      inputEl.value = targetId === "minOtmInput" ? nextVal.toFixed(1) : Math.round(nextVal);
       currentPage = 1;
       renderScanner();
     });
