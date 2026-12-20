@@ -105,6 +105,10 @@
       flex-direction: column;
       gap: 14px;
     }
+    .top-pick.pending-state {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-color: var(--border);
+    }
     .pick-row {
       display: flex;
       flex-wrap: wrap;
@@ -117,6 +121,7 @@
       border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
     .top-pick h2 { margin: 0 0 6px 0; font-size: 1.12rem; color: var(--green); }
+    .top-pick.pending-state h2 { color: #fde68a; }
     .secondary-pick h2 { color: var(--accent); }
     .top-pick p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
     .stats-grid { display: flex; gap: 22px; flex-wrap: wrap; }
@@ -260,23 +265,23 @@
 
   <div class="auto-notice" id="autoNoticeBanner"></div>
 
-  <div class="top-pick">
+  <div class="top-pick pending-state" id="topPickCard">
     <div class="pick-row">
       <div>
-        <h2 id="topPickTitle">N/A</h2>
-        <p id="topPickDesc">N/A</p>
+        <h2 id="topPickTitle">Loading Option Chain...</h2>
+        <p id="topPickDesc">Fetching live market data from data.json</p>
       </div>
       <div class="stats-grid" id="topPickStats">
-        <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
-        <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
-        <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+        <div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div>
+        <div class="stat-box"><span>Max Profit</span><strong>--</strong></div>
+        <div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>
       </div>
     </div>
 
     <div class="pick-row secondary-pick" id="lastLiquidPeRow" style="display:none;">
       <div>
-        <h2 id="lastLiquidPeTitle">N/A</h2>
-        <p id="lastLiquidPeDesc">N/A</p>
+        <h2 id="lastLiquidPeTitle"></h2>
+        <p id="lastLiquidPeDesc"></p>
       </div>
       <div class="stats-grid" id="lastLiquidPeStats"></div>
     </div>
@@ -302,7 +307,7 @@
         </tr>
       </thead>
       <tbody id="scannerBody">
-        <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>
+        <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">Loading...</td></tr>
       </tbody>
     </table>
   </div>
@@ -315,6 +320,13 @@
 <script>
   let activeContracts = [];
   let isTableReversed = false;
+
+  const DEFAULT_SYMBOLS_BY_EXCHANGE = {
+    NSE: ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"],
+    BSE: ["SENSEX", "BANKEX"],
+    MCX: ["CRUDEOIL", "CRUDEOILM", "NATURALGAS", "NATGASMINI", "GOLD", "GOLDM", "SILVER", "SILVERM"],
+    NCO: []
+  };
 
   function formatINR(num) {
     return "₹" + Math.round(num).toLocaleString("en-IN");
@@ -391,11 +403,18 @@
     const symbolSelect = document.getElementById("symbolFilter");
     const currentVal = symbolSelect.value;
 
-    const symbols = [...new Set(
-      activeContracts
-        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidLiquidity(c))
-        .map(c => c.symbol)
-    )];
+    const baselineSymbols = [];
+    for (const ex of allowedEx) {
+      for (const sym of (DEFAULT_SYMBOLS_BY_EXCHANGE[ex] || [])) {
+        if (!baselineSymbols.includes(sym)) baselineSymbols.push(sym);
+      }
+    }
+
+    const dynamicSymbols = activeContracts
+      .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidLiquidity(c))
+      .map(c => c.symbol);
+
+    const symbols = [...new Set([...baselineSymbols, ...dynamicSymbols])];
 
     symbolSelect.innerHTML = `<option value="ALL">Contracts</option>` +
       symbols.map(s => `<option value="${s}">${s}</option>`).join("");
@@ -527,7 +546,6 @@
 
     if (sameChainOpposite.length === 0) return null;
 
-    // Prefer contracts with valid affordable margin first; fall back to any liquid strike on that side
     const affordable = sameChainOpposite.filter(
       c => c.marginStatus !== "FAILED" && c.totalMarginPerLot > 0 && Math.floor(capital / c.totalMarginPerLot) > 0
     );
@@ -586,23 +604,27 @@
     });
   }
 
-  function renderTopBannerNA(message) {
-    document.getElementById("topPickTitle").textContent = "N/A";
-    document.getElementById("topPickDesc").textContent = message || "N/A";
+  function renderTopBannerPending(titleText, descText) {
+    const card = document.getElementById("topPickCard");
+    card.classList.add("pending-state");
+    document.getElementById("topPickTitle").textContent = titleText;
+    document.getElementById("topPickDesc").textContent = descText;
     document.getElementById("lastLiquidPeRow").style.display = "none";
     document.getElementById("topPickStats").innerHTML = `
-      <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
-      <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
-      <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+      <div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div>
+      <div class="stat-box"><span>Max Profit</span><strong>--</strong></div>
+      <div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>
     `;
   }
 
   function renderScanner() {
+    const card = document.getElementById("topPickCard");
+
     if (!activeContracts || activeContracts.length === 0) {
       updateHeaderNAWarning(0, 0);
-      renderTopBannerNA("N/A — No live market data loaded yet.");
+      renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
       document.getElementById("scannerBody").innerHTML =
-        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>`;
+        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">No contracts loaded.</td></tr>`;
       return;
     }
 
@@ -671,9 +693,12 @@
     updateHeaderNAWarning(failedCandidates.length, combinedRows.length);
 
     if (combinedRows.length === 0) {
-      renderTopBannerNA("N/A — No liquid contracts found for current filters.");
+      renderTopBannerPending(
+        "No Matching Contracts for Selected Filters",
+        "Try lowering Min Volume or adjusting Expiry Date / Option Type."
+      );
       tbody.innerHTML =
-        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">N/A — No matching strikes found.</td></tr>`;
+        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">No matching strikes found.</td></tr>`;
       return;
     }
 
@@ -681,11 +706,18 @@
     if (affordableContracts.length === 0) {
       if (validEvaluated.length > 0) {
         const cheapest = [...validEvaluated].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
-        renderTopBannerNA(`N/A — Insufficient Margin. Lowest margin contract (${contractLabel(cheapest)}) requires ${formatINR(cheapest.totalMarginPerLot)} per lot.`);
+        renderTopBannerPending(
+          "Insufficient Margin for Selected Contracts",
+          `Lowest margin contract (${contractLabel(cheapest)}) requires ${formatINR(cheapest.totalMarginPerLot)} per lot.`
+        );
       } else {
-        renderTopBannerNA(`N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} (off-hours / awaiting live session). Option chain data is displayed below.`);
+        renderTopBannerPending(
+          "N/A — Margin data unavailable (off-hours / awaiting live session).",
+          `Option chain data for ${contractLabel(failedCandidates[0])} and matching strikes is displayed below.`
+        );
       }
     } else {
+      card.classList.remove("pending-state");
       const best = affordableContracts[0];
       const spotFormatted = best.spot.toLocaleString("en-IN");
 
@@ -727,9 +759,9 @@
             `Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
 
           document.getElementById("lastLiquidPeStats").innerHTML = `
-            <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
-            <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
-            <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+            <div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div>
+            <div class="stat-box"><span>Max Profit</span><strong>--</strong></div>
+            <div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>
           `;
         }
       } else {
