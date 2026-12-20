@@ -259,11 +259,11 @@ def attach_upstox_margins(contracts):
 
     for i in range(0, len(contracts), batch_size):
         batch = contracts[i : i + batch_size]
-        # For MCX in Upstox Margin API, quantity=1 represents 1 lot (whereas lotSize is price multiplier)
+        # Always pass exact 1-lot quantity (c["lotSize"]) as required by Upstox Margin API
         instruments_payload = [
             {
                 "instrument_key": c["instrument_key"],
-                "quantity": 1 if c["exchange"] == "MCX" else c["lotSize"],
+                "quantity": c["lotSize"],
                 "transaction_type": "SELL",
                 "product": "D",
             }
@@ -285,6 +285,14 @@ def attach_upstox_margins(contracts):
             span_val = float(m.get("span_margin", 0) or 0) if m else 0
             exp_val = float(m.get("exposure_margin", 0) or 0) if m else 0
             total_val = float(m.get("total_margin", span_val + exp_val) or 0) if m else 0
+
+            # Normalize MCX margin if Upstox double-multiplied by lotSize (1-lot option margin is always < 35% of notional)
+            if c["exchange"] == "MCX" and total_val > 0 and c["lotSize"] > 1:
+                notional_1_lot = c["spot"] * c["lotSize"]
+                if notional_1_lot > 0 and total_val > (notional_1_lot * 0.35):
+                    span_val = span_val / c["lotSize"]
+                    exp_val = exp_val / c["lotSize"]
+                    total_val = total_val / c["lotSize"]
 
             if total_val <= 0:
                 enriched.append({
@@ -310,7 +318,7 @@ def attach_upstox_margins(contracts):
         time.sleep(0.25)
 
     return enriched
-
+    
 if __name__ == "__main__":
     lot_map, expiries_by_sym, mcx_options = load_upstox_instruments()
     print(f"Loaded {len(lot_map)} Upstox instrument lot sizes and {len(mcx_options)} MCX option contracts <= 31 days.")
