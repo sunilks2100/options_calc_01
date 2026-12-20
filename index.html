@@ -80,8 +80,6 @@
     .margin-hover { cursor: help; border-bottom: 1px dotted #94a3b8; color: #0f172a; }
     .na-cell { color: #d97706; font-weight: 600; }
     .highlight-profit { color: #059669; font-weight: 700; }
-    .lot-edit { width: 60px; text-align: right; padding: 1px 4px; font-size: 0.8rem; border: 1px solid #cbd5e1; background: #ffffff; color: var(--text); border-radius: 4px; }
-    .lot-edit:focus { border-color: var(--accent); outline: none; }
     .pagination-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 4px 10px; background: var(--header-bg); border-top: 1px solid var(--border); font-size: 0.74rem; line-height: 1.1; color: var(--muted); }
     .pagination-controls { grid-column: 2; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
     .page-range-right { grid-column: 3; text-align: right; white-space: nowrap; }
@@ -132,7 +130,7 @@
       <div class="help-section">
         <h3>1. Set Capital & Safety Distance</h3>
         <ul>
-          <li><strong>Margin (₹):</strong> Enter your available capital or tap <strong>-1L / -2L / -5L</strong> and <strong>+1L / +2L / +5L</strong> to test how many lots you can sell.</li>
+          <li><strong>Margin (₹):</strong> Enter your available trading capital or tap <strong>-1L / -2L / -5L</strong> and <strong>+1L / +2L / +5L</strong> to test how many lots you can sell.</li>
           <li><strong>OTM %:</strong> Sets the minimum Out-of-the-Money buffer (minimum <strong>5%</strong>). Use <strong>-1% / -2% / -5%</strong> and <strong>+1% / +2% / +5%</strong> to move closer to or further from spot.</li>
         </ul>
       </div>
@@ -154,8 +152,7 @@
       <div class="help-section">
         <h3>4. Table Shortcuts & Live Indicators</h3>
         <ul>
-          <li><strong>SPAN + ELM Tooltip:</strong> Hover over any margin figure in <em>SPAN + Exposure / Lot</em> to view the exact <strong>SPAN + Exposure</strong> breakdown.</li>
-          <li><strong>Custom Lot Size:</strong> Edit any number in <em>Lot Size</em> to recalculate margin and profit for custom quantities.</li>
+          <li><strong>SPAN + ELM Tooltip:</strong> Hover over any margin figure in <em>SPAN + Exposure / Lot</em> to view the exact <strong>SPAN + Exposure</strong> breakdown for the exchange-defined lot size.</li>
           <li><strong>Reverse Order & Pagination:</strong> Click <strong>Contract / Strike ▼</strong> to flip table order, and use <strong>Previous / Next</strong> at the bottom (17 rows per page).</li>
           <li><strong>Upcoming Expiries Strip:</strong> Click any contract pill at the bottom (amber = today/tomorrow, blue = within 7 days) to jump straight to that expiry.</li>
         </ul>
@@ -576,26 +573,6 @@
     return { ...chosen, targetType, hasMargin, sellableLots, maxProfit: hasMargin ? sellableLots * premiumPerLot : 0, roiPct: hasMargin ? (premiumPerLot / chosen.totalMarginPerLot) * 100 : 0 };
   }
 
-  function bindLotSizeEditors(renderedSlice) {
-    document.querySelectorAll(".lot-edit").forEach(inp => {
-      inp.addEventListener("change", (e) => {
-        const idx = parseInt(e.target.dataset.idx, 10);
-        const newLot = parseInt(e.target.value, 10);
-        const target = renderedSlice[idx];
-        if (!target || !newLot || newLot <= 0) return;
-        const ratio = newLot / target.lotSize;
-        const orig = activeContracts.find(c => c.exchange === target.exchange && c.symbol === target.symbol && c.expiry === target.expiry && c.strike === target.strike && c.type === target.type);
-        if (orig) {
-          orig.lotSize = newLot;
-          if (orig.spanMargin) orig.spanMargin = Math.round(orig.spanMargin * ratio);
-          if (orig.exposureMargin) orig.exposureMargin = Math.round(orig.exposureMargin * ratio);
-          if (orig.totalMarginPerLot) orig.totalMarginPerLot = Math.round(orig.totalMarginPerLot * ratio);
-        }
-        renderScanner();
-      });
-    });
-  }
-
   function renderTopBannerPending(titleText, descText) {
     const card = document.getElementById("topPickCard");
     card.classList.add("pending-state");
@@ -696,16 +673,14 @@
     updatePaginationControls(displayList.length);
     const pageSlice = displayList.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-    tbody.innerHTML = pageSlice.map((row, idx) => {
+    tbody.innerHTML = pageSlice.map(row => {
       if (row.isFailed) {
         return `<tr class="row-failed"><td><strong>${row.exchange}</strong></td><td><strong>${row.symbol} ${row.strike}</strong> <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span></td><td><strong>${row.expiry}</strong> <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td>${row.lotSize}</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td></tr>`;
       }
       const src = row.marginSource || "LIVE";
       const breakdownTooltip = `SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}`;
-      return `<tr><td><strong>${row.exchange}</strong></td><td><strong>${row.symbol} ${row.strike}</strong> <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span></td><td><strong>${row.expiry}</strong> <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td><input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" /></td><td title="${breakdownTooltip}"><strong class="margin-hover">${formatINR(row.totalMarginPerLot)}</strong> <span class="tag-src ${src !== "LIVE" ? "cached" : ""}">${src}</span></td><td><strong>${row.sellableLots}</strong></td><td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td><td>${row.roiPct.toFixed(2)}%</td></tr>`;
+      return `<tr><td><strong>${row.exchange}</strong></td><td><strong>${row.symbol} ${row.strike}</strong> <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span></td><td><strong>${row.expiry}</strong> <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td>${row.lotSize}</td><td title="${breakdownTooltip}"><strong class="margin-hover">${formatINR(row.totalMarginPerLot)}</strong> <span class="tag-src ${src !== "LIVE" ? "cached" : ""}">${src}</span></td><td><strong>${row.sellableLots}</strong></td><td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td><td>${row.roiPct.toFixed(2)}%</td></tr>`;
     }).join("");
-
-    bindLotSizeEditors(pageSlice);
   }
 
   async function initData() {
