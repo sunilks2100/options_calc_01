@@ -45,7 +45,8 @@ MCX_COMMODITIES = [
     "SILVERM",
 ]
 
-def classify_expiries(expiry_dates):
+def classify_equity_expiries(expiry_dates):
+    """Classify NSE/BSE option expiries within 31 days into WEEKLY vs MONTHLY."""
     today = datetime.date.today()
     sorted_dates = sorted(set(expiry_dates))
     last_of_month = {}
@@ -61,6 +62,15 @@ def classify_expiries(expiry_dates):
             is_monthly = (d == last_of_month[(d.year, d.month)])
             valid_map[d.strftime("%Y-%m-%d")] = "MONTHLY" if is_monthly else "WEEKLY"
     return valid_map
+
+def match_mcx_symbol(tsym, name):
+    """Strictly separate main vs mini MCX contracts (e.g. GOLD vs GOLDM, CRUDEOIL vs CRUDEOILM)."""
+    first_word = tsym.split()[0] if tsym else ""
+    if first_word in MCX_COMMODITIES:
+        return first_word
+    if name in MCX_COMMODITIES:
+        return name
+    return None
 
 def load_upstox_instruments():
     resp = requests.get(INSTRUMENTS_URL, timeout=30)
@@ -97,11 +107,7 @@ def load_upstox_instruments():
             dt_exp = datetime.datetime.utcfromtimestamp(exp_ms / 1000.0 + 19800).date()
             days_out = (dt_exp - today).days
             if 0 <= days_out <= MAX_DAYS_TO_EXPIRY:
-                matched_comm = None
-                for comm in MCX_COMMODITIES:
-                    if name == comm or tsym.startswith(comm + " "):
-                        matched_comm = comm
-                        break
+                matched_comm = match_mcx_symbol(tsym, name)
                 if matched_comm:
                     mcx_options.append({
                         "symbol": matched_comm,
@@ -171,11 +177,6 @@ def fetch_mcx_via_market_quotes(mcx_options):
     if not mcx_options:
         return []
 
-    exp_type_by_comm = {}
-    for comm in MCX_COMMODITIES:
-        dates = [o["dt_exp"] for o in mcx_options if o["symbol"] == comm]
-        exp_type_by_comm[comm] = classify_expiries(dates)
-
     fut_keys = sorted({o["underlying_key"] for o in mcx_options if o["underlying_key"]})
     opt_keys = sorted({o["instrument_key"] for o in mcx_options if o["instrument_key"]})
     all_keys = fut_keys + opt_keys
@@ -221,7 +222,6 @@ def fetch_mcx_via_market_quotes(mcx_options):
         vol = int(q.get("volume", 0) or 0)
         oi = int(q.get("oi", 0) or 0)
 
-        # Filter out illiquid / unsellable commodity strikes with low volume or OI
         if ltp <= 0 or vol < MCX_MIN_VOLUME or oi < MCX_MIN_OI:
             continue
 
@@ -233,13 +233,13 @@ def fetch_mcx_via_market_quotes(mcx_options):
         if not (1.0 <= otm_pct <= 22.0):
             continue
 
-        exp_type = exp_type_by_comm.get(opt["symbol"], {}).get(opt["expiry"], "MONTHLY")
+        # All MCX commodity options are MONTHLY expiries only (no weekly contracts on MCX)
         rows.append({
             "exchange": "MCX",
             "symbol": opt["symbol"],
             "instrument_key": opt["instrument_key"],
             "expiry": opt["expiry"],
-            "expiryType": exp_type,
+            "expiryType": "MONTHLY",
             "spot": spot,
             "strike": opt["strike"],
             "type": opt["type"],
@@ -259,7 +259,6 @@ def attach_upstox_margins(contracts):
 
     for i in range(0, len(contracts), batch_size):
         batch = contracts[i : i + batch_size]
-        # Always pass exact 1-lot quantity (c["lotSize"]) as required by Upstox Margin API
         instruments_payload = [
             {
                 "instrument_key": c["instrument_key"],
@@ -318,7 +317,7 @@ def attach_upstox_margins(contracts):
         time.sleep(0.25)
 
     return enriched
-    
+
 if __name__ == "__main__":
     lot_map, expiries_by_sym, mcx_options = load_upstox_instruments()
     print(f"Loaded {len(lot_map)} Upstox instrument lot sizes and {len(mcx_options)} MCX option contracts <= 31 days.")
@@ -327,7 +326,7 @@ if __name__ == "__main__":
 
     for meta in UNDERLYINGS:
         raw_dates = expiries_by_sym.get((meta["segment"], meta["symbol"]), set())
-        valid_expiries = classify_expiries(list(raw_dates))
+        valid_expiries = classify_equity_expiries(list(raw_dates))
         print(f"Checking {meta['exchange']} {meta['symbol']}: found {len(valid_expiries)} expiries <= 31 days")
 
         for exp_iso, exp_type in sorted(valid_expiries.items()):
