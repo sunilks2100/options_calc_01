@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-20 13:09:30 IST",
+  "updated_at_ist": "2026-12-20 13:26:32 IST",
   "equity_updated": true,
   "commodity_updated": true,
   "count": 833,
@@ -963,12 +963,12 @@
       "apiLotQty": 5,
       "otmPct": 5.17,
       "premiumPerLot": 6195.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 473381.5,
+      "exposureMargin": 48168.44,
+      "totalMarginPerLot": 521549.94,
+      "roiPct": 1.19,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -1147,12 +1147,12 @@
       "apiLotQty": 5,
       "otmPct": 5.82,
       "premiumPerLot": 5080.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 469831.5,
+      "exposureMargin": 48098.75,
+      "totalMarginPerLot": 517930.25,
+      "roiPct": 0.98,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -1193,12 +1193,12 @@
       "apiLotQty": 5,
       "otmPct": 5.3,
       "premiumPerLot": 4807.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 538745.09,
+      "exposureMargin": 48081.72,
+      "totalMarginPerLot": 586826.81,
+      "roiPct": 0.82,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -1239,12 +1239,12 @@
       "apiLotQty": 5,
       "otmPct": 6.47,
       "premiumPerLot": 4700.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 465719.0,
+      "exposureMargin": 48075.0,
+      "totalMarginPerLot": 513794.0,
+      "roiPct": 0.91,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -1538,12 +1538,12 @@
       "apiLotQty": 5,
       "otmPct": 6.61,
       "premiumPerLot": 3440.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 540767.61,
+      "exposureMargin": 47996.25,
+      "totalMarginPerLot": 588763.86,
+      "roiPct": 0.58,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -1699,12 +1699,12 @@
       "apiLotQty": 5,
       "otmPct": 7.26,
       "premiumPerLot": 2852.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 531316.85,
+      "exposureMargin": 47959.53,
+      "totalMarginPerLot": 579276.38,
+      "roiPct": 0.49,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -1929,12 +1929,12 @@
       "apiLotQty": 5,
       "otmPct": 7.91,
       "premiumPerLot": 2360.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 521809.4,
+      "exposureMargin": 47928.75,
+      "totalMarginPerLot": 569738.15,
+      "roiPct": 0.41,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -2136,12 +2136,12 @@
       "apiLotQty": 5,
       "otmPct": 8.57,
       "premiumPerLot": 1937.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 512960.1,
+      "exposureMargin": 47902.34,
+      "totalMarginPerLot": 560862.45,
+      "roiPct": 0.35,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -2343,12 +2343,12 @@
       "apiLotQty": 5,
       "otmPct": 9.22,
       "premiumPerLot": 1665.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 504250.14,
+      "exposureMargin": 47885.31,
+      "totalMarginPerLot": 552135.45,
+      "roiPct": 0.3,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -2711,12 +2711,12 @@
       "apiLotQty": 5,
       "otmPct": 9.88,
       "premiumPerLot": 1397.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 495728.02,
+      "exposureMargin": 47868.59,
+      "totalMarginPerLot": 543596.61,
+      "roiPct": 0.26,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -2987,12 +2987,12 @@
       "apiLotQty": 5,
       "otmPct": 10.53,
       "premiumPerLot": 1162.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 487505.61,
+      "exposureMargin": 47853.91,
+      "totalMarginPerLot": 535359.51,
+      "roiPct": 0.22,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -3332,12 +3332,12 @@
       "apiLotQty": 5,
       "otmPct": 11.18,
       "premiumPerLot": 985.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 479147.95,
+      "exposureMargin": 47842.81,
+      "totalMarginPerLot": 526990.76,
+      "roiPct": 0.19,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -3378,12 +3378,12 @@
       "apiLotQty": 5,
       "otmPct": 13.67,
       "premiumPerLot": 925.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 452325.0,
+      "exposureMargin": 47839.06,
+      "totalMarginPerLot": 500164.06,
+      "roiPct": 0.18,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -3723,12 +3723,12 @@
       "apiLotQty": 5,
       "otmPct": 11.84,
       "premiumPerLot": 842.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 471226.41,
+      "exposureMargin": 47833.91,
+      "totalMarginPerLot": 519060.32,
+      "roiPct": 0.16,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -3884,12 +3884,12 @@
       "apiLotQty": 5,
       "otmPct": 13.02,
       "premiumPerLot": 795.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 460300.0,
+      "exposureMargin": 47830.94,
+      "totalMarginPerLot": 508130.94,
+      "roiPct": 0.16,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -3976,12 +3976,12 @@
       "apiLotQty": 5,
       "otmPct": 12.49,
       "premiumPerLot": 767.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 463418.06,
+      "exposureMargin": 47829.22,
+      "totalMarginPerLot": 511247.28,
+      "roiPct": 0.15,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -4321,12 +4321,12 @@
       "apiLotQty": 5,
       "otmPct": 13.15,
       "premiumPerLot": 687.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 455610.93,
+      "exposureMargin": 47824.22,
+      "totalMarginPerLot": 503435.15,
+      "roiPct": 0.14,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -4551,12 +4551,12 @@
       "apiLotQty": 5,
       "otmPct": 13.8,
       "premiumPerLot": 647.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 447842.37,
+      "exposureMargin": 47821.72,
+      "totalMarginPerLot": 495664.09,
+      "roiPct": 0.13,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -4850,12 +4850,12 @@
       "apiLotQty": 5,
       "otmPct": 14.98,
       "premiumPerLot": 612.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 436312.5,
+      "exposureMargin": 47819.53,
+      "totalMarginPerLot": 484132.03,
+      "roiPct": 0.13,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -4942,12 +4942,12 @@
       "apiLotQty": 5,
       "otmPct": 16.29,
       "premiumPerLot": 610.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 420862.5,
+      "exposureMargin": 47819.38,
+      "totalMarginPerLot": 468681.88,
+      "roiPct": 0.13,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -5149,12 +5149,12 @@
       "apiLotQty": 5,
       "otmPct": 14.45,
       "premiumPerLot": 587.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 440062.55,
+      "exposureMargin": 47817.97,
+      "totalMarginPerLot": 487880.52,
+      "roiPct": 0.12,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -5356,12 +5356,12 @@
       "apiLotQty": 5,
       "otmPct": 14.32,
       "premiumPerLot": 545.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 444237.5,
+      "exposureMargin": 47815.31,
+      "totalMarginPerLot": 492052.81,
+      "roiPct": 0.11,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -5724,12 +5724,12 @@
       "apiLotQty": 5,
       "otmPct": 15.11,
       "premiumPerLot": 500.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 432246.64,
+      "exposureMargin": 47812.5,
+      "totalMarginPerLot": 480059.14,
+      "roiPct": 0.1,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -6069,12 +6069,12 @@
       "apiLotQty": 5,
       "otmPct": 15.76,
       "premiumPerLot": 452.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 424581.27,
+      "exposureMargin": 47809.53,
+      "totalMarginPerLot": 472390.81,
+      "roiPct": 0.1,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -6207,12 +6207,12 @@
       "apiLotQty": 5,
       "otmPct": 18.25,
       "premiumPerLot": 437.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 397900.0,
+      "exposureMargin": 47808.59,
+      "totalMarginPerLot": 445708.59,
+      "roiPct": 0.1,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -6322,12 +6322,12 @@
       "apiLotQty": 5,
       "otmPct": 16.42,
       "premiumPerLot": 427.5,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 416979.55,
+      "exposureMargin": 47807.97,
+      "totalMarginPerLot": 464787.52,
+      "roiPct": 0.09,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "MCX",
@@ -6483,12 +6483,12 @@
       "apiLotQty": 5,
       "otmPct": 17.07,
       "premiumPerLot": 405.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 409391.63,
+      "exposureMargin": 47806.56,
+      "totalMarginPerLot": 457198.2,
+      "roiPct": 0.09,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "BSE",
@@ -7679,12 +7679,12 @@
       "apiLotQty": 5,
       "otmPct": 21.52,
       "premiumPerLot": 310.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 360175.0,
+      "exposureMargin": 47800.63,
+      "totalMarginPerLot": 407975.63,
+      "roiPct": 0.08,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -8070,12 +8070,12 @@
       "apiLotQty": 5,
       "otmPct": 25.44,
       "premiumPerLot": 280.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 314987.5,
+      "exposureMargin": 47798.75,
+      "totalMarginPerLot": 362786.25,
+      "roiPct": 0.08,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
@@ -9013,12 +9013,12 @@
       "apiLotQty": 5,
       "otmPct": 24.79,
       "premiumPerLot": 235.0,
-      "spanMargin": null,
-      "exposureMargin": null,
-      "totalMarginPerLot": null,
-      "roiPct": 0,
-      "marginStatus": "FAILED",
-      "marginError": "Wrong/glitched holiday margin rejected"
+      "spanMargin": 322425.0,
+      "exposureMargin": 47795.94,
+      "totalMarginPerLot": 370220.94,
+      "roiPct": 0.06,
+      "marginStatus": "OK",
+      "marginSource": "OFF-HOURS"
     },
     {
       "exchange": "NSE",
