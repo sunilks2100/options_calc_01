@@ -5,18 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OTM Option Seller Margin & Yield Scanner (NSE • BSE • MCX • NCO)</title>
   <style>
-    :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --header-bg: #f8fafc;
-      --border: #dfe3eb;
-      --text: #1e293b;
-      --muted: #64748b;
-      --accent: #4f46e5;
-      --green: #059669;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-    }
+    :root { --bg: #f6f7f9; --card: #ffffff; --header-bg: #f8fafc; --border: #dfe3eb; --text: #1e293b; --muted: #64748b; --accent: #4f46e5; --green: #059669; --amber: #b45309; --amber-bg: #fffbeb; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 8px 20px; }
     .container { max-width: 1460px; margin: 0 auto; }
@@ -25,13 +14,7 @@
     .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
     .help-btn { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: var(--accent); border: 1px solid #c7d2fe; border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; line-height: 1.3; }
     .help-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    .header-spot-level {
-      display: inline-block;
-      font-size: 0.82rem;
-      color: #3730a3;
-      font-weight: 600;
-      margin-left: 38px;
-    }
+    .header-spot-level { display: inline-block; font-size: 0.82rem; color: #3730a3; font-weight: 600; margin-left: 38px; }
     .badge { background: #eef2ff; color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid #c7d2fe; }
     .badge.live-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
     .badge.warn-na { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
@@ -56,31 +39,8 @@
     .step-btn.inc-1:hover, .step-btn.inc-2:hover, .step-btn.inc-3:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     @media (max-width: 1240px) { .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stepper-control-cell { grid-column: span 2; } }
     @media (max-width: 600px) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stepper-control-cell { grid-column: span 2; } }
-    .auto-notice {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-14px);
-      z-index: 1100;
-      background: var(--amber-bg);
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1.25;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(245, 158, 11, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      max-width: calc(100vw - 32px);
-      text-align: center;
-    }
-    .auto-notice.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .auto-notice { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-14px); z-index: 1100; background: var(--amber-bg); border: 1px solid #f59e0b; color: #92400e; padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; line-height: 1.25; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(245, 158, 11, 0.18); opacity: 0; pointer-events: none; transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); max-width: calc(100vw - 32px); text-align: center; }
+    .auto-notice.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
     .top-pick { background: linear-gradient(135deg, #eef2ff, #ffffff); border: 1px solid #a5b4fc; border-radius: 8px; padding: 6px 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); margin-bottom: 4px; display: flex; flex-direction: column; gap: 4px; }
     .top-pick.pending-state { background: #ffffff; border-color: var(--border); }
     .pick-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
@@ -226,9 +186,7 @@
     </div>
     <div>
       <label for="symbolFilter" title="Index / Underlying">Underlying</label>
-      <select id="symbolFilter">
-        <option value="ALL">Contracts</option>
-      </select>
+      <select id="symbolFilter"><option value="ALL">Contracts</option></select>
     </div>
     <div>
       <label for="expiryTypeFilter" title="Expiry Type (≤ 1 Mo)">Expiry Type</label>
@@ -239,9 +197,7 @@
     </div>
     <div>
       <label for="expiryDateFilter" title="Expiry Date">Expiry Date</label>
-      <select id="expiryDateFilter">
-        <option value="NONE">N/A</option>
-      </select>
+      <select id="expiryDateFilter"><option value="NONE">N/A</option></select>
     </div>
     <div>
       <label for="optionTypeFilter" title="Option Type">Option Type</label>
@@ -338,7 +294,8 @@
   let currentPage = 1;
   let noticeHideTimer = null;
   const PAGE_SIZE = 17;
-
+  const STATE_KEY = "scannerFilterState_v1";
+  const FILTER_IDS = ["capitalInput", "equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter", "expiryDateFilter", "optionTypeFilter", "minVolumeInput", "minOtmInput"];
   const DEFAULT_SYMBOLS_BY_EXCHANGE = {
     NSE: ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"],
     BSE: ["SENSEX", "BANKEX"],
@@ -346,50 +303,68 @@
     NCO: []
   };
 
-  function formatINR(num) {
-    return "₹" + Math.round(num).toLocaleString("en-IN");
+  function formatINR(num) { return "₹" + Math.round(num).toLocaleString("en-IN"); }
+  function contractLabel(c) { return `${c.symbol} ${c.strike} ${c.type} ( Current Level: ${c.spot.toLocaleString("en-IN")})`; }
+
+  function saveFilterState() {
+    const state = { isTableReversed, currentPage };
+    for (const id of FILTER_IDS) {
+      const el = document.getElementById(id);
+      if (el) state[id] = el.value;
+    }
+    try { sessionStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
   }
 
-  function contractLabel(c) {
-    return `${c.symbol} ${c.strike} ${c.type} ( Current Level: ${c.spot.toLocaleString("en-IN")})`;
+  function restoreFilterState() {
+    try {
+      const raw = sessionStorage.getItem(STATE_KEY);
+      if (!raw) return false;
+      const state = JSON.parse(raw);
+      if (state.equityExchangeFilter) document.getElementById("equityExchangeFilter").value = state.equityExchangeFilter;
+      if (state.commodityExchangeFilter) document.getElementById("commodityExchangeFilter").value = state.commodityExchangeFilter;
+      populateSymbolDropdown();
+      if (state.symbolFilter && [...document.getElementById("symbolFilter").options].some(o => o.value === state.symbolFilter)) {
+        document.getElementById("symbolFilter").value = state.symbolFilter;
+      }
+      if (state.expiryTypeFilter) document.getElementById("expiryTypeFilter").value = state.expiryTypeFilter;
+      populateExpiryDateDropdown(false);
+      if (state.expiryDateFilter && [...document.getElementById("expiryDateFilter").options].some(o => o.value === state.expiryDateFilter)) {
+        document.getElementById("expiryDateFilter").value = state.expiryDateFilter;
+      }
+      for (const id of ["capitalInput", "optionTypeFilter", "minVolumeInput", "minOtmInput"]) {
+        if (state[id] !== undefined) document.getElementById(id).value = state[id];
+      }
+      if (typeof state.isTableReversed === "boolean") isTableReversed = state.isTableReversed;
+      if (typeof state.currentPage === "number" && state.currentPage >= 1) currentPage = state.currentPage;
+      return true;
+    } catch (_) { return false; }
   }
 
   function isWithinOneMonth(expiryStr) {
     if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return false;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const expDate = new Date(expiryStr + "T00:00:00");
-    const diffDays = (expDate - today) / (1000 * 60 * 60 * 24);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const diffDays = (new Date(expiryStr + "T00:00:00") - today) / (1000 * 60 * 60 * 24);
     return diffDays >= 0 && diffDays <= 31;
   }
 
   function getDaysUntilExpiry(expiryStr) {
     if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return -1;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const expDate = new Date(expiryStr + "T00:00:00");
-    return Math.round((expDate - today) / (1000 * 60 * 60 * 24));
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    return Math.round((new Date(expiryStr + "T00:00:00") - today) / (1000 * 60 * 60 * 24));
   }
 
   function renderUpcomingExpiriesHtml() {
     const titleButtonHtml = `<span class="ticker-title-btn">Upcoming Expiries</span>`;
-    if (!activeContracts || activeContracts.length === 0) {
-      return `${titleButtonHtml} <span style="color:var(--muted);">None</span>`;
-    }
+    if (!activeContracts || activeContracts.length === 0) return `${titleButtonHtml} <span style="color:var(--muted);">None</span>`;
     const seen = new Map();
     for (const c of activeContracts) {
       const dte = getDaysUntilExpiry(c.expiry);
       if (dte < 0 || dte > 7) continue;
       const key = `${c.expiry}|${c.exchange}|${c.symbol}|${c.expiryType || "MONTHLY"}`;
-      if (!seen.has(key)) {
-        seen.set(key, { expiry: c.expiry, exchange: c.exchange, symbol: c.symbol, expiryType: c.expiryType || "MONTHLY", dte });
-      }
+      if (!seen.has(key)) seen.set(key, { expiry: c.expiry, exchange: c.exchange, symbol: c.symbol, expiryType: c.expiryType || "MONTHLY", dte });
     }
     if (seen.size === 0) return `${titleButtonHtml} <span style="color:var(--muted);">None</span>`;
-
-    const sortedItems = [...seen.values()].sort(
-      (a, b) => a.dte - b.dte || a.exchange.localeCompare(b.exchange) || a.symbol.localeCompare(b.symbol)
-    );
+    const sortedItems = [...seen.values()].sort((a, b) => a.dte - b.dte || a.exchange.localeCompare(b.exchange) || a.symbol.localeCompare(b.symbol));
     const chipsHtml = sortedItems.map(item => {
       const isUrgent = item.dte <= 1;
       const dayBadge = item.dte === 0 ? "TODAY" : `${item.dte}d`;
@@ -402,19 +377,10 @@
   function bindExpiryChipClicks() {
     document.querySelectorAll(".expiry-chip").forEach(chip => {
       chip.addEventListener("click", () => {
-        const ex = chip.dataset.ex;
-        const sym = chip.dataset.sym;
-        const expType = chip.dataset.exptype;
-        const expDate = chip.dataset.expdate;
-        const eqSelect = document.getElementById("equityExchangeFilter");
-        const comSelect = document.getElementById("commodityExchangeFilter");
-        if (ex === "NSE" || ex === "BSE") {
-          eqSelect.value = ex;
-          comSelect.value = "NONE";
-        } else {
-          comSelect.value = ex;
-          eqSelect.value = "NONE";
-        }
+        const ex = chip.dataset.ex, sym = chip.dataset.sym, expType = chip.dataset.exptype, expDate = chip.dataset.expdate;
+        const eqSelect = document.getElementById("equityExchangeFilter"), comSelect = document.getElementById("commodityExchangeFilter");
+        if (ex === "NSE" || ex === "BSE") { eqSelect.value = ex; comSelect.value = "NONE"; }
+        else { comSelect.value = ex; eqSelect.value = "NONE"; }
         populateSymbolDropdown();
         document.getElementById("symbolFilter").value = sym;
         document.getElementById("expiryTypeFilter").value = expType;
@@ -430,17 +396,9 @@
   function refreshUpcomingExpiriesTicker(animateFade) {
     const tickerEl = document.getElementById("upcomingExpiriesTicker");
     const html = renderUpcomingExpiriesHtml();
-    if (!animateFade) {
-      tickerEl.innerHTML = html;
-      bindExpiryChipClicks();
-      return;
-    }
+    if (!animateFade) { tickerEl.innerHTML = html; bindExpiryChipClicks(); return; }
     tickerEl.classList.add("fading");
-    setTimeout(() => {
-      tickerEl.innerHTML = html;
-      bindExpiryChipClicks();
-      tickerEl.classList.remove("fading");
-    }, 650);
+    setTimeout(() => { tickerEl.innerHTML = html; bindExpiryChipClicks(); tickerEl.classList.remove("fading"); }, 650);
   }
 
   function hasValidLiquidity(c) {
@@ -456,47 +414,27 @@
     const eqVal = document.getElementById("equityExchangeFilter").value;
     const comVal = document.getElementById("commodityExchangeFilter").value;
     const allowed = new Set();
-    if (eqVal === "ALL_EQ") { allowed.add("NSE"); allowed.add("BSE"); }
-    else if (eqVal !== "NONE") { allowed.add(eqVal); }
-    if (comVal === "ALL_COM") { allowed.add("MCX"); allowed.add("NCO"); }
-    else if (comVal !== "NONE") { allowed.add(comVal); }
+    if (eqVal === "ALL_EQ") { allowed.add("NSE"); allowed.add("BSE"); } else if (eqVal !== "NONE") { allowed.add(eqVal); }
+    if (comVal === "ALL_COM") { allowed.add("MCX"); allowed.add("NCO"); } else if (comVal !== "NONE") { allowed.add(comVal); }
     return allowed;
   }
 
   function showAutoNotice(msg) {
     const banner = document.getElementById("autoNoticeBanner");
-    if (noticeHideTimer) {
-      clearTimeout(noticeHideTimer);
-      noticeHideTimer = null;
-    }
-    if (!msg) {
-      banner.classList.remove("visible");
-      return;
-    }
+    if (noticeHideTimer) { clearTimeout(noticeHideTimer); noticeHideTimer = null; }
+    if (!msg) { banner.classList.remove("visible"); return; }
     banner.textContent = msg;
     banner.classList.remove("visible");
     void banner.offsetWidth;
     banner.classList.add("visible");
-
-    noticeHideTimer = setTimeout(() => {
-      banner.classList.remove("visible");
-    }, 4550);
+    noticeHideTimer = setTimeout(() => { banner.classList.remove("visible"); }, 4550);
   }
 
   function updateUnifiedStatusBadge(naCount, totalShown) {
     const badge = document.getElementById("dataModeBadge");
-    if (!activeContracts || activeContracts.length === 0 || !lastUpdatedAtIst) {
-      badge.className = "badge offline";
-      badge.textContent = "DATA: N/A";
-      return;
-    }
-    if (naCount > 0) {
-      badge.className = "badge warn-na";
-      badge.textContent = `⚠ UPDATED ${lastUpdatedAtIst} • Margin N/A for ${naCount}/${totalShown} strike(s) (off-hours)`;
-    } else {
-      badge.className = "badge live-ok";
-      badge.textContent = `LIVE DATA • UPDATED ${lastUpdatedAtIst}`;
-    }
+    if (!activeContracts || activeContracts.length === 0 || !lastUpdatedAtIst) { badge.className = "badge offline"; badge.textContent = "DATA: N/A"; return; }
+    if (naCount > 0) { badge.className = "badge warn-na"; badge.textContent = `⚠ UPDATED ${lastUpdatedAtIst} • Margin N/A for ${naCount}/${totalShown} strike(s) (off-hours)`; }
+    else { badge.className = "badge live-ok"; badge.textContent = `LIVE DATA • UPDATED ${lastUpdatedAtIst}`; }
   }
 
   function updatePaginationControls(totalRows) {
@@ -521,9 +459,7 @@
         if (!baselineSymbols.includes(sym)) baselineSymbols.push(sym);
       }
     }
-    const dynamicSymbols = activeContracts
-      .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidLiquidity(c))
-      .map(c => c.symbol);
+    const dynamicSymbols = activeContracts.filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidLiquidity(c)).map(c => c.symbol);
     const symbols = [...new Set([...baselineSymbols, ...dynamicSymbols])];
     symbolSelect.innerHTML = `<option value="ALL">Contracts</option>` + symbols.map(s => `<option value="${s}">${s}</option>`).join("");
     symbolSelect.value = symbols.includes(currentVal) ? currentVal : "ALL";
@@ -541,10 +477,7 @@
           (selectedSym === "ALL" || c.symbol === selectedSym) && (c.expiryType || "MONTHLY") === selectedExpType)
         .map(c => c.expiry)
     )].sort();
-    if (dates.length === 0) {
-      dateSelect.innerHTML = `<option value="NONE">N/A</option>`;
-      return;
-    }
+    if (dates.length === 0) { dateSelect.innerHTML = `<option value="NONE">N/A</option>`; return; }
     dateSelect.innerHTML = dates.map(d => `<option value="${d}">${d}</option>`).join("");
     dateSelect.value = (preserveSelection && dates.includes(prevVal)) ? prevVal : dates[0];
   }
@@ -564,37 +497,22 @@
       noticeMessages.push(`Auto-set Equity Exchange to NONE to show ${comSelect.value === "ALL_COM" ? "Commodity Exchanges" : comSelect.value}.`);
     }
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
-      if (changedControlId === "equityExchangeFilter") {
-        comSelect.value = "ALL_COM";
-        noticeMessages.push("Auto-selected Commodity Exchanges because Equity was set to NONE.");
-      } else {
-        eqSelect.value = "ALL_EQ";
-        noticeMessages.push("Auto-selected Equity Exchanges because Commodity was set to NONE.");
-      }
+      if (changedControlId === "equityExchangeFilter") { comSelect.value = "ALL_COM"; noticeMessages.push("Auto-selected Commodity Exchanges because Equity was set to NONE."); }
+      else { eqSelect.value = "ALL_EQ"; noticeMessages.push("Auto-selected Equity Exchanges because Commodity was set to NONE."); }
     }
     if (changedControlId !== "expiryDateFilter") populateSymbolDropdown();
 
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
-    if (["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "init"].includes(changedControlId)) {
-      expSelect.value = "WEEKLY";
-    }
+    if (["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "init"].includes(changedControlId)) expSelect.value = "WEEKLY";
     const selectedExp = expSelect.value;
-    const matchingScope = activeContracts.filter(c =>
-      isWithinOneMonth(c.expiry) && hasValidLiquidity(c) && allowedEx.has(c.exchange) &&
-      (selectedSym === "ALL" || c.symbol === selectedSym)
-    );
+    const matchingScope = activeContracts.filter(c => isWithinOneMonth(c.expiry) && hasValidLiquidity(c) && allowedEx.has(c.exchange) && (selectedSym === "ALL" || c.symbol === selectedSym));
     if (matchingScope.length > 0 && !matchingScope.some(c => (c.expiryType || "MONTHLY") === selectedExp)) {
       const hasMonthly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "MONTHLY");
       const hasWeekly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "WEEKLY");
       const targetLabel = selectedSym !== "ALL" ? selectedSym : "selected exchange";
-      if (selectedExp === "WEEKLY" && hasMonthly) {
-        expSelect.value = "MONTHLY";
-        noticeMessages.push(`Auto-switched Expiry Type to Monthly because ${targetLabel} does not have Weekly expiries.`);
-      } else if (selectedExp === "MONTHLY" && hasWeekly) {
-        expSelect.value = "WEEKLY";
-        noticeMessages.push(`Auto-switched Expiry Type to Weekly because ${targetLabel} only has Weekly expiries available.`);
-      }
+      if (selectedExp === "WEEKLY" && hasMonthly) { expSelect.value = "MONTHLY"; noticeMessages.push(`Auto-switched Expiry Type to Monthly because ${targetLabel} does not have Weekly expiries.`); }
+      else if (selectedExp === "MONTHLY" && hasWeekly) { expSelect.value = "WEEKLY"; noticeMessages.push(`Auto-switched Expiry Type to Weekly because ${targetLabel} only has Weekly expiries available.`); }
     }
     populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
@@ -623,10 +541,7 @@
 
   function updateHeaderSpotLevel(referenceContract) {
     const spotEl = document.getElementById("headerSpotLevel");
-    if (!referenceContract || typeof referenceContract.spot !== "number") {
-      spotEl.textContent = "";
-      return;
-    }
+    if (!referenceContract || typeof referenceContract.spot !== "number") { spotEl.textContent = ""; return; }
     spotEl.textContent = `${referenceContract.symbol} CURRENT LEVEL: ${referenceContract.spot.toLocaleString("en-IN")}`;
   }
 
@@ -640,11 +555,10 @@
   }
 
   function renderScanner() {
+    saveFilterState();
     const card = document.getElementById("topPickCard");
     if (!activeContracts || activeContracts.length === 0) {
-      updateUnifiedStatusBadge(0, 0);
-      updatePaginationControls(0);
-      updateHeaderSpotLevel(null);
+      updateUnifiedStatusBadge(0, 0); updatePaginationControls(0); updateHeaderSpotLevel(null);
       renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
       document.getElementById("scannerBody").innerHTML = `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">No contracts loaded.</td></tr>`;
       return;
@@ -658,8 +572,7 @@
     const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 0;
     const minOtm = Math.max(5.0, parseFloat(document.getElementById("minOtmInput").value) || 5.0);
 
-    const validEvaluated = [];
-    const failedCandidates = [];
+    const validEvaluated = [], failedCandidates = [];
     for (const c of activeContracts) {
       if (!isWithinOneMonth(c.expiry) || !hasValidLiquidity(c) || !allowedEx.has(c.exchange)) continue;
       if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
@@ -725,9 +638,7 @@
           document.getElementById("lastLiquidPeDesc").textContent = ` - Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
           document.getElementById("lastLiquidPeStats").innerHTML = `<div class="stat-box"><strong>--</strong></div><div class="stat-box"><strong>--</strong></div><div class="stat-box"><strong>--</strong></div>`;
         }
-      } else {
-        lastPeRowEl.style.display = "none";
-      }
+      } else { lastPeRowEl.style.display = "none"; }
     }
 
     const displayList = isTableReversed ? [...combinedRows].reverse() : combinedRows;
@@ -745,33 +656,27 @@
     }).join("");
   }
 
+  async function fetchFreshData() {
+    const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("data.json not available");
+    const payload = await res.json();
+    if (!payload.contracts || payload.contracts.length === 0) throw new Error("No contracts in data.json");
+    activeContracts = payload.contracts;
+    lastUpdatedAtIst = payload.updated_at_ist || "";
+  }
+
   async function initData() {
-    try {
-      const res = await fetch("./data.json?t=" + Date.now());
-      if (!res.ok) throw new Error("data.json not available");
-      const payload = await res.json();
-      if (payload.contracts && payload.contracts.length > 0) {
-        activeContracts = payload.contracts;
-        lastUpdatedAtIst = payload.updated_at_ist || "";
-      } else {
-        throw new Error("No contracts in data.json");
-      }
-    } catch (err) {
-      activeContracts = [];
-      lastUpdatedAtIst = "";
-    }
-    syncDependentFilters("init");
+    try { await fetchFreshData(); }
+    catch (_) { activeContracts = []; lastUpdatedAtIst = ""; }
+    if (!restoreFilterState()) syncDependentFilters("init");
     renderScanner();
     refreshUpcomingExpiriesTicker(false);
   }
 
   document.querySelectorAll(".step-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      const targetId = btn.dataset.target;
-      const delta = parseFloat(btn.dataset.delta) || 0;
-      const minVal = parseFloat(btn.dataset.min);
-      const maxVal = btn.dataset.max ? parseFloat(btn.dataset.max) : Infinity;
-      const inputEl = document.getElementById(targetId);
+      const targetId = btn.dataset.target, delta = parseFloat(btn.dataset.delta) || 0, minVal = parseFloat(btn.dataset.min);
+      const maxVal = btn.dataset.max ? parseFloat(btn.dataset.max) : Infinity, inputEl = document.getElementById(targetId);
       let nextVal = (parseFloat(inputEl.value) || 0) + delta;
       if (!isNaN(minVal)) nextVal = Math.max(minVal, nextVal);
       if (!isNaN(maxVal)) nextVal = Math.min(maxVal, nextVal);
@@ -782,11 +687,7 @@
   });
 
   ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter", "expiryDateFilter"].forEach(id => {
-    document.getElementById(id).addEventListener("change", () => {
-      currentPage = 1;
-      syncDependentFilters(id);
-      renderScanner();
-    });
+    document.getElementById(id).addEventListener("change", () => { currentPage = 1; syncDependentFilters(id); renderScanner(); });
   });
 
   document.getElementById("contractHeader").addEventListener("click", () => { currentPage = 1; isTableReversed = !isTableReversed; renderScanner(); });
@@ -810,16 +711,18 @@
   setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
   setInterval(async () => {
     try {
-      const res = await fetch("./data.json?t=" + Date.now());
-      if (res.ok) {
-        const payload = await res.json();
-        if (payload.contracts && payload.contracts.length > 0) {
-          activeContracts = payload.contracts;
-          lastUpdatedAtIst = payload.updated_at_ist || "";
-          populateExpiryDateDropdown(true);
-          renderScanner();
-        }
+      const savedSym = document.getElementById("symbolFilter").value;
+      const savedExpDate = document.getElementById("expiryDateFilter").value;
+      await fetchFreshData();
+      populateSymbolDropdown();
+      if ([...document.getElementById("symbolFilter").options].some(o => o.value === savedSym)) {
+        document.getElementById("symbolFilter").value = savedSym;
       }
+      populateExpiryDateDropdown(false);
+      if ([...document.getElementById("expiryDateFilter").options].some(o => o.value === savedExpDate)) {
+        document.getElementById("expiryDateFilter").value = savedExpDate;
+      }
+      renderScanner();
     } catch (_) {}
   }, 60000);
 </script>
