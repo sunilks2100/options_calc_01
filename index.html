@@ -129,9 +129,9 @@
     .stat-box span { display: block; font-size: 0.68rem; line-height: 1.1; color: var(--muted); }
     .stat-box strong { font-size: 0.96rem; line-height: 1.15; color: #fff; }
     .table-wrap { overflow-x: auto; background: var(--card); border-radius: 8px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.85rem; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.71rem; }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.84rem; }
+    th { padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.71rem; }
+    td { padding: 5px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; line-height: 1.2; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
     th.sortable-header {
       cursor: pointer;
@@ -147,8 +147,8 @@
     .pill-pe { color: #4ade80; font-weight: 700; }
     .tag-exp {
       display: inline-block;
-      font-size: 0.68rem;
-      padding: 2px 6px;
+      font-size: 0.66rem;
+      padding: 1px 5px;
       border-radius: 4px;
       font-weight: 700;
       margin-left: 4px;
@@ -158,7 +158,7 @@
     .tag-monthly { background: #1d4ed8; color: #dbeafe; }
     .tag-src {
       display: inline-block;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       padding: 1px 5px;
       border-radius: 3px;
       font-weight: 700;
@@ -171,17 +171,20 @@
       background: rgba(245, 158, 11, 0.18);
       color: #fde68a;
     }
+    .margin-hover {
+      cursor: help;
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.6);
+    }
     .na-cell {
       color: var(--amber);
       font-weight: 600;
     }
     .highlight-profit { color: var(--green); font-weight: 700; }
-    .sub-muted { font-size: 0.74rem; color: var(--muted); display: block; }
     .lot-edit {
-      width: 68px;
+      width: 64px;
       text-align: right;
-      padding: 4px 6px;
-      font-size: 0.84rem;
+      padding: 2px 5px;
+      font-size: 0.82rem;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
@@ -308,13 +311,13 @@
         </tr>
       </thead>
       <tbody id="scannerBody">
-        <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">Loading...</td></tr>
+        <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">Loading...</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="disclaimer">
-    * Pulls direct Upstox SPAN + Exposure margins and auto-refreshes every 60s. When margin data is unavailable off-hours, strike market data remains visible with margin columns marked <code>N/A</code>.
+    * Pulls direct Upstox SPAN + Exposure margins (hover over any margin figure to see SPAN + ELM breakdown) and auto-refreshes every 60s.
   </div>
 </div>
 
@@ -625,7 +628,7 @@
       updateHeaderNAWarning(0, 0);
       renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
       document.getElementById("scannerBody").innerHTML =
-        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">No contracts loaded.</td></tr>`;
+        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">No contracts loaded.</td></tr>`;
       return;
     }
 
@@ -699,7 +702,7 @@
         "Try lowering Min Volume or adjusting Expiry Date / Option Type."
       );
       tbody.innerHTML =
-        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">No matching strikes found.</td></tr>`;
+        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">No matching strikes found.</td></tr>`;
       return;
     }
 
@@ -803,6 +806,7 @@
 
       const src = row.marginSource || "LIVE";
       const isCached = src !== "LIVE";
+      const breakdownTooltip = `SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}`;
       return `
         <tr>
           <td><strong>${row.exchange}</strong></td>
@@ -822,10 +826,9 @@
           <td>
             <input type="number" class="lot-edit" data-idx="${idx}" value="${row.lotSize}" min="1" step="1" title="Click to override lot size" />
           </td>
-          <td>
-            <strong>${formatINR(row.totalMarginPerLot)}</strong>
+          <td title="${breakdownTooltip}">
+            <strong class="margin-hover">${formatINR(row.totalMarginPerLot)}</strong>
             <span class="tag-src ${isCached ? 'cached' : ''}">${src}</span>
-            <span class="sub-muted">SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}</span>
           </td>
           <td><strong>${row.sellableLots}</strong></td>
           <td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td>
