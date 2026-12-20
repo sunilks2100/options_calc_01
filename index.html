@@ -16,15 +16,15 @@
       --amber: #f59e0b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 10px 20px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 8px 20px; }
     .container { max-width: 1460px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-    h1 { font-size: 1.3rem; margin: 0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    h1 { font-size: 1.28rem; margin: 0; }
     .badge {
       background: #0284c7;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       border: 1px solid transparent;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
@@ -48,7 +48,7 @@
       grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: 8px;
       background: var(--card);
-      padding: 5px 12px 7px 12px;
+      padding: 4px 12px 6px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       margin-bottom: 4px;
@@ -70,12 +70,12 @@
     input, select {
       width: 100%;
       min-width: 0;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 5px;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
-      font-size: 0.81rem;
+      font-size: 0.8rem;
     }
     @media (max-width: 1024px) {
       .controls {
@@ -92,21 +92,21 @@
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid var(--amber);
       color: #fde68a;
-      padding: 4px 12px;
+      padding: 3px 12px;
       border-radius: 6px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       margin-bottom: 4px;
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .top-pick {
       background: linear-gradient(135deg, #064e3b, #1e293b);
       border: 1px solid var(--green);
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       margin-bottom: 4px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     .top-pick.pending-state {
       background: linear-gradient(135deg, #1e293b, #0f172a);
@@ -120,20 +120,20 @@
       gap: 12px;
     }
     .pick-row.secondary-pick {
-      padding-top: 5px;
+      padding-top: 4px;
       border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
-    .top-pick h2 { margin: 0; font-size: 0.95rem; line-height: 1.2; color: var(--green); }
+    .top-pick h2 { margin: 0; font-size: 0.93rem; line-height: 1.2; color: var(--green); }
     .top-pick.pending-state h2 { color: #fde68a; }
     .secondary-pick h2 { color: var(--accent); }
-    .top-pick p { margin: 0; font-size: 0.81rem; line-height: 1.2; color: #e2e8f0; }
+    .top-pick p { margin: 0; font-size: 0.8rem; line-height: 1.2; color: #e2e8f0; }
     .stats-grid { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
-    .stat-box span { display: block; font-size: 0.67rem; line-height: 1.1; color: var(--muted); }
-    .stat-box strong { font-size: 0.95rem; line-height: 1.15; color: #fff; }
+    .stat-box span { display: block; font-size: 0.66rem; line-height: 1.1; color: var(--muted); }
+    .stat-box strong { font-size: 0.93rem; line-height: 1.15; color: #fff; }
     .table-wrap { overflow-x: auto; background: var(--card); border-radius: 8px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.83rem; }
-    th { padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; }
-    td { padding: 5px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; line-height: 1.2; }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.82rem; }
+    th { padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.69rem; }
+    td { padding: 4px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; line-height: 1.18; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
     th.sortable-header {
       cursor: pointer;
@@ -149,7 +149,7 @@
     .pill-pe { color: #4ade80; font-weight: 700; }
     .tag-exp {
       display: inline-block;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       padding: 1px 5px;
       border-radius: 4px;
       font-weight: 700;
@@ -160,7 +160,7 @@
     .tag-monthly { background: #1d4ed8; color: #dbeafe; }
     .tag-src {
       display: inline-block;
-      font-size: 0.61rem;
+      font-size: 0.6rem;
       padding: 1px 5px;
       border-radius: 3px;
       font-weight: 700;
@@ -183,10 +183,10 @@
     }
     .highlight-profit { color: var(--green); font-weight: 700; }
     .lot-edit {
-      width: 62px;
+      width: 60px;
       text-align: right;
-      padding: 2px 5px;
-      font-size: 0.81rem;
+      padding: 1px 4px;
+      font-size: 0.8rem;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
@@ -197,10 +197,11 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 6px 12px;
+      padding: 3px 10px;
       background: #0f172a;
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.74rem;
+      line-height: 1.1;
       color: var(--muted);
     }
     .pagination-controls {
@@ -208,19 +209,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
     .page-range-right {
       grid-column: 3;
       text-align: right;
     }
     .page-btn {
-      padding: 4px 12px;
-      border-radius: 5px;
+      padding: 2px 10px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 0.79rem;
+      font-size: 0.73rem;
+      line-height: 1.15;
       font-weight: 600;
       cursor: pointer;
     }
@@ -234,16 +236,16 @@
       cursor: not-allowed;
     }
     .upcoming-expiries-ticker {
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       line-height: 1.2;
       opacity: 1;
-      transition: opacity 0.8s ease-in-out;
+      transition: opacity 0.7s ease-in-out;
     }
     .upcoming-expiries-ticker.fading {
       opacity: 0;
@@ -255,9 +257,9 @@
       border: 1px solid #475569;
       color: #f8fafc;
       font-weight: 700;
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 6px;
+      font-size: 0.71rem;
+      padding: 3px 9px;
+      border-radius: 5px;
       letter-spacing: 0.02em;
       user-select: none;
     }
@@ -268,7 +270,7 @@
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #e2e8f0;
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -284,7 +286,7 @@
     .chip-days {
       background: #0284c7;
       color: #fff;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 999px;
@@ -431,7 +433,7 @@
   let lastUpdatedAtIst = "";
   let isTableReversed = false;
   let currentPage = 1;
-  const PAGE_SIZE = 15;
+  const PAGE_SIZE = 17;
 
   const DEFAULT_SYMBOLS_BY_EXCHANGE = {
     NSE: ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"],
@@ -560,7 +562,7 @@
       tickerEl.innerHTML = html;
       bindExpiryChipClicks();
       tickerEl.classList.remove("fading");
-    }, 800);
+    }, 700);
   }
 
   function hasValidLiquidity(c) {
@@ -1148,6 +1150,12 @@
 
   initData();
 
+  // Fade-refresh the Upcoming Expiries bottom strip every 15 seconds
+  setInterval(() => {
+    refreshUpcomingExpiriesTicker(true);
+  }, 15000);
+
+  // Poll data.json every 60 seconds
   setInterval(async () => {
     try {
       const res = await fetch("./data.json?t=" + Date.now());
@@ -1161,7 +1169,6 @@
         }
       }
     } catch (_) {}
-    refreshUpcomingExpiriesTicker(true);
   }, 60000);
 </script>
 </body>
