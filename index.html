@@ -25,24 +25,12 @@
     .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
     .help-btn { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: var(--accent); border: 1px solid #c7d2fe; border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; line-height: 1.3; }
     .help-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    @keyframes spotEvenPop {
-      0%, 72%, 100% {
-        transform: scale(1);
-        color: #3730a3;
-      }
-      86% {
-        transform: scale(1.22);
-        color: var(--accent);
-      }
-    }
     .header-spot-level {
       display: inline-block;
-      transform-origin: center center;
       font-size: 0.82rem;
       color: #3730a3;
       font-weight: 600;
-      padding: 0 12px;
-      animation: spotEvenPop 4s ease-in-out infinite;
+      margin-left: 38px;
     }
     .badge { background: #eef2ff; color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid #c7d2fe; }
     .badge.live-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
@@ -102,9 +90,9 @@
     .top-pick.pending-state .pick-inline-text h2 { color: #b45309; }
     .secondary-pick .pick-inline-text h2 { color: var(--accent); }
     .pick-inline-text p { display: inline; margin: 0; font-size: 0.8rem; line-height: 1.25; color: #334155; }
-    .stats-grid { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
-    .stat-box span { display: block; font-size: 0.66rem; font-weight: 600; line-height: 1.1; color: var(--muted); }
-    .stat-box strong { font-size: 0.93rem; line-height: 1.15; color: #0f172a; }
+    .stats-grid { display: grid; grid-template-columns: 88px 118px 72px; gap: 14px; align-items: center; text-align: right; flex-shrink: 0; }
+    .stat-box span { display: block; font-size: 0.66rem; font-weight: 600; line-height: 1.1; color: var(--muted); white-space: nowrap; }
+    .stat-box strong { display: block; font-size: 0.93rem; line-height: 1.15; color: #0f172a; white-space: nowrap; }
     .table-wrap { overflow-x: auto; background: var(--card); border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.82rem; }
     th { padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--header-bg); color: #475569; font-weight: 700; text-transform: uppercase; font-size: 0.69rem; letter-spacing: 0.02em; }
@@ -731,11 +719,11 @@
         if (lastOpp.hasMargin && lastOpp.sellableLots > 0) {
           document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: Sell ${lastOpp.sellableLots} Lot(s) of ${contractLabel(lastOpp)}`;
           document.getElementById("lastLiquidPeDesc").textContent = ` - Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM.`;
-          document.getElementById("lastLiquidPeStats").innerHTML = `<div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastOpp.totalMarginPerLot)}</strong></div><div class="stat-box"><span>Max Profit (${lastOpp.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastOpp.maxProfit)}</strong></div><div class="stat-box"><span>Yield / Lot</span><strong>${lastOpp.roiPct.toFixed(2)}%</strong></div>`;
+          document.getElementById("lastLiquidPeStats").innerHTML = `<div class="stat-box"><strong>${formatINR(lastOpp.totalMarginPerLot)}</strong></div><div class="stat-box"><strong style="color:var(--accent)">${formatINR(lastOpp.maxProfit)}</strong></div><div class="stat-box"><strong>${lastOpp.roiPct.toFixed(2)}%</strong></div>`;
         } else {
           document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: ${contractLabel(lastOpp)}`;
           document.getElementById("lastLiquidPeDesc").textContent = ` - Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
-          document.getElementById("lastLiquidPeStats").innerHTML = `<div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div><div class="stat-box"><span>Max Profit</span><strong>--</strong></div><div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>`;
+          document.getElementById("lastLiquidPeStats").innerHTML = `<div class="stat-box"><strong>--</strong></div><div class="stat-box"><strong>--</strong></div><div class="stat-box"><strong>--</strong></div>`;
         }
       } else {
         lastPeRowEl.style.display = "none";
