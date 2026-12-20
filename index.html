@@ -18,25 +18,30 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 10px 20px; }
     .container { max-width: 1460px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
     h1 { font-size: 1.3rem; margin: 0; }
-    .header-status {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
-    .badge { background: #0284c7; padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
-    .na-warning-pill {
-      display: none;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--amber);
-      color: #fde68a;
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-size: 0.71rem;
+    .badge {
+      background: #0284c7;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
       font-weight: 600;
-      text-align: right;
+      border: 1px solid transparent;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .badge.live-ok {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #22c55e;
+    }
+    .badge.warn-na {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border-color: var(--amber);
+    }
+    .badge.offline {
+      background: #475569;
+      color: #f1f5f9;
     }
     .controls {
       display: grid;
@@ -75,9 +80,6 @@
     @media (max-width: 1024px) {
       .controls {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .header-status {
-        align-items: flex-start;
       }
     }
     @media (max-width: 600px) {
@@ -300,10 +302,7 @@
       <h1>OTM Option Seller Margin & Yield Scanner</h1>
       <small style="color: var(--muted);">Ranks liquid ≥5% OTM strikes (OI > 0, ≤ 1 month expiry) using direct Upstox SPAN + Exposure margins</small>
     </div>
-    <div class="header-status">
-      <span class="badge" id="dataModeBadge">LOADING DATA...</span>
-      <div class="na-warning-pill" id="naHeaderWarning"></div>
-    </div>
+    <span class="badge" id="dataModeBadge">LOADING DATA...</span>
   </header>
 
   <div class="controls">
@@ -429,6 +428,7 @@
 
 <script>
   let activeContracts = [];
+  let lastUpdatedAtIst = "";
   let isTableReversed = false;
   let currentPage = 1;
   const PAGE_SIZE = 15;
@@ -605,14 +605,20 @@
     }
   }
 
-  function updateHeaderNAWarning(naCount, totalShown) {
-    const warnEl = document.getElementById("naHeaderWarning");
+  function updateUnifiedStatusBadge(naCount, totalShown) {
+    const badge = document.getElementById("dataModeBadge");
+    if (!activeContracts || activeContracts.length === 0 || !lastUpdatedAtIst) {
+      badge.className = "badge offline";
+      badge.textContent = "DATA: N/A";
+      return;
+    }
+
     if (naCount > 0) {
-      warnEl.style.display = "block";
-      warnEl.textContent = `⚠ Margin data N/A for ${naCount} of ${totalShown} strike(s) (off-hours / awaiting live session)`;
+      badge.className = "badge warn-na";
+      badge.textContent = `⚠ UPDATED ${lastUpdatedAtIst} • Margin N/A for ${naCount}/${totalShown} strike(s) (off-hours)`;
     } else {
-      warnEl.style.display = "none";
-      warnEl.textContent = "";
+      badge.className = "badge live-ok";
+      badge.textContent = `LIVE DATA • UPDATED ${lastUpdatedAtIst}`;
     }
   }
 
@@ -856,7 +862,7 @@
     const card = document.getElementById("topPickCard");
 
     if (!activeContracts || activeContracts.length === 0) {
-      updateHeaderNAWarning(0, 0);
+      updateUnifiedStatusBadge(0, 0);
       updatePaginationControls(0);
       renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
       document.getElementById("scannerBody").innerHTML =
@@ -926,7 +932,7 @@
     const lastPeRowEl = document.getElementById("lastLiquidPeRow");
 
     const combinedRows = [...validEvaluated, ...failedCandidates];
-    updateHeaderNAWarning(failedCandidates.length, combinedRows.length);
+    updateUnifiedStatusBadge(failedCandidates.length, combinedRows.length);
 
     if (combinedRows.length === 0) {
       updatePaginationControls(0);
@@ -1078,22 +1084,19 @@
   }
 
   async function initData() {
-    const badge = document.getElementById("dataModeBadge");
     try {
       const res = await fetch("./data.json?t=" + Date.now());
       if (!res.ok) throw new Error("data.json not available");
       const payload = await res.json();
       if (payload.contracts && payload.contracts.length > 0) {
         activeContracts = payload.contracts;
-        badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
-        badge.style.background = "#15803d";
+        lastUpdatedAtIst = payload.updated_at_ist || "";
       } else {
         throw new Error("No contracts in data.json");
       }
     } catch (err) {
       activeContracts = [];
-      badge.textContent = "DATA: N/A";
-      badge.style.background = "#475569";
+      lastUpdatedAtIst = "";
     }
     syncDependentFilters("init");
     renderScanner();
@@ -1152,9 +1155,7 @@
         const payload = await res.json();
         if (payload.contracts && payload.contracts.length > 0) {
           activeContracts = payload.contracts;
-          const badge = document.getElementById("dataModeBadge");
-          badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
-          badge.style.background = "#15803d";
+          lastUpdatedAtIst = payload.updated_at_ist || "";
           populateExpiryDateDropdown(true);
           renderScanner();
         }
