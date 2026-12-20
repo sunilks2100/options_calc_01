@@ -496,7 +496,6 @@
     void banner.offsetWidth;
     banner.classList.add("visible");
 
-    // Visible for 4.55s + 0.45s CSS fade = 5 seconds total
     noticeHideTimer = setTimeout(() => {
       banner.classList.remove("visible");
     }, 4550);
@@ -728,7 +727,7 @@
       const best = affordableContracts[0];
       updateHeaderSpotLevel(best);
       document.getElementById("topPickTitle").textContent = `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}`;
-      document.getElementById("topPickDesc").textContent = ` - Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`;
+      document.getElementById("topPickDesc").textContent = ` - Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • ${best.otmPct.toFixed(2)}% OTM.`;
       document.getElementById("topPickStats").innerHTML = `<div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div><div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div><div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>`;
 
       const lastOpp = findLastReasonableVolumeOpposite(best, capital, minVol, minOtm);
@@ -737,7 +736,7 @@
         lastPeRowEl.style.display = "flex";
         if (lastOpp.hasMargin && lastOpp.sellableLots > 0) {
           document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: Sell ${lastOpp.sellableLots} Lot(s) of ${contractLabel(lastOpp)}`;
-          document.getElementById("lastLiquidPeDesc").textContent = ` - Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • Captures ${formatINR(lastOpp.maxProfit)} max profit at ${lastOpp.otmPct.toFixed(2)}% OTM.`;
+          document.getElementById("lastLiquidPeDesc").textContent = ` - Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM.`;
           document.getElementById("lastLiquidPeStats").innerHTML = `<div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastOpp.totalMarginPerLot)}</strong></div><div class="stat-box"><span>Max Profit (${lastOpp.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastOpp.maxProfit)}</strong></div><div class="stat-box"><span>Yield / Lot</span><strong>${lastOpp.roiPct.toFixed(2)}%</strong></div>`;
         } else {
           document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: ${contractLabel(lastOpp)}`;
