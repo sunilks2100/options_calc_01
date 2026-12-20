@@ -416,6 +416,20 @@
     const symSelect = document.getElementById("symbolFilter");
     const expSelect = document.getElementById("expiryTypeFilter");
 
+    // 1. Selecting a specific exchange group automatically isolates that exchange group
+    if (changedControlId === "commodityExchangeFilter" && comSelect.value !== "ALL_COM" && comSelect.value !== "NONE") {
+      if (eqSelect.value !== "NONE") {
+        eqSelect.value = "NONE";
+        noticeMessages.push(`Auto-set Equity Exchange to NONE to show ${comSelect.value} contracts.`);
+      }
+    } else if (changedControlId === "equityExchangeFilter" && eqSelect.value !== "ALL_EQ" && eqSelect.value !== "NONE") {
+      if (comSelect.value !== "NONE") {
+        comSelect.value = "NONE";
+        noticeMessages.push(`Auto-set Commodity Exchange to NONE to show ${eqSelect.value} contracts.`);
+      }
+    }
+
+    // 2. Prevent both exchange groups from being NONE simultaneously
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
       if (changedControlId === "equityExchangeFilter") {
         comSelect.value = "ALL_COM";
@@ -426,6 +440,7 @@
       }
     }
 
+    // 3. Refresh Underlying dropdown for active exchanges
     if (changedControlId !== "expiryDateFilter") {
       populateSymbolDropdown();
     }
@@ -433,6 +448,7 @@
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
 
+    // 4. Default to WEEKLY when changing exchange/underlying, then auto-fallback to MONTHLY if unavailable
     if (changedControlId !== "expiryTypeFilter" && changedControlId !== "expiryDateFilter") {
       expSelect.value = "WEEKLY";
     }
@@ -463,10 +479,10 @@
       }
     }
 
+    // 5. Refresh Expiry Date dropdown and auto-select next upcoming date
     populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
   }
-
   function findLastReasonableVolumePE(bestContract, capital, minVol, minOtm) {
     const reasonableVolThreshold = Math.max(minVol, 100);
     const sameChainPEs = activeContracts.filter(c =>
