@@ -512,39 +512,47 @@
     showAutoNotice(noticeMessages.join(" "));
   }
 
-  function findLastReasonableVolumePE(bestContract, capital, minVol, minOtm) {
+  function findLastReasonableVolumeOpposite(bestContract, capital, minVol, minOtm) {
+    const targetType = bestContract.type === "CE" ? "PE" : "CE";
     const reasonableVolThreshold = Math.max(minVol, 100);
-    const sameChainPEs = activeContracts.filter(c =>
+
+    const sameChainOpposite = activeContracts.filter(c =>
       c.exchange === bestContract.exchange &&
       c.symbol === bestContract.symbol &&
       c.expiry === bestContract.expiry &&
-      c.type === "PE" &&
+      c.type === targetType &&
       hasValidLiquidity(c) &&
-      c.otmPct >= minOtm &&
-      c.marginStatus !== "FAILED" &&
-      c.totalMarginPerLot > 0 &&
-      Math.floor(capital / c.totalMarginPerLot) > 0
+      c.otmPct >= minOtm
     );
 
-    if (sameChainPEs.length === 0) return null;
+    if (sameChainOpposite.length === 0) return null;
 
-    let liquidPEs = sameChainPEs.filter(c => c.volume >= reasonableVolThreshold);
-    if (liquidPEs.length === 0) {
-      liquidPEs = sameChainPEs.filter(c => c.volume >= Math.max(1, minVol));
+    // Prefer contracts with valid affordable margin first; fall back to any liquid strike on that side
+    const affordable = sameChainOpposite.filter(
+      c => c.marginStatus !== "FAILED" && c.totalMarginPerLot > 0 && Math.floor(capital / c.totalMarginPerLot) > 0
+    );
+    const pool = affordable.length > 0 ? affordable : sameChainOpposite;
+
+    let liquidList = pool.filter(c => c.volume >= reasonableVolThreshold);
+    if (liquidList.length === 0) {
+      liquidList = pool.filter(c => c.volume >= Math.max(1, minVol));
     }
-    if (liquidPEs.length === 0) {
-      liquidPEs = sameChainPEs;
+    if (liquidList.length === 0) {
+      liquidList = pool;
     }
 
-    liquidPEs.sort((a, b) => b.otmPct - a.otmPct || b.volume - a.volume);
-    const lastPe = liquidPEs[0];
-    const premiumPerLot = lastPe.ltp * lastPe.lotSize;
-    const sellableLots = Math.floor(capital / lastPe.totalMarginPerLot);
-    const maxProfit = sellableLots * premiumPerLot;
-    const roiPct = (premiumPerLot / lastPe.totalMarginPerLot) * 100;
+    liquidList.sort((a, b) => b.otmPct - a.otmPct || b.volume - a.volume);
+    const chosen = liquidList[0];
+    const hasMargin = chosen.marginStatus !== "FAILED" && chosen.totalMarginPerLot > 0;
+    const premiumPerLot = chosen.ltp * chosen.lotSize;
+    const sellableLots = hasMargin ? Math.floor(capital / chosen.totalMarginPerLot) : 0;
+    const maxProfit = hasMargin ? sellableLots * premiumPerLot : 0;
+    const roiPct = hasMargin ? (premiumPerLot / chosen.totalMarginPerLot) * 100 : 0;
 
     return {
-      ...lastPe,
+      ...chosen,
+      targetType,
+      hasMargin,
       sellableLots,
       maxProfit,
       roiPct
@@ -693,21 +701,37 @@
         <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
       `;
 
-      const lastLiquidPe = findLastReasonableVolumePE(best, capital, minVol, minOtm);
-      if (lastLiquidPe && lastLiquidPe.sellableLots > 0) {
-        const peSpotFormatted = lastLiquidPe.spot.toLocaleString("en-IN");
+      const lastOpp = findLastReasonableVolumeOpposite(best, capital, minVol, minOtm);
+      if (lastOpp) {
+        const oppSpotFormatted = lastOpp.spot.toLocaleString("en-IN");
+        const headingPrefix = `Last Liquid OTM ${lastOpp.targetType}`;
         lastPeRowEl.style.display = "flex";
-        document.getElementById("lastLiquidPeTitle").textContent =
-          `Last Liquid OTM PE: Sell ${lastLiquidPe.sellableLots} Lot(s) of ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`;
 
-        document.getElementById("lastLiquidPeDesc").textContent =
-          `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Captures ${formatINR(lastLiquidPe.maxProfit)} max profit at ${lastLiquidPe.otmPct.toFixed(2)}% OTM.`;
+        if (lastOpp.hasMargin && lastOpp.sellableLots > 0) {
+          document.getElementById("lastLiquidPeTitle").textContent =
+            `${headingPrefix}: Sell ${lastOpp.sellableLots} Lot(s) of ${contractLabel(lastOpp)}  : ${lastOpp.symbol} CURRENT LEVEL: ${oppSpotFormatted}`;
 
-        document.getElementById("lastLiquidPeStats").innerHTML = `
-          <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastLiquidPe.totalMarginPerLot)}</strong></div>
-          <div class="stat-box"><span>Max Profit (${lastLiquidPe.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastLiquidPe.maxProfit)}</strong></div>
-          <div class="stat-box"><span>Yield / Lot</span><strong>${lastLiquidPe.roiPct.toFixed(2)}%</strong></div>
-        `;
+          document.getElementById("lastLiquidPeDesc").textContent =
+            `Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • Captures ${formatINR(lastOpp.maxProfit)} max profit at ${lastOpp.otmPct.toFixed(2)}% OTM.`;
+
+          document.getElementById("lastLiquidPeStats").innerHTML = `
+            <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastOpp.totalMarginPerLot)}</strong></div>
+            <div class="stat-box"><span>Max Profit (${lastOpp.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastOpp.maxProfit)}</strong></div>
+            <div class="stat-box"><span>Yield / Lot</span><strong>${lastOpp.roiPct.toFixed(2)}%</strong></div>
+          `;
+        } else {
+          document.getElementById("lastLiquidPeTitle").textContent =
+            `${headingPrefix}: ${contractLabel(lastOpp)}  : ${lastOpp.symbol} CURRENT LEVEL: ${oppSpotFormatted}`;
+
+          document.getElementById("lastLiquidPeDesc").textContent =
+            `Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
+
+          document.getElementById("lastLiquidPeStats").innerHTML = `
+            <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
+            <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
+            <div class="stat-box"><span>Yield / Lot</span><strong>N/A</strong></div>
+          `;
+        }
       } else {
         lastPeRowEl.style.display = "none";
       }
