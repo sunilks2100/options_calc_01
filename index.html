@@ -231,15 +231,8 @@
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .disclaimer {
-      margin-top: 6px;
-      font-size: 0.74rem;
-      color: var(--muted);
-      line-height: 1.35;
-      text-align: center;
-    }
     .upcoming-expiries-ticker {
-      margin-top: 6px;
+      margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -253,12 +246,18 @@
     .upcoming-expiries-ticker.fading {
       opacity: 0;
     }
-    .ticker-label {
-      color: var(--muted);
+    .ticker-title-btn {
+      display: inline-flex;
+      align-items: center;
+      background: #334155;
+      border: 1px solid #475569;
+      color: #f8fafc;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      font-size: 0.69rem;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      user-select: none;
     }
     .expiry-chip {
       display: inline-flex;
@@ -425,9 +424,6 @@
     </div>
   </div>
 
-  <div class="disclaimer">
-    * Pulls direct Upstox SPAN + Exposure margins (hover over any margin figure to see SPAN + ELM breakdown) and auto-refreshes every 60s.
-  </div>
   <div class="upcoming-expiries-ticker" id="upcomingExpiriesTicker"></div>
 </div>
 
@@ -470,8 +466,9 @@
   }
 
   function renderUpcomingExpiriesHtml() {
+    const titleButtonHtml = `<span class="ticker-title-btn">Upcoming Expiries</span>`;
     if (!activeContracts || activeContracts.length === 0) {
-      return `<span class="ticker-label">Next 7 Days Expiries:</span> <span style="color:var(--muted);">None</span>`;
+      return `${titleButtonHtml} <span style="color:var(--muted);">None</span>`;
     }
     const seen = new Map();
     for (const c of activeContracts) {
@@ -490,7 +487,7 @@
     }
 
     if (seen.size === 0) {
-      return `<span class="ticker-label">Next 7 Days Expiries:</span> <span style="color:var(--muted);">None</span>`;
+      return `${titleButtonHtml} <span style="color:var(--muted);">None</span>`;
     }
 
     const sortedItems = [...seen.values()].sort(
@@ -500,21 +497,22 @@
     const chipsHtml = sortedItems.map(item => {
       const isUrgent = item.dte <= 1;
       const dayBadge = item.dte === 0 ? "TODAY" : `${item.dte}d`;
+      const displaySymbol = item.exchange === "MCX" ? `MCX ${item.symbol}` : item.symbol;
       return `
         <span class="expiry-chip ${isUrgent ? "urgent" : ""}"
               data-ex="${item.exchange}"
               data-sym="${item.symbol}"
               data-exptype="${item.expiryType}"
               data-expdate="${item.expiry}"
-              title="Click to jump to ${item.exchange} ${item.symbol} (${item.expiry})">
-          <strong>${item.exchange} ${item.symbol}</strong>
+              title="Click to jump to ${displaySymbol} (${item.expiry})">
+          <strong>${displaySymbol}</strong>
           <span>${item.expiry}</span>
           <span class="chip-days">${dayBadge}</span>
         </span>
       `;
     }).join("");
 
-    return `<span class="ticker-label">Next 7 Days Expiries:</span> ${chipsHtml}`;
+    return `${titleButtonHtml} ${chipsHtml}`;
   }
 
   function bindExpiryChipClicks() {
