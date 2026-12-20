@@ -22,32 +22,27 @@
     .container { max-width: 1460px; margin: 0 auto; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
     h1 { font-size: 1.28rem; margin: 0; color: #0f172a; font-weight: 700; letter-spacing: -0.01em; }
-    .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+    .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
     .help-btn { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: var(--accent); border: 1px solid #c7d2fe; border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; line-height: 1.3; }
     .help-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    @keyframes spotPopZoom {
-      0% {
-        transform: scale(1);
-      }
-      40% {
-        transform: scale(1.22);
-        color: var(--accent);
-      }
-      100% {
+    @keyframes spotEvenPop {
+      0%, 72%, 100% {
         transform: scale(1);
         color: #3730a3;
+      }
+      86% {
+        transform: scale(1.22);
+        color: var(--accent);
       }
     }
     .header-spot-level {
       display: inline-block;
-      transform-origin: left center;
+      transform-origin: center center;
       font-size: 0.82rem;
       color: #3730a3;
       font-weight: 600;
-      margin-left: 2px;
-    }
-    .header-spot-level.pop-animate {
-      animation: spotPopZoom 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      padding: 0 12px;
+      animation: spotEvenPop 4s ease-in-out infinite;
     }
     .badge { background: #eef2ff; color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid #c7d2fe; }
     .badge.live-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
@@ -354,7 +349,6 @@
   let isTableReversed = false;
   let currentPage = 1;
   let noticeHideTimer = null;
-  let lastDisplayedSpotKey = "";
   const PAGE_SIZE = 17;
 
   const DEFAULT_SYMBOLS_BY_EXCHANGE = {
@@ -639,27 +633,13 @@
     return { ...chosen, targetType, hasMargin, sellableLots, maxProfit: hasMargin ? sellableLots * premiumPerLot : 0, roiPct: hasMargin ? (premiumPerLot / chosen.totalMarginPerLot) * 100 : 0 };
   }
 
-  function triggerSpotPopAnimation() {
-    const spotEl = document.getElementById("headerSpotLevel");
-    if (!spotEl.textContent) return;
-    spotEl.classList.remove("pop-animate");
-    void spotEl.offsetWidth;
-    spotEl.classList.add("pop-animate");
-  }
-
-  function updateHeaderSpotLevel(referenceContract, forcePop) {
+  function updateHeaderSpotLevel(referenceContract) {
     const spotEl = document.getElementById("headerSpotLevel");
     if (!referenceContract || typeof referenceContract.spot !== "number") {
       spotEl.textContent = "";
-      lastDisplayedSpotKey = "";
       return;
     }
-    const newKey = `${referenceContract.symbol}:${referenceContract.spot}`;
     spotEl.textContent = `${referenceContract.symbol} CURRENT LEVEL: ${referenceContract.spot.toLocaleString("en-IN")}`;
-    if (forcePop || newKey !== lastDisplayedSpotKey) {
-      lastDisplayedSpotKey = newKey;
-      triggerSpotPopAnimation();
-    }
   }
 
   function renderTopBannerPending(titleText, descText) {
@@ -671,12 +651,12 @@
     document.getElementById("topPickStats").innerHTML = `<div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div><div class="stat-box"><span>Max Profit</span><strong>--</strong></div><div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>`;
   }
 
-  function renderScanner(forceSpotPop = false) {
+  function renderScanner() {
     const card = document.getElementById("topPickCard");
     if (!activeContracts || activeContracts.length === 0) {
       updateUnifiedStatusBadge(0, 0);
       updatePaginationControls(0);
-      updateHeaderSpotLevel(null, false);
+      updateHeaderSpotLevel(null);
       renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
       document.getElementById("scannerBody").innerHTML = `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">No contracts loaded.</td></tr>`;
       return;
@@ -719,7 +699,7 @@
     updateUnifiedStatusBadge(failedCandidates.length, combinedRows.length);
 
     const spotRef = combinedRows[0] || activeContracts.find(c => allowedEx.has(c.exchange) && (symFilter === "ALL" || c.symbol === symFilter));
-    updateHeaderSpotLevel(spotRef, forceSpotPop);
+    updateHeaderSpotLevel(spotRef);
 
     if (combinedRows.length === 0) {
       updatePaginationControls(0);
@@ -739,7 +719,7 @@
     } else {
       card.classList.remove("pending-state");
       const best = affordableContracts[0];
-      updateHeaderSpotLevel(best, forceSpotPop);
+      updateHeaderSpotLevel(best);
       document.getElementById("topPickTitle").textContent = `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}`;
       document.getElementById("topPickDesc").textContent = ` - Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • ${best.otmPct.toFixed(2)}% OTM.`;
       document.getElementById("topPickStats").innerHTML = `<div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div><div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div><div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>`;
@@ -793,7 +773,7 @@
       lastUpdatedAtIst = "";
     }
     syncDependentFilters("init");
-    renderScanner(true);
+    renderScanner();
     refreshUpcomingExpiriesTicker(false);
   }
 
@@ -840,7 +820,6 @@
 
   initData();
   setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
-  setInterval(() => triggerSpotPopAnimation(), 10000);
   setInterval(async () => {
     try {
       const res = await fetch("./data.json?t=" + Date.now());
@@ -850,7 +829,7 @@
           activeContracts = payload.contracts;
           lastUpdatedAtIst = payload.updated_at_ist || "";
           populateExpiryDateDropdown(true);
-          renderScanner(true);
+          renderScanner();
         }
       }
     } catch (_) {}
