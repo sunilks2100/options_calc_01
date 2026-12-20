@@ -7,6 +7,7 @@ import datetime
 import requests
 
 ACCESS_TOKEN = os.environ["UPSTOX_ACCESS_TOKEN"].strip()
+EVENT_NAME = os.environ.get("GITHUB_EVENT_NAME", "schedule").strip()
 
 HEADERS = {
     "Authorization": f"Bearer {ACCESS_TOKEN}",
@@ -15,7 +16,7 @@ HEADERS = {
 }
 
 MAX_DAYS_TO_EXPIRY = 31
-MIN_OTM_PCT = 5.0  # No upper OTM ceiling—includes every liquid OTM strike regardless of distance
+MIN_OTM_PCT = 5.0  # Strictly >= 5% away from spot, no upper ceiling
 
 MCX_MIN_VOLUME = 15
 MCX_MIN_OI = 5
@@ -34,7 +35,12 @@ MCX_PRICE_MULTIPLIERS = {
 INSTRUMENTS_URL = "".join(["https://", "assets.", "upstox.com", "/market-quote/instruments/exchange/complete.json.gz"])
 OPTION_CHAIN_URL = "".join(["https://", "api.", "upstox.com", "/v2/option/chain"])
 MARKET_QUOTES_URL = "".join(["https://", "api.", "upstox.com", "/v2/market-quote/quotes"])
+MARKET_STATUS_URL = "".join(["https://", "api.", "upstox.com", "/v2/market/status"])
+MARKET_HOLIDAYS_URL = "".join(["https://", "api.", "upstox.com", "/v2/market/holidays"])
 MARGIN_API_URL = "".join(["https://", "api.", "upstox.com", "/v2/charges/margin"])
+
+DATA_FILE = "data.json"
+MARGIN_CACHE_FILE = "last_valid_margins.json"
 
 UNDERLYINGS = [
     {"exchange": "NSE", "segment": "NSE_FO", "symbol": "NIFTY", "underlying_key": "NSE_INDEX|Nifty 50"},
@@ -47,8 +53,104 @@ UNDERLYINGS = [
 
 MCX_COMMODITIES = list(MCX_PRICE_MULTIPLIERS.keys())
 
+def get_now_ist():
+    return datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+
+def load_existing_contracts():
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, "r") as f:
+                return json.load(f).get("contracts", [])
+        except Exception:
+            pass
+    return []
+
+def load_margin_cache():
+    if os.path.exists(MARGIN_CACHE_FILE):
+        try:
+            with open(MARGIN_CACHE_FILE, "r") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+def save_margin_cache(cache_dict):
+    try:
+        with open(MARGIN_CACHE_FILE, "w") as f:
+            json.dump(cache_dict, f, indent=2)
+    except Exception as e:
+        print(f"Margin cache save warning: {e}")
+
+def get_exchange_open_status():
+    """
+    Check Upstox Holiday Calendar & Live Market Status API separately for NSE, BSE, and MCX.
+    Returns (live_open_dict, closed_holidays_set).
+    """
+    now_ist = get_now_ist()
+    today_iso = now_ist.strftime("%Y-%m-%d")
+    is_weekday = now_ist.weekday() < 5
+
+    closed_holidays = set()
+    try:
+        resp = requests.get(f"{MARKET_HOLIDAYS_URL}/{today_iso}", headers=HEADERS, timeout=10)
+        if resp.status_code == 200:
+            for item in resp.json().get("data", []):
+                if item.get("date") == today_iso:
+                    for ex in item.get("closed_exchanges", []):
+                        closed_holidays.add(str(ex).upper())
+    except Exception as e:
+        print(f"Holiday API check warning: {e}")
+
+    live_open = {}
+    for ex in ("NSE", "BSE", "MCX"):
+        if not is_weekday or ex in closed_holidays:
+            live_open[ex] = False
+            continue
+        try:
+            r_st = requests.get(f"{MARKET_STATUS_URL}/{ex}", headers=HEADERS, timeout=10)
+            if r_st.status_code == 200:
+                st = str(r_st.json().get("data", {}).get("status", "")).upper()
+                live_open[ex] = ("OPEN" in st and "CLOSE" not in st)
+            else:
+                live_open[ex] = False
+        except Exception:
+            live_open[ex] = False
+
+    return live_open, closed_holidays
+
+def check_segment_update_eligibility():
+    """
+    - Equity (NSE/BSE): Mon-Fri, 08:45 AM to 04:00 PM IST, AND not an Equity trading holiday.
+    - Commodity (MCX): Mon-Fri, 08:45 AM to 11:55 PM IST, AND not an MCX trading holiday.
+    """
+    now_ist = get_now_ist()
+    hm = now_ist.hour * 60 + now_ist.minute
+    is_weekday = now_ist.weekday() < 5
+
+    live_open, closed_holidays = get_exchange_open_status()
+
+    in_equity_window = is_weekday and (8 * 60 + 45 <= hm <= 16 * 60)        # 08:45 to 16:00 IST
+    in_commodity_window = is_weekday and (8 * 60 + 45 <= hm <= 23 * 60 + 55) # 08:45 to 23:55 IST
+
+    equity_is_holiday = ("NSE" in closed_holidays and "BSE" in closed_holidays) or (
+        in_equity_window and (9 * 60 + 15 <= hm <= 15 * 60 + 30) and not (live_open.get("NSE") or live_open.get("BSE"))
+    )
+    commodity_is_holiday = ("MCX" in closed_holidays) or (
+        in_commodity_window and (9 * 60 <= hm <= 23 * 60 + 30) and not live_open.get("MCX")
+    )
+
+    should_update_equity = in_equity_window and not equity_is_holiday
+    should_update_commodity = in_commodity_window and not commodity_is_holiday
+
+    print(
+        f"IST Time: {now_ist.strftime('%Y-%m-%d %H:%M:%S')} | "
+        f"Live Status: {live_open} | Closed Holidays: {sorted(closed_holidays)} | "
+        f"Update Equity: {should_update_equity} | Update Commodity: {should_update_commodity}"
+    )
+    return should_update_equity, should_update_commodity, live_open
+
 def classify_equity_expiries(expiry_dates):
-    today = datetime.date.today()
+    today = get_now_ist().date()
     sorted_dates = sorted(set(expiry_dates))
     last_of_month = {}
     for d in sorted_dates:
@@ -78,7 +180,7 @@ def load_upstox_instruments():
     with gzip.GzipFile(fileobj=io.BytesIO(resp.content)) as gz:
         instruments = json.loads(gz.read().decode("utf-8"))
 
-    today = datetime.date.today()
+    today = get_now_ist().date()
     lot_map = {}
     expiries_by_sym = {}
     mcx_options = []
@@ -149,7 +251,6 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
             vol = int(mkt.get("volume", 0) or 0)
             oi = int(mkt.get("oi", 0) or 0)
 
-            # Require valid price, Open Interest > 0, and traded volume > 0
             if ltp <= 0 or oi <= 0 or vol <= 0 or not ikey:
                 continue
 
@@ -257,72 +358,25 @@ def fetch_mcx_via_market_quotes(mcx_options):
 
     return rows
 
-MARKET_STATUS_URL = "".join(["https://", "api.", "upstox.com", "/v2/market/status"])
-MARGIN_CACHE_FILE = "last_valid_margins.json"
-
-def get_exchange_open_status():
-    now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
-    if now_ist.weekday() >= 5:
-        return {"NSE": False, "BSE": False, "MCX": False}
-
-    status_map = {}
-    for ex in ("NSE", "BSE", "MCX"):
-        try:
-            resp = requests.get(f"{MARKET_STATUS_URL}/{ex}", headers=HEADERS, timeout=10)
-            if resp.status_code == 200:
-                st = str(resp.json().get("data", {}).get("status", "")).upper()
-                status_map[ex] = ("OPEN" in st and "CLOSE" not in st)
-            else:
-                status_map[ex] = False
-        except Exception:
-            status_map[ex] = False
-    return status_map
-
-def load_margin_cache():
-    if os.path.exists(MARGIN_CACHE_FILE):
-        try:
-            with open(MARGIN_CACHE_FILE, "r") as f:
-                return json.load(f)
-        except Exception:
-            pass
-    return {}
-
-def save_margin_cache(cache_dict):
-    try:
-        with open(MARGIN_CACHE_FILE, "w") as f:
-            json.dump(cache_dict, f, indent=2)
-    except Exception as e:
-        print(f"Margin cache save warning: {e}")
-
 def is_plausible_upstox_margin(c, span_val, total_val):
-    """Reject glitched weekend/holiday Upstox responses (e.g. ₹2,570 SPAN on SENSEX) without inventing math."""
     if span_val <= 0 or total_val <= 0:
         return False
     notional = c["spot"] * c["lotSize"]
     if notional > 0:
-        # Reject near-zero glitched SPAN (< 4.5% of contract notional)
         if span_val < (notional * 0.045):
             return False
-        # Reject 100x multi-lot glitches (> 45% of contract notional)
         if total_val > (notional * 0.45):
             return False
     return True
 
-def attach_upstox_margins(contracts):
+def attach_upstox_margins(contracts, live_open):
     """
     100% pure Upstox Margin API values (zero local math).
-    - Sorts each chain from closest OTM -> furthest OTM before querying/validating.
-    - Rejects weekend/holiday glitched strikes (near-zero SPAN or growing far-OTM margin spikes)
-      so far OTM never displays higher margin than closer OTM strikes.
-    - Saves to last_valid_margins.json ONLY when that specific exchange is in a live trading session.
+    Updates last_valid_margins.json ONLY when that specific exchange is in a live session.
     """
-    exchange_open = get_exchange_open_status()
-    print(f"Exchange Live Session Status: {exchange_open}")
-
     margin_cache = load_margin_cache()
-    now_ist_str = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %H:%M IST")
+    now_ist_str = get_now_ist().strftime("%Y-%m-%d %H:%M IST")
 
-    # Sort contracts by (exchange, symbol, expiry, type, otmPct ascending)
     contracts_sorted = sorted(
         contracts,
         key=lambda x: (x["exchange"], x["symbol"], x["expiry"], x["type"], x["otmPct"])
@@ -357,7 +411,6 @@ def attach_upstox_margins(contracts):
                 raw_responses[c["instrument_key"]] = m
         time.sleep(0.25)
 
-    # Validate chain-by-chain from closest OTM -> furthest OTM
     enriched = []
     prev_total_by_chain = {}
 
@@ -365,7 +418,7 @@ def attach_upstox_margins(contracts):
         ikey = c["instrument_key"]
         ex = c["exchange"]
         chain_key = (ex, c["symbol"], c["expiry"], c["type"])
-        is_ex_open = exchange_open.get(ex, False)
+        is_ex_open = live_open.get(ex, False)
 
         m = raw_responses.get(ikey)
         span_val = float(m.get("span_margin", 0) or 0) if m else 0
@@ -375,7 +428,6 @@ def attach_upstox_margins(contracts):
         plausible_live = is_plausible_upstox_margin(c, span_val, total_val)
         prev_total = prev_total_by_chain.get(chain_key)
 
-        # Reject any Upstox weekend anomaly where margin grows as strike goes further OTM
         if plausible_live and prev_total is not None and total_val > (prev_total * 1.005):
             plausible_live = False
 
@@ -432,47 +484,69 @@ def attach_upstox_margins(contracts):
                 "marginError": "Upstox holiday/weekend margin anomaly rejected",
             })
 
-    active_keys = {c["instrument_key"] for c in contracts_sorted}
-    pruned_cache = {k: v for k, v in margin_cache.items() if k in active_keys}
-    save_margin_cache(pruned_cache)
-
+    save_margin_cache(margin_cache)
     return enriched
-    
+
 if __name__ == "__main__":
+    should_update_eq, should_update_com, live_open = check_segment_update_eligibility()
+    existing_contracts = load_existing_contracts()
+
+    preserved_equity = [c for c in existing_contracts if c.get("exchange") in ("NSE", "BSE")]
+    preserved_commodity = [c for c in existing_contracts if c.get("exchange") in ("MCX", "NCO")]
+
+    # Manual workflow_dispatch always refreshes; scheduled cron runs strictly obey trading windows & holidays
+    is_manual = (EVENT_NAME == "workflow_dispatch")
+    run_eq = should_update_eq or is_manual
+    run_com = should_update_com or is_manual
+
+    if not run_eq and not run_com:
+        print("Both Equity and Commodity segments are outside trading hours or on holiday. Preserving existing data.json.")
+        raise SystemExit(0)
+
     lot_map, expiries_by_sym, mcx_options = load_upstox_instruments()
-    print(f"Loaded {len(lot_map)} Upstox instrument lot sizes and {len(mcx_options)} MCX option contracts <= 31 days.")
+    fresh_contracts = []
 
-    raw_contracts = []
+    if run_eq:
+        for meta in UNDERLYINGS:
+            raw_dates = expiries_by_sym.get((meta["segment"], meta["symbol"]), set())
+            valid_expiries = classify_equity_expiries(list(raw_dates))
+            print(f"Checking {meta['exchange']} {meta['symbol']}: found {len(valid_expiries)} expiries <= 31 days")
+            for exp_iso, exp_type in sorted(valid_expiries.items()):
+                try:
+                    rows = fetch_upstox_option_chain(
+                        meta["exchange"], meta["symbol"], meta["underlying_key"], exp_iso, exp_type, lot_map
+                    )
+                    print(f"  -> {exp_iso} ({exp_type}): {len(rows)} liquid OTM strikes")
+                    fresh_contracts.extend(rows)
+                    time.sleep(0.2)
+                except Exception as e:
+                    print(f"  -> {exp_iso} error: {e}")
+    else:
+        print(f"Equity segment skipped (holiday/outside 8:45 AM - 4:00 PM IST). Preserving {len(preserved_equity)} equity contracts.")
 
-    for meta in UNDERLYINGS:
-        raw_dates = expiries_by_sym.get((meta["segment"], meta["symbol"]), set())
-        valid_expiries = classify_equity_expiries(list(raw_dates))
-        print(f"Checking {meta['exchange']} {meta['symbol']}: found {len(valid_expiries)} expiries <= 31 days")
+    if run_com:
+        mcx_rows = fetch_mcx_via_market_quotes(mcx_options)
+        print(f"Fetched {len(mcx_rows)} liquid MCX OTM strikes (Vol >= {MCX_MIN_VOLUME}, OI >= {MCX_MIN_OI})")
+        fresh_contracts.extend(mcx_rows)
+    else:
+        print(f"Commodity segment skipped (holiday/outside 8:45 AM - 11:55 PM IST). Preserving {len(preserved_commodity)} commodity contracts.")
 
-        for exp_iso, exp_type in sorted(valid_expiries.items()):
-            try:
-                rows = fetch_upstox_option_chain(
-                    meta["exchange"], meta["symbol"], meta["underlying_key"], exp_iso, exp_type, lot_map
-                )
-                print(f"  -> {exp_iso} ({exp_type}): {len(rows)} liquid OTM strikes")
-                raw_contracts.extend(rows)
-                time.sleep(0.2)
-            except Exception as e:
-                print(f"  -> {exp_iso} error: {e}")
+    enriched_fresh = attach_upstox_margins(fresh_contracts, live_open)
 
-    mcx_rows = fetch_mcx_via_market_quotes(mcx_options)
-    print(f"Fetched {len(mcx_rows)} liquid MCX OTM strikes (Vol >= {MCX_MIN_VOLUME}, OI >= {MCX_MIN_OI})")
-    raw_contracts.extend(mcx_rows)
+    final_equity = [c for c in enriched_fresh if c["exchange"] in ("NSE", "BSE")] if run_eq else preserved_equity
+    final_commodity = [c for c in enriched_fresh if c["exchange"] in ("MCX", "NCO")] if run_com else preserved_commodity
 
-    final_contracts = attach_upstox_margins(raw_contracts)
-    final_contracts.sort(key=lambda x: x["premiumPerLot"], reverse=True)
+    combined_contracts = final_equity + final_commodity
+    combined_contracts.sort(key=lambda x: x["premiumPerLot"], reverse=True)
 
     payload = {
-        "updated_at_ist": (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %H:%M:%S IST"),
-        "count": len(final_contracts),
-        "contracts": final_contracts,
+        "updated_at_ist": get_now_ist().strftime("%Y-%m-%d %H:%M:%S IST"),
+        "equity_updated": run_eq,
+        "commodity_updated": run_com,
+        "count": len(combined_contracts),
+        "contracts": combined_contracts,
     }
 
-    with open("data.json", "w") as f:
+    with open(DATA_FILE, "w") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {len(final_contracts)} OTM contracts to data.json")
+    print(f"Saved {len(combined_contracts)} total OTM contracts ({len(final_equity)} Equity, {len(final_commodity)} Commodity) to {DATA_FILE}")
