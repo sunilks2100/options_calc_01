@@ -192,8 +192,8 @@
     }
     .lot-edit:focus { border-color: var(--accent); outline: none; }
     .pagination-bar {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       padding: 6px 12px;
       background: #0f172a;
@@ -202,9 +202,15 @@
       color: var(--muted);
     }
     .pagination-controls {
+      grid-column: 2;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
+    }
+    .page-range-right {
+      grid-column: 3;
+      text-align: right;
     }
     .page-btn {
       padding: 4px 12px;
@@ -225,7 +231,26 @@
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .disclaimer { margin-top: 6px; font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+    .disclaimer {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
+      text-align: center;
+    }
+    .upcoming-expiries-ticker {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      line-height: 1.35;
+      opacity: 1;
+      transition: opacity 0.8s ease-in-out;
+    }
+    .upcoming-expiries-ticker.fading {
+      opacity: 0;
+    }
   </style>
 </head>
 <body>
@@ -350,18 +375,19 @@
     </table>
 
     <div class="pagination-bar" id="paginationBar">
-      <span id="pageRangeInfo">Showing 0–0 of 0 strikes</span>
       <div class="pagination-controls">
         <button type="button" class="page-btn" id="prevPageBtn" disabled>← Previous</button>
         <span id="pageNumberInfo">Page 1 of 1</span>
         <button type="button" class="page-btn" id="nextPageBtn" disabled>Next →</button>
       </div>
+      <span class="page-range-right" id="pageRangeInfo">Showing 0–0 of 0 strikes</span>
     </div>
   </div>
 
   <div class="disclaimer">
     * Pulls direct Upstox SPAN + Exposure margins (hover over any margin figure to see SPAN + ELM breakdown) and auto-refreshes every 60s.
   </div>
+  <div class="upcoming-expiries-ticker" id="upcomingExpiriesTicker"></div>
 </div>
 
 <script>
@@ -392,6 +418,61 @@
     const expDate = new Date(expiryStr + "T00:00:00");
     const diffDays = (expDate - today) / (1000 * 60 * 60 * 24);
     return diffDays >= 0 && diffDays <= 31;
+  }
+
+  function isWithinSevenDays(expiryStr) {
+    if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const expDate = new Date(expiryStr + "T00:00:00");
+    const diffDays = (expDate - today) / (1000 * 60 * 60 * 24);
+    return diffDays >= 0 && diffDays <= 7;
+  }
+
+  function buildUpcomingExpiriesText() {
+    if (!activeContracts || activeContracts.length === 0) {
+      return "Upcoming Expiries (Next 7 Days): N/A";
+    }
+    const seen = new Map();
+    for (const c of activeContracts) {
+      if (!isWithinSevenDays(c.expiry)) continue;
+      const key = `${c.expiry}|${c.exchange}|${c.symbol}|${c.expiryType || "MONTHLY"}`;
+      if (!seen.has(key)) {
+        seen.set(key, {
+          expiry: c.expiry,
+          exchange: c.exchange,
+          symbol: c.symbol,
+          expiryType: c.expiryType || "MONTHLY"
+        });
+      }
+    }
+
+    if (seen.size === 0) {
+      return "Upcoming Expiries (Next 7 Days): None";
+    }
+
+    const sortedItems = [...seen.values()].sort(
+      (a, b) => a.expiry.localeCompare(b.expiry) || a.exchange.localeCompare(b.exchange) || a.symbol.localeCompare(b.symbol)
+    );
+
+    const formattedList = sortedItems.map(
+      item => `${item.exchange} ${item.symbol} (${item.expiry} ${item.expiryType})`
+    );
+    return `Upcoming Expiries (Next 7 Days): ${formattedList.join("  •  ")}`;
+  }
+
+  function refreshUpcomingExpiriesTicker(animateFade) {
+    const tickerEl = document.getElementById("upcomingExpiriesTicker");
+    const text = buildUpcomingExpiriesText();
+    if (!animateFade) {
+      tickerEl.textContent = text;
+      return;
+    }
+    tickerEl.classList.add("fading");
+    setTimeout(() => {
+      tickerEl.textContent = text;
+      tickerEl.classList.remove("fading");
+    }, 800);
   }
 
   function hasValidLiquidity(c) {
@@ -928,6 +1009,7 @@
     }
     syncDependentFilters("init");
     renderScanner();
+    refreshUpcomingExpiriesTicker(false);
   }
 
   ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter", "expiryDateFilter"].forEach(id => {
@@ -978,17 +1060,19 @@
   setInterval(async () => {
     try {
       const res = await fetch("./data.json?t=" + Date.now());
-      if (!res.ok) return;
-      const payload = await res.json();
-      if (payload.contracts && payload.contracts.length > 0) {
-        activeContracts = payload.contracts;
-        const badge = document.getElementById("dataModeBadge");
-        badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
-        badge.style.background = "#15803d";
-        populateExpiryDateDropdown(true);
-        renderScanner();
+      if (res.ok) {
+        const payload = await res.json();
+        if (payload.contracts && payload.contracts.length > 0) {
+          activeContracts = payload.contracts;
+          const badge = document.getElementById("dataModeBadge");
+          badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
+          badge.style.background = "#15803d";
+          populateExpiryDateDropdown(true);
+          renderScanner();
+        }
       }
     } catch (_) {}
+    refreshUpcomingExpiriesTicker(true);
   }, 60000);
 </script>
 </body>
