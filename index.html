@@ -25,15 +25,30 @@
     .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
     .help-btn { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: var(--accent); border: 1px solid #c7d2fe; border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; line-height: 1.3; }
     .help-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    @keyframes spotPulseFade {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.32; }
+    @keyframes spotBounceFade {
+      0%, 100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      35% {
+        opacity: 0.92;
+        transform: translateY(-6px) scale(1.03);
+      }
+      55% {
+        opacity: 0.38;
+        transform: translateY(1px) scale(0.99);
+      }
+      75% {
+        opacity: 0.95;
+        transform: translateY(-3px) scale(1.01);
+      }
     }
     .header-spot-level {
+      display: inline-block;
       font-size: 0.82rem;
       color: #3730a3;
-      font-weight: 500;
-      animation: spotPulseFade 2.6s ease-in-out infinite;
+      font-weight: 600;
+      animation: spotBounceFade 2.2s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
     }
     .badge { background: #eef2ff; color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid #c7d2fe; }
     .badge.live-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
@@ -59,7 +74,31 @@
     .step-btn.inc-1:hover, .step-btn.inc-2:hover, .step-btn.inc-3:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     @media (max-width: 1240px) { .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stepper-control-cell { grid-column: span 2; } }
     @media (max-width: 600px) { .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stepper-control-cell { grid-column: span 2; } }
-    .auto-notice { display: none; background: var(--amber-bg); border: 1px solid #fcd34d; color: #92400e; padding: 3px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 500; margin-bottom: 4px; line-height: 1.2; }
+    .auto-notice {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 1100;
+      background: var(--amber-bg);
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(245, 158, 11, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .auto-notice.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
     .top-pick { background: linear-gradient(135deg, #eef2ff, #ffffff); border: 1px solid #a5b4fc; border-radius: 8px; padding: 6px 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); margin-bottom: 4px; display: flex; flex-direction: column; gap: 4px; }
     .top-pick.pending-state { background: #ffffff; border-color: var(--border); }
     .pick-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
@@ -248,7 +287,7 @@
     </div>
   </div>
 
-  <div class="auto-notice" id="autoNoticeBanner"></div>
+  <div class="auto-notice" id="autoNoticeBanner" role="status" aria-live="polite"></div>
 
   <div class="top-pick pending-state" id="topPickCard">
     <div class="pick-row">
@@ -315,6 +354,7 @@
   let lastUpdatedAtIst = "";
   let isTableReversed = false;
   let currentPage = 1;
+  let noticeHideTimer = null;
   const PAGE_SIZE = 17;
 
   const DEFAULT_SYMBOLS_BY_EXCHANGE = {
@@ -443,8 +483,23 @@
 
   function showAutoNotice(msg) {
     const banner = document.getElementById("autoNoticeBanner");
-    banner.style.display = msg ? "block" : "none";
-    banner.textContent = msg || "";
+    if (noticeHideTimer) {
+      clearTimeout(noticeHideTimer);
+      noticeHideTimer = null;
+    }
+    if (!msg) {
+      banner.classList.remove("visible");
+      return;
+    }
+    banner.textContent = msg;
+    banner.classList.remove("visible");
+    void banner.offsetWidth;
+    banner.classList.add("visible");
+
+    // Visible for 4.55s + 0.45s CSS fade = 5 seconds total
+    noticeHideTimer = setTimeout(() => {
+      banner.classList.remove("visible");
+    }, 4550);
   }
 
   function updateUnifiedStatusBadge(naCount, totalShown) {
