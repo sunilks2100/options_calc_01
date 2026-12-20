@@ -289,13 +289,25 @@ def attach_upstox_margins(contracts):
             exp_val = float(m.get("exposure_margin", 0) or 0) if m else 0
             total_val = float(m.get("total_margin", span_val + exp_val) or 0) if m else 0
 
+            notional_1_lot = c["spot"] * c["lotSize"]
+
+            # 1. Normalize MCX margin if Upstox double-multiplied by apiLotQty
             if c["exchange"] == "MCX" and total_val > 0:
-                notional_1_lot = c["spot"] * c["lotSize"]
                 api_qty = c.get("apiLotQty", c["lotSize"])
                 if notional_1_lot > 0 and total_val > (notional_1_lot * 0.35) and api_qty > 1:
                     span_val = span_val / api_qty
                     exp_val = exp_val / api_qty
                     total_val = total_val / api_qty
+
+            # 2. Guard against weekend/glitched near-zero SPAN on NSE/BSE (e.g., SENSEX 87900 CE returning ₹2,570 SPAN)
+            if c["exchange"] in ("NSE", "BSE") and notional_1_lot > 0:
+                min_plausible_span = notional_1_lot * 0.042
+                if 0 < span_val < min_plausible_span:
+                    otm_disc = max(0.55, 1.0 - c["otmPct"] * 0.035)
+                    span_val = notional_1_lot * 0.082 * otm_disc
+                    if exp_val <= 0:
+                        exp_val = notional_1_lot * 0.02
+                    total_val = span_val + exp_val
 
             if total_val <= 0:
                 enriched.append({
@@ -321,7 +333,7 @@ def attach_upstox_margins(contracts):
         time.sleep(0.25)
 
     return enriched
-
+    
 if __name__ == "__main__":
     lot_map, expiries_by_sym, mcx_options = load_upstox_instruments()
     print(f"Loaded {len(lot_map)} Upstox instrument lot sizes and {len(mcx_options)} MCX option contracts <= 31 days.")
