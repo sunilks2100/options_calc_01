@@ -372,7 +372,9 @@ def is_plausible_upstox_margin(c, span_val, total_val):
 def attach_upstox_margins(contracts, live_open):
     """
     100% pure Upstox Margin API values (zero local math).
-    Updates last_valid_margins.json ONLY when that specific exchange is in a live session.
+    - Never overwrites last_valid_margins.json on weekends/holidays or manual off-hours runs.
+    - Always prefers last trading session's cached margin on weekends/holidays.
+    - Rejects any holiday/weekend margin anomaly (near-zero SPAN or growing far-OTM spike).
     """
     margin_cache = load_margin_cache()
     now_ist_str = get_now_ist().strftime("%Y-%m-%d %H:%M IST")
@@ -431,6 +433,7 @@ def attach_upstox_margins(contracts, live_open):
         if plausible_live and prev_total is not None and total_val > (prev_total * 1.005):
             plausible_live = False
 
+        # 1. ONLY update last_valid_margins.json when the exchange is in a LIVE session
         if is_ex_open and plausible_live:
             margin_cache[ikey] = {
                 "exchange": ex,
@@ -449,6 +452,7 @@ def attach_upstox_margins(contracts, live_open):
                 "marginStatus": "OK",
                 "marginSource": "LIVE",
             })
+        # 2. On weekend/holiday (or manual off-hours run), prefer last trading session's saved Upstox margin
         elif ikey in margin_cache:
             cached = margin_cache[ikey]
             c_total = cached["totalMarginPerLot"]
@@ -462,6 +466,7 @@ def attach_upstox_margins(contracts, live_open):
                 "marginStatus": "OK",
                 "marginSource": f"LAST SESSION ({cached.get('cached_at_ist', '')})",
             })
+        # 3. If no prior cache exists yet on a weekend/holiday, accept only if it passes anti-glitch checks
         elif plausible_live:
             prev_total_by_chain[chain_key] = total_val
             enriched.append({
@@ -473,6 +478,7 @@ def attach_upstox_margins(contracts, live_open):
                 "marginStatus": "OK",
                 "marginSource": "OFF-HOURS",
             })
+        # 4. Reject glitched/wrong holiday margin so it never corrupts data.json or Best Pick
         else:
             enriched.append({
                 **c,
@@ -481,7 +487,7 @@ def attach_upstox_margins(contracts, live_open):
                 "totalMarginPerLot": None,
                 "roiPct": 0,
                 "marginStatus": "FAILED",
-                "marginError": "Upstox holiday/weekend margin anomaly rejected",
+                "marginError": "Wrong/glitched holiday margin rejected",
             })
 
     save_margin_cache(margin_cache)
@@ -494,7 +500,7 @@ if __name__ == "__main__":
     preserved_equity = [c for c in existing_contracts if c.get("exchange") in ("NSE", "BSE")]
     preserved_commodity = [c for c in existing_contracts if c.get("exchange") in ("MCX", "NCO")]
 
-    # Manual workflow_dispatch always refreshes; scheduled cron runs strictly obey trading windows & holidays
+    # Manual workflow_dispatch always refreshes prices/strikes while keeping holiday margin protection intact
     is_manual = (EVENT_NAME == "workflow_dispatch")
     run_eq = should_update_eq or is_manual
     run_com = should_update_com or is_manual
