@@ -261,13 +261,7 @@ MARKET_STATUS_URL = "".join(["https://", "api.", "upstox.com", "/v2/market/statu
 MARGIN_CACHE_FILE = "last_valid_margins.json"
 
 def get_exchange_open_status():
-    """
-    Check Upstox Market Status API separately for NSE, BSE, and MCX.
-    Returns dict e.g. {'NSE': True, 'BSE': True, 'MCX': False}.
-    Prevents overwriting last_valid_margins.json on equity-only or full exchange holidays.
-    """
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
-    # Saturdays (5) and Sundays (6) are always closed
     if now_ist.weekday() >= 5:
         return {"NSE": False, "BSE": False, "MCX": False}
 
@@ -277,7 +271,6 @@ def get_exchange_open_status():
             resp = requests.get(f"{MARKET_STATUS_URL}/{ex}", headers=HEADERS, timeout=10)
             if resp.status_code == 200:
                 st = str(resp.json().get("data", {}).get("status", "")).upper()
-                # Upstox returns NORMAL_OPEN / OPEN during active trading hours
                 status_map[ex] = ("OPEN" in st and "CLOSE" not in st)
             else:
                 status_map[ex] = False
@@ -301,22 +294,44 @@ def save_margin_cache(cache_dict):
     except Exception as e:
         print(f"Margin cache save warning: {e}")
 
+def is_plausible_upstox_margin(c, span_val, total_val):
+    """Reject glitched weekend/holiday Upstox responses (e.g. ₹2,570 SPAN on SENSEX) without inventing math."""
+    if span_val <= 0 or total_val <= 0:
+        return False
+    notional = c["spot"] * c["lotSize"]
+    if notional > 0:
+        # Reject near-zero glitched SPAN (< 4.5% of contract notional)
+        if span_val < (notional * 0.045):
+            return False
+        # Reject 100x multi-lot glitches (> 45% of contract notional)
+        if total_val > (notional * 0.45):
+            return False
+    return True
+
 def attach_upstox_margins(contracts):
     """
-    100% direct Upstox Margin API values (zero local math).
-    Saves to last_valid_margins.json ONLY for exchanges currently open (not on holiday/weekend),
-    keeping Equity (NSE/BSE) and Commodity (MCX) caches completely independent.
+    100% pure Upstox Margin API values (zero local math).
+    - Sorts each chain from closest OTM -> furthest OTM before querying/validating.
+    - Rejects weekend/holiday glitched strikes (near-zero SPAN or growing far-OTM margin spikes)
+      so far OTM never displays higher margin than closer OTM strikes.
+    - Saves to last_valid_margins.json ONLY when that specific exchange is in a live trading session.
     """
     exchange_open = get_exchange_open_status()
     print(f"Exchange Live Session Status: {exchange_open}")
 
     margin_cache = load_margin_cache()
-    enriched = []
-    batch_size = 20
     now_ist_str = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %H:%M IST")
 
-    for i in range(0, len(contracts), batch_size):
-        batch = contracts[i : i + batch_size]
+    # Sort contracts by (exchange, symbol, expiry, type, otmPct ascending)
+    contracts_sorted = sorted(
+        contracts,
+        key=lambda x: (x["exchange"], x["symbol"], x["expiry"], x["type"], x["otmPct"])
+    )
+
+    raw_responses = {}
+    batch_size = 20
+    for i in range(0, len(contracts_sorted), batch_size):
+        batch = contracts_sorted[i : i + batch_size]
         instruments_payload = [
             {
                 "instrument_key": c["instrument_key"],
@@ -336,74 +351,88 @@ def attach_upstox_margins(contracts):
             margins_list = []
 
         margin_by_key = {m.get("instrument_key"): m for m in margins_list if m.get("instrument_key")}
-
         for idx, c in enumerate(batch):
-            ikey = c["instrument_key"]
-            ex = c["exchange"]
-            is_ex_open = exchange_open.get(ex, False)
-
-            m = margin_by_key.get(ikey) or (margins_list[idx] if idx < len(margins_list) else None)
-            span_val = float(m.get("span_margin", 0) or 0) if m else 0
-            exp_val = float(m.get("exposure_margin", 0) or 0) if m else 0
-            total_val = float(m.get("total_margin", 0) or 0) if m else 0
-
-            # Only update last_valid_margins.json when THIS specific exchange is open (never on its holiday)
-            if is_ex_open and span_val > 0 and total_val > 0:
-                margin_cache[ikey] = {
-                    "exchange": ex,
-                    "spanMargin": round(span_val, 2),
-                    "exposureMargin": round(exp_val, 2),
-                    "totalMarginPerLot": round(total_val, 2),
-                    "cached_at_ist": now_ist_str,
-                }
-                enriched.append({
-                    **c,
-                    "spanMargin": round(span_val, 2),
-                    "exposureMargin": round(exp_val, 2),
-                    "totalMarginPerLot": round(total_val, 2),
-                    "roiPct": round((c["premiumPerLot"] / total_val) * 100, 2),
-                    "marginStatus": "OK",
-                    "marginSource": "LIVE",
-                })
-            elif ikey in margin_cache:
-                # Exchange is on holiday/closed (or returned 0): use exact saved margin from its last trading session
-                cached = margin_cache[ikey]
-                c_total = cached["totalMarginPerLot"]
-                enriched.append({
-                    **c,
-                    "spanMargin": cached["spanMargin"],
-                    "exposureMargin": cached["exposureMargin"],
-                    "totalMarginPerLot": c_total,
-                    "roiPct": round((c["premiumPerLot"] / c_total) * 100, 2) if c_total > 0 else 0,
-                    "marginStatus": "OK",
-                    "marginSource": f"LAST SESSION ({cached.get('cached_at_ist', '')})",
-                })
-            elif span_val > 0 and total_val > 0:
-                # Fallback if exchange is closed AND no prior session cache exists yet (e.g. first-ever run on Sunday)
-                enriched.append({
-                    **c,
-                    "spanMargin": round(span_val, 2),
-                    "exposureMargin": round(exp_val, 2),
-                    "totalMarginPerLot": round(total_val, 2),
-                    "roiPct": round((c["premiumPerLot"] / total_val) * 100, 2),
-                    "marginStatus": "OK",
-                    "marginSource": "OFF-HOURS",
-                })
-            else:
-                enriched.append({
-                    **c,
-                    "spanMargin": None,
-                    "exposureMargin": None,
-                    "totalMarginPerLot": None,
-                    "roiPct": 0,
-                    "marginStatus": "FAILED",
-                    "marginError": "Margin unavailable from Upstox API",
-                })
-
+            m = margin_by_key.get(c["instrument_key"]) or (margins_list[idx] if idx < len(margins_list) else None)
+            if m:
+                raw_responses[c["instrument_key"]] = m
         time.sleep(0.25)
 
-    # Keep cached entries for any still-active contracts across NSE, BSE, and MCX independently
-    active_keys = {c["instrument_key"] for c in contracts}
+    # Validate chain-by-chain from closest OTM -> furthest OTM
+    enriched = []
+    prev_total_by_chain = {}
+
+    for c in contracts_sorted:
+        ikey = c["instrument_key"]
+        ex = c["exchange"]
+        chain_key = (ex, c["symbol"], c["expiry"], c["type"])
+        is_ex_open = exchange_open.get(ex, False)
+
+        m = raw_responses.get(ikey)
+        span_val = float(m.get("span_margin", 0) or 0) if m else 0
+        exp_val = float(m.get("exposure_margin", 0) or 0) if m else 0
+        total_val = float(m.get("total_margin", 0) or 0) if m else 0
+
+        plausible_live = is_plausible_upstox_margin(c, span_val, total_val)
+        prev_total = prev_total_by_chain.get(chain_key)
+
+        # Reject any Upstox weekend anomaly where margin grows as strike goes further OTM
+        if plausible_live and prev_total is not None and total_val > (prev_total * 1.005):
+            plausible_live = False
+
+        if is_ex_open and plausible_live:
+            margin_cache[ikey] = {
+                "exchange": ex,
+                "spanMargin": round(span_val, 2),
+                "exposureMargin": round(exp_val, 2),
+                "totalMarginPerLot": round(total_val, 2),
+                "cached_at_ist": now_ist_str,
+            }
+            prev_total_by_chain[chain_key] = total_val
+            enriched.append({
+                **c,
+                "spanMargin": round(span_val, 2),
+                "exposureMargin": round(exp_val, 2),
+                "totalMarginPerLot": round(total_val, 2),
+                "roiPct": round((c["premiumPerLot"] / total_val) * 100, 2),
+                "marginStatus": "OK",
+                "marginSource": "LIVE",
+            })
+        elif ikey in margin_cache:
+            cached = margin_cache[ikey]
+            c_total = cached["totalMarginPerLot"]
+            prev_total_by_chain[chain_key] = c_total
+            enriched.append({
+                **c,
+                "spanMargin": cached["spanMargin"],
+                "exposureMargin": cached["exposureMargin"],
+                "totalMarginPerLot": c_total,
+                "roiPct": round((c["premiumPerLot"] / c_total) * 100, 2) if c_total > 0 else 0,
+                "marginStatus": "OK",
+                "marginSource": f"LAST SESSION ({cached.get('cached_at_ist', '')})",
+            })
+        elif plausible_live:
+            prev_total_by_chain[chain_key] = total_val
+            enriched.append({
+                **c,
+                "spanMargin": round(span_val, 2),
+                "exposureMargin": round(exp_val, 2),
+                "totalMarginPerLot": round(total_val, 2),
+                "roiPct": round((c["premiumPerLot"] / total_val) * 100, 2),
+                "marginStatus": "OK",
+                "marginSource": "OFF-HOURS",
+            })
+        else:
+            enriched.append({
+                **c,
+                "spanMargin": None,
+                "exposureMargin": None,
+                "totalMarginPerLot": None,
+                "roiPct": 0,
+                "marginStatus": "FAILED",
+                "marginError": "Upstox holiday/weekend margin anomaly rejected",
+            })
+
+    active_keys = {c["instrument_key"] for c in contracts_sorted}
     pruned_cache = {k: v for k, v in margin_cache.items() if k in active_keys}
     save_margin_cache(pruned_cache)
 
