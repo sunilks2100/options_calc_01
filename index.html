@@ -18,9 +18,26 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
     .container { max-width: 1460px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
     h1 { font-size: 1.4rem; margin: 0; }
+    .header-status {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
     .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+    .na-warning-pill {
+      display: none;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--amber);
+      color: #fde68a;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-align: right;
+    }
     .controls {
       display: grid;
       grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -57,6 +74,9 @@
     @media (max-width: 1024px) {
       .controls {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .header-status {
+        align-items: flex-start;
       }
     }
     @media (max-width: 600px) {
@@ -125,7 +145,7 @@
       background: rgba(56, 189, 248, 0.12);
     }
     tr:hover { background: rgba(56, 189, 248, 0.06); }
-    tr.row-failed { background: rgba(248, 113, 113, 0.06); color: var(--muted); }
+    tr.row-failed { background: rgba(245, 158, 11, 0.04); }
     .pill-ce { color: #f87171; font-weight: 700; }
     .pill-pe { color: #4ade80; font-weight: 700; }
     .tag-exp {
@@ -154,8 +174,11 @@
       background: rgba(245, 158, 11, 0.18);
       color: #fde68a;
     }
+    .na-cell {
+      color: var(--amber);
+      font-weight: 600;
+    }
     .highlight-profit { color: var(--green); font-weight: 700; }
-    .failed-badge { color: var(--amber); font-weight: 600; font-size: 0.8rem; }
     .sub-muted { font-size: 0.75rem; color: var(--muted); display: block; }
     .lot-edit {
       width: 68px;
@@ -178,7 +201,10 @@
       <h1>OTM Option Seller Margin & Yield Scanner</h1>
       <small style="color: var(--muted);">Ranks liquid ≥5% OTM strikes (OI > 0, ≤ 1 month expiry) using direct Upstox SPAN + Exposure margins</small>
     </div>
-    <span class="badge" id="dataModeBadge">LOADING DATA...</span>
+    <div class="header-status">
+      <span class="badge" id="dataModeBadge">LOADING DATA...</span>
+      <div class="na-warning-pill" id="naHeaderWarning"></div>
+    </div>
   </header>
 
   <div class="controls">
@@ -293,7 +319,7 @@
   </div>
 
   <div class="disclaimer">
-    * Pulls direct Upstox SPAN + Exposure margins and auto-refreshes every 60s. On exchange holidays or weekends, preserves the last active trading session's Upstox margins independently for Equity and Commodity.
+    * Pulls direct Upstox SPAN + Exposure margins and auto-refreshes every 60s. When margin data is unavailable off-hours, strike market data remains visible with margin columns marked <code>N/A</code>.
   </div>
 </div>
 
@@ -357,6 +383,17 @@
     } else {
       banner.style.display = "block";
       banner.textContent = msg;
+    }
+  }
+
+  function updateHeaderNAWarning(naCount, totalShown) {
+    const warnEl = document.getElementById("naHeaderWarning");
+    if (naCount > 0) {
+      warnEl.style.display = "block";
+      warnEl.textContent = `⚠ Margin data N/A for ${naCount} of ${totalShown} strike(s) (off-hours / awaiting live session)`;
+    } else {
+      warnEl.style.display = "none";
+      warnEl.textContent = "";
     }
   }
 
@@ -552,9 +589,7 @@
     });
   }
 
-  function renderNAState(message) {
-    document.getElementById("scannerBody").innerHTML =
-      `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">${message || "N/A"}</td></tr>`;
+  function renderTopBannerNA(message) {
     document.getElementById("topPickTitle").textContent = "N/A";
     document.getElementById("topPickDesc").textContent = message || "N/A";
     document.getElementById("lastLiquidPeRow").style.display = "none";
@@ -568,7 +603,10 @@
 
   function renderScanner() {
     if (!activeContracts || activeContracts.length === 0) {
-      renderNAState("N/A — No live market data loaded yet.");
+      updateHeaderNAWarning(0, 0);
+      renderTopBannerNA("N/A — No live market data loaded yet.");
+      document.getElementById("scannerBody").innerHTML =
+        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">N/A</td></tr>`;
       return;
     }
 
@@ -604,6 +642,9 @@
           ...c,
           expiryType: c.expiryType || "MONTHLY",
           premiumPerLot,
+          sellableLots: 0,
+          totalMaxProfit: -1,
+          roiPct: -1,
           isFailed: true
         });
         continue;
@@ -627,85 +668,106 @@
     validEvaluated.sort((a, b) => b.totalMaxProfit - a.totalMaxProfit || b.roiPct - a.roiPct);
     failedCandidates.sort((a, b) => b.premiumPerLot - a.premiumPerLot);
 
-    for (const fc of failedCandidates) {
-      const sameSymbolFallback = validEvaluated.find(v =>
-        v.sellableLots > 0 &&
-        v.exchange === fc.exchange &&
-        v.symbol === fc.symbol &&
-        v.type === fc.type &&
-        (fc.type === "PE" ? v.strike < fc.strike : v.strike > fc.strike)
-      ) || validEvaluated.find(v => v.sellableLots > 0 && v.exchange === fc.exchange && v.symbol === fc.symbol) || validEvaluated.find(v => v.sellableLots > 0);
-
-      fc.fallbackUsed = sameSymbolFallback || null;
-    }
-
     const tbody = document.getElementById("scannerBody");
     const fallbackNoteEl = document.getElementById("marginFallbackNote");
     const lastPeRowEl = document.getElementById("lastLiquidPeRow");
 
-    if (validEvaluated.length === 0) {
-      const msg = failedCandidates.length > 0
-        ? `N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} and no lower strike had valid margin data.`
-        : "N/A — No liquid contracts found for current filters.";
-      renderNAState(msg);
+    const combinedRows = [...validEvaluated, ...failedCandidates];
+    updateHeaderNAWarning(failedCandidates.length, combinedRows.length);
+
+    if (combinedRows.length === 0) {
+      renderTopBannerNA("N/A — No liquid contracts found for current filters.");
+      tbody.innerHTML =
+        `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:24px;">N/A — No matching strikes found.</td></tr>`;
       return;
     }
 
+    // Update Top Banner (Best Pick) if at least one affordable contract has valid margin
     const affordableContracts = validEvaluated.filter(v => v.sellableLots > 0);
     if (affordableContracts.length === 0) {
-      const cheapest = [...validEvaluated].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
-      renderNAState(`N/A — Insufficient Margin. Lowest margin contract (${contractLabel(cheapest)}) requires ${formatINR(cheapest.totalMarginPerLot)} per lot.`);
-      return;
-    }
+      if (validEvaluated.length > 0) {
+        const cheapest = [...validEvaluated].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
+        renderTopBannerNA(`N/A — Insufficient Margin. Lowest margin contract (${contractLabel(cheapest)}) requires ${formatINR(cheapest.totalMarginPerLot)} per lot.`);
+      } else {
+        renderTopBannerNA(`N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} (off-hours / awaiting live session). Option chain data is displayed below.`);
+      }
+    } else {
+      const best = affordableContracts[0];
+      const spotFormatted = best.spot.toLocaleString("en-IN");
 
-    const best = affordableContracts[0];
-    const spotFormatted = best.spot.toLocaleString("en-IN");
+      document.getElementById("topPickTitle").textContent =
+        `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`;
 
-    document.getElementById("topPickTitle").textContent =
-      `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`;
+      document.getElementById("topPickDesc").textContent =
+        `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`;
 
-    document.getElementById("topPickDesc").textContent =
-      `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`;
-
-    document.getElementById("topPickStats").innerHTML = `
-      <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>
-      <div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>
-      <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
-    `;
-
-    const lastLiquidPe = findLastReasonableVolumePE(best, capital, minVol, minOtm);
-    if (lastLiquidPe && lastLiquidPe.sellableLots > 0) {
-      const peSpotFormatted = lastLiquidPe.spot.toLocaleString("en-IN");
-      lastPeRowEl.style.display = "flex";
-      document.getElementById("lastLiquidPeTitle").textContent =
-        `Last Liquid OTM PE: Sell ${lastLiquidPe.sellableLots} Lot(s) of ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`;
-
-      document.getElementById("lastLiquidPeDesc").textContent =
-        `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Captures ${formatINR(lastLiquidPe.maxProfit)} max profit at ${lastLiquidPe.otmPct.toFixed(2)}% OTM.`;
-
-      document.getElementById("lastLiquidPeStats").innerHTML = `
-        <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastLiquidPe.totalMarginPerLot)}</strong></div>
-        <div class="stat-box"><span>Max Profit (${lastLiquidPe.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastLiquidPe.maxProfit)}</strong></div>
-        <div class="stat-box"><span>Yield / Lot</span><strong>${lastLiquidPe.roiPct.toFixed(2)}%</strong></div>
+      document.getElementById("topPickStats").innerHTML = `
+        <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>
+        <div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>
+        <div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>
       `;
-    } else {
-      lastPeRowEl.style.display = "none";
+
+      const lastLiquidPe = findLastReasonableVolumePE(best, capital, minVol, minOtm);
+      if (lastLiquidPe && lastLiquidPe.sellableLots > 0) {
+        const peSpotFormatted = lastLiquidPe.spot.toLocaleString("en-IN");
+        lastPeRowEl.style.display = "flex";
+        document.getElementById("lastLiquidPeTitle").textContent =
+          `Last Liquid OTM PE: Sell ${lastLiquidPe.sellableLots} Lot(s) of ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`;
+
+        document.getElementById("lastLiquidPeDesc").textContent =
+          `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Captures ${formatINR(lastLiquidPe.maxProfit)} max profit at ${lastLiquidPe.otmPct.toFixed(2)}% OTM.`;
+
+        document.getElementById("lastLiquidPeStats").innerHTML = `
+          <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastLiquidPe.totalMarginPerLot)}</strong></div>
+          <div class="stat-box"><span>Max Profit (${lastLiquidPe.sellableLots} Lots)</span><strong style="color:var(--accent)">${formatINR(lastLiquidPe.maxProfit)}</strong></div>
+          <div class="stat-box"><span>Yield / Lot</span><strong>${lastLiquidPe.roiPct.toFixed(2)}%</strong></div>
+        `;
+      } else {
+        lastPeRowEl.style.display = "none";
+      }
+
+      const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
+      if (skippedTop) {
+        fallbackNoteEl.style.display = "block";
+        fallbackNoteEl.innerHTML = `No margin data available for <strong>${contractLabel(skippedTop)}</strong> (LTP ₹${skippedTop.ltp.toFixed(2)}, ${skippedTop.otmPct.toFixed(2)}% OTM) — used <strong>${contractLabel(best)}</strong> instead.`;
+      } else {
+        fallbackNoteEl.style.display = "none";
+        fallbackNoteEl.textContent = "";
+      }
     }
 
-    const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
-    if (skippedTop) {
-      fallbackNoteEl.style.display = "block";
-      fallbackNoteEl.innerHTML = `No margin data available for <strong>${contractLabel(skippedTop)}</strong> (LTP ₹${skippedTop.ltp.toFixed(2)}, ${skippedTop.otmPct.toFixed(2)}% OTM) — used <strong>${contractLabel(best)}</strong> instead.`;
-    } else {
-      fallbackNoteEl.style.display = "none";
-      fallbackNoteEl.textContent = "";
-    }
-
-    const displayList = isTableReversed ? [...validEvaluated].reverse() : validEvaluated;
+    // Render all matching strikes—displaying market columns and marking margin columns N/A when unavailable
+    const displayList = isTableReversed ? [...combinedRows].reverse() : combinedRows;
     document.getElementById("contractHeader").textContent =
       `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
 
-    const allRowsHtml = displayList.map((row, idx) => {
+    tbody.innerHTML = displayList.map((row, idx) => {
+      if (row.isFailed) {
+        return `
+          <tr class="row-failed">
+            <td><strong>${row.exchange}</strong></td>
+            <td>
+              <strong>${row.symbol} ${row.strike}</strong>
+              <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span>
+            </td>
+            <td>
+              <strong>${row.expiry}</strong>
+              <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span>
+            </td>
+            <td>${row.spot.toLocaleString("en-IN")}</td>
+            <td>${row.otmPct.toFixed(2)}%</td>
+            <td>₹${row.ltp.toFixed(2)}</td>
+            <td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td>
+            <td>${row.volume.toLocaleString("en-IN")}</td>
+            <td>${row.lotSize}</td>
+            <td class="na-cell">N/A</td>
+            <td class="na-cell">N/A</td>
+            <td class="na-cell">N/A</td>
+            <td class="na-cell">N/A</td>
+          </tr>
+        `;
+      }
+
       const src = row.marginSource || "LIVE";
       const isCached = src !== "LIVE";
       return `
@@ -737,33 +799,8 @@
           <td>${row.roiPct.toFixed(2)}%</td>
         </tr>
       `;
-    }).join("") + failedCandidates.map(row => `
-      <tr class="row-failed">
-        <td><strong>${row.exchange}</strong></td>
-        <td>
-          <strong>${row.symbol} ${row.strike}</strong>
-          <span class="${row.type === 'CE' ? 'pill-ce' : 'pill-pe'}">${row.type}</span>
-        </td>
-        <td>
-          <strong>${row.expiry}</strong>
-          <span class="tag-exp ${row.expiryType === 'MONTHLY' ? 'tag-monthly' : ''}">${row.expiryType}</span>
-        </td>
-        <td>${row.spot.toLocaleString("en-IN")}</td>
-        <td>${row.otmPct.toFixed(2)}%</td>
-        <td>₹${row.ltp.toFixed(2)}</td>
-        <td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td>
-        <td>${row.volume.toLocaleString("en-IN")}</td>
-        <td>${row.lotSize}</td>
-        <td>N/A</td>
-        <td>N/A</td>
-        <td>N/A</td>
-        <td style="text-align:left;">
-          <span class="failed-badge">No data available for ${contractLabel(row)} — used ${row.fallbackUsed ? contractLabel(row.fallbackUsed) : "N/A"}</span>
-        </td>
-      </tr>
-    `).join("");
+    }).join("");
 
-    tbody.innerHTML = allRowsHtml;
     bindLotSizeEditors(displayList);
   }
 
@@ -810,7 +847,6 @@
 
   initData();
 
-  // Silently refresh data.json every 60 seconds while preserving active user filter selections
   setInterval(async () => {
     try {
       const res = await fetch("./data.json?t=" + Date.now());
