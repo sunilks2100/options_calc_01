@@ -210,10 +210,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      white-space: nowrap;
     }
     .page-range-right {
       grid-column: 3;
       text-align: right;
+      white-space: nowrap;
     }
     .page-btn {
       padding: 2px 10px;
@@ -235,19 +237,28 @@
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .upcoming-expiries-ticker {
-      margin-top: 6px;
+    .upcoming-expiries-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 6px;
+      padding: 3px 10px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
       font-size: 0.73rem;
-      line-height: 1.2;
-      opacity: 1;
-      transition: opacity 0.7s ease-in-out;
+      line-height: 1.15;
     }
-    .upcoming-expiries-ticker.fading {
+    .upcoming-expiries-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      opacity: 1;
+      transition: opacity 0.65s ease-in-out;
+    }
+    .upcoming-expiries-content.fading {
       opacity: 0;
     }
     .ticker-title-btn {
@@ -257,20 +268,20 @@
       border: 1px solid #475569;
       color: #f8fafc;
       font-weight: 700;
-      font-size: 0.71rem;
-      padding: 3px 9px;
-      border-radius: 5px;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
       letter-spacing: 0.02em;
       user-select: none;
     }
     .expiry-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #e2e8f0;
-      padding: 2px 9px;
+      padding: 1px 8px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -286,9 +297,9 @@
     .chip-days {
       background: #0284c7;
       color: #fff;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 0px 5px;
       border-radius: 999px;
     }
     .expiry-chip.urgent .chip-days {
@@ -423,9 +434,11 @@
       </div>
       <span class="page-range-right" id="pageRangeInfo">Showing 0–0 of 0 strikes</span>
     </div>
-  </div>
 
-  <div class="upcoming-expiries-ticker" id="upcomingExpiriesTicker"></div>
+    <div class="upcoming-expiries-bar">
+      <div class="upcoming-expiries-content" id="upcomingExpiriesTicker"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -562,7 +575,7 @@
       tickerEl.innerHTML = html;
       bindExpiryChipClicks();
       tickerEl.classList.remove("fading");
-    }, 700);
+    }, 650);
   }
 
   function hasValidLiquidity(c) {
@@ -1150,10 +1163,10 @@
 
   initData();
 
-  // Fade-refresh the Upcoming Expiries bottom strip every 15 seconds
+  // Fade-refresh the Upcoming Expiries bottom strip every 10 seconds
   setInterval(() => {
     refreshUpcomingExpiriesTicker(true);
-  }, 15000);
+  }, 10000);
 
   // Poll data.json every 60 seconds
   setInterval(async () => {
