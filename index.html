@@ -292,7 +292,7 @@
   </div>
 
   <div class="disclaimer">
-    * Only live contracts from <code>data.json</code> with Open Interest (OI) &gt; 0 and expiring within 1 month (≤ 31 calendar days) are included. Click <strong>Contract / Strike</strong> in the table header to reverse the list order.
+    * Only live contracts from <code>data.json</code> with Open Interest (OI) &gt; 0 and expiring within 1 month (≤ 31 calendar days) are included. Illiquid commodity strikes (Vol &lt; 25 or OI &lt; 10) and strikes requiring more margin than your Available Margin are excluded from suggested picks.
   </div>
 </div>
 
@@ -317,8 +317,13 @@
     return diffDays >= 0 && diffDays <= 31;
   }
 
-  function hasValidOI(c) {
-    if (typeof c.oi === "number") return c.oi > 0;
+  function hasValidLiquidity(c) {
+    if (typeof c.oi === "number" && c.oi <= 0) return false;
+    // Filter out illiquid / unsellable commodity strikes with low volume or OI
+    if (c.exchange === "MCX" || c.exchange === "NCO") {
+      if ((c.volume || 0) < 25) return false;
+      if (typeof c.oi === "number" && c.oi < 10) return false;
+    }
     return true;
   }
 
@@ -362,7 +367,7 @@
 
     const symbols = [...new Set(
       activeContracts
-        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidOI(c))
+        .filter(c => allowedEx.has(c.exchange) && isWithinOneMonth(c.expiry) && hasValidLiquidity(c))
         .map(c => c.symbol)
     )];
 
@@ -387,7 +392,7 @@
       activeContracts
         .filter(c =>
           isWithinOneMonth(c.expiry) &&
-          hasValidOI(c) &&
+          hasValidLiquidity(c) &&
           allowedEx.has(c.exchange) &&
           (selectedSym === "ALL" || c.symbol === selectedSym) &&
           (c.expiryType || "MONTHLY") === selectedExpType
@@ -416,7 +421,6 @@
     const symSelect = document.getElementById("symbolFilter");
     const expSelect = document.getElementById("expiryTypeFilter");
 
-    // 1. Selecting a specific exchange group automatically isolates that exchange group
     if (changedControlId === "commodityExchangeFilter" && comSelect.value !== "ALL_COM" && comSelect.value !== "NONE") {
       if (eqSelect.value !== "NONE") {
         eqSelect.value = "NONE";
@@ -429,7 +433,6 @@
       }
     }
 
-    // 2. Prevent both exchange groups from being NONE simultaneously
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
       if (changedControlId === "equityExchangeFilter") {
         comSelect.value = "ALL_COM";
@@ -440,7 +443,6 @@
       }
     }
 
-    // 3. Refresh Underlying dropdown for active exchanges
     if (changedControlId !== "expiryDateFilter") {
       populateSymbolDropdown();
     }
@@ -448,7 +450,6 @@
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
 
-    // 4. Default to WEEKLY when changing exchange/underlying, then auto-fallback to MONTHLY if unavailable
     if (changedControlId !== "expiryTypeFilter" && changedControlId !== "expiryDateFilter") {
       expSelect.value = "WEEKLY";
     }
@@ -457,7 +458,7 @@
 
     const matchingScope = activeContracts.filter(c =>
       isWithinOneMonth(c.expiry) &&
-      hasValidOI(c) &&
+      hasValidLiquidity(c) &&
       allowedEx.has(c.exchange) &&
       (selectedSym === "ALL" || c.symbol === selectedSym)
     );
@@ -479,10 +480,10 @@
       }
     }
 
-    // 5. Refresh Expiry Date dropdown and auto-select next upcoming date
     populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
   }
+
   function findLastReasonableVolumePE(bestContract, capital, minVol, minOtm) {
     const reasonableVolThreshold = Math.max(minVol, 100);
     const sameChainPEs = activeContracts.filter(c =>
@@ -490,10 +491,11 @@
       c.symbol === bestContract.symbol &&
       c.expiry === bestContract.expiry &&
       c.type === "PE" &&
-      hasValidOI(c) &&
+      hasValidLiquidity(c) &&
       c.otmPct >= minOtm &&
       c.marginStatus !== "FAILED" &&
-      c.totalMarginPerLot > 0
+      c.totalMarginPerLot > 0 &&
+      Math.floor(capital / c.totalMarginPerLot) > 0
     );
 
     if (sameChainPEs.length === 0) return null;
@@ -582,7 +584,7 @@
 
     for (const c of activeContracts) {
       if (!isWithinOneMonth(c.expiry)) continue;
-      if (!hasValidOI(c)) continue;
+      if (!hasValidLiquidity(c)) continue;
       if (!allowedEx.has(c.exchange)) continue;
       if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
       if ((c.expiryType || "MONTHLY") !== expTypeFilter) continue;
@@ -625,11 +627,12 @@
 
     for (const fc of failedCandidates) {
       const sameSymbolFallback = validEvaluated.find(v =>
+        v.sellableLots > 0 &&
         v.exchange === fc.exchange &&
         v.symbol === fc.symbol &&
         v.type === fc.type &&
         (fc.type === "PE" ? v.strike < fc.strike : v.strike > fc.strike)
-      ) || validEvaluated.find(v => v.exchange === fc.exchange && v.symbol === fc.symbol) || validEvaluated[0];
+      ) || validEvaluated.find(v => v.sellableLots > 0 && v.exchange === fc.exchange && v.symbol === fc.symbol) || validEvaluated.find(v => v.sellableLots > 0);
 
       fc.fallbackUsed = sameSymbolFallback || null;
     }
@@ -641,23 +644,27 @@
     if (validEvaluated.length === 0) {
       const msg = failedCandidates.length > 0
         ? `N/A — Margin data unavailable for ${contractLabel(failedCandidates[0])} and no lower strike had valid margin data.`
-        : "N/A — No matching contracts with OI > 0 found for current filters.";
+        : "N/A — No liquid contracts found for current filters.";
       renderNAState(msg);
       return;
     }
 
-    const best = validEvaluated[0];
+    // Only pick contracts where sellableLots > 0 (never show 0 Lots / ₹0 as Best Pick)
+    const affordableContracts = validEvaluated.filter(v => v.sellableLots > 0);
+    if (affordableContracts.length === 0) {
+      const cheapest = [...validEvaluated].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
+      renderNAState(`N/A — Insufficient Margin. Lowest margin contract (${contractLabel(cheapest)}) requires ${formatINR(cheapest.totalMarginPerLot)} per lot.`);
+      return;
+    }
+
+    const best = affordableContracts[0];
     const spotFormatted = best.spot.toLocaleString("en-IN");
 
     document.getElementById("topPickTitle").textContent =
-      best.sellableLots > 0
-        ? `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`
-        : `Highest Yield Strike (Needs More Capital): ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`;
+      `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}  : ${best.symbol} CURRENT LEVEL: ${spotFormatted}`;
 
     document.getElementById("topPickDesc").textContent =
-      best.sellableLots > 0
-        ? `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`
-        : `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Requires ${formatINR(best.totalMarginPerLot)} per lot (${best.roiPct.toFixed(2)}% yield per lot).`;
+      `Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • Captures ${formatINR(best.totalMaxProfit)} max profit at ${best.otmPct.toFixed(2)}% OTM.`;
 
     document.getElementById("topPickStats").innerHTML = `
       <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>
@@ -666,18 +673,14 @@
     `;
 
     const lastLiquidPe = findLastReasonableVolumePE(best, capital, minVol, minOtm);
-    if (lastLiquidPe) {
+    if (lastLiquidPe && lastLiquidPe.sellableLots > 0) {
       const peSpotFormatted = lastLiquidPe.spot.toLocaleString("en-IN");
       lastPeRowEl.style.display = "flex";
       document.getElementById("lastLiquidPeTitle").textContent =
-        lastLiquidPe.sellableLots > 0
-          ? `Last Liquid OTM PE: Sell ${lastLiquidPe.sellableLots} Lot(s) of ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`
-          : `Last Liquid OTM PE (Needs More Capital): ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`;
+        `Last Liquid OTM PE: Sell ${lastLiquidPe.sellableLots} Lot(s) of ${contractLabel(lastLiquidPe)}  : ${lastLiquidPe.symbol} CURRENT LEVEL: ${peSpotFormatted}`;
 
       document.getElementById("lastLiquidPeDesc").textContent =
-        lastLiquidPe.sellableLots > 0
-          ? `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Captures ${formatINR(lastLiquidPe.maxProfit)} max profit at ${lastLiquidPe.otmPct.toFixed(2)}% OTM.`
-          : `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Requires ${formatINR(lastLiquidPe.totalMarginPerLot)} per lot (${lastLiquidPe.roiPct.toFixed(2)}% yield per lot).`;
+        `Expiry: ${lastLiquidPe.expiry} (${lastLiquidPe.expiryType}) • Lot Size: ${lastLiquidPe.lotSize} • OI: ${(lastLiquidPe.oi || 0).toLocaleString("en-IN")} • Vol: ${lastLiquidPe.volume.toLocaleString("en-IN")} • LTP: ₹${lastLiquidPe.ltp.toFixed(2)} • Captures ${formatINR(lastLiquidPe.maxProfit)} max profit at ${lastLiquidPe.otmPct.toFixed(2)}% OTM.`;
 
       document.getElementById("lastLiquidPeStats").innerHTML = `
         <div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(lastLiquidPe.totalMarginPerLot)}</strong></div>
