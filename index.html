@@ -16,17 +16,17 @@
       --amber: #f59e0b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px 20px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 10px 20px; }
     .container { max-width: 1460px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    h1 { font-size: 1.35rem; margin: 0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    h1 { font-size: 1.3rem; margin: 0; }
     .header-status {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
     }
-    .badge { background: #0284c7; padding: 4px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge { background: #0284c7; padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
     .na-warning-pill {
       display: none;
       background: rgba(245, 158, 11, 0.16);
@@ -34,7 +34,7 @@
       color: #fde68a;
       padding: 3px 9px;
       border-radius: 5px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       text-align: right;
     }
@@ -43,7 +43,7 @@
       grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: 8px;
       background: var(--card);
-      padding: 5px 12px 8px 12px;
+      padding: 5px 12px 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       margin-bottom: 4px;
@@ -92,7 +92,7 @@
       color: #fde68a;
       padding: 4px 12px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       margin-bottom: 4px;
       line-height: 1.25;
     }
@@ -104,7 +104,7 @@
       margin-bottom: 4px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .top-pick.pending-state {
       background: linear-gradient(135deg, #1e293b, #0f172a);
@@ -118,19 +118,19 @@
       gap: 12px;
     }
     .pick-row.secondary-pick {
-      padding-top: 6px;
+      padding-top: 5px;
       border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
-    .top-pick h2 { margin: 0; font-size: 0.96rem; line-height: 1.2; color: var(--green); }
+    .top-pick h2 { margin: 0; font-size: 0.95rem; line-height: 1.2; color: var(--green); }
     .top-pick.pending-state h2 { color: #fde68a; }
     .secondary-pick h2 { color: var(--accent); }
-    .top-pick p { margin: 0; font-size: 0.82rem; line-height: 1.25; color: #e2e8f0; }
+    .top-pick p { margin: 0; font-size: 0.81rem; line-height: 1.2; color: #e2e8f0; }
     .stats-grid { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
-    .stat-box span { display: block; font-size: 0.68rem; line-height: 1.1; color: var(--muted); }
-    .stat-box strong { font-size: 0.96rem; line-height: 1.15; color: #fff; }
+    .stat-box span { display: block; font-size: 0.67rem; line-height: 1.1; color: var(--muted); }
+    .stat-box strong { font-size: 0.95rem; line-height: 1.15; color: #fff; }
     .table-wrap { overflow-x: auto; background: var(--card); border-radius: 8px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.84rem; }
-    th { padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.71rem; }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.83rem; }
+    th { padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: #0f172a; color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; }
     td { padding: 5px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; line-height: 1.2; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
     th.sortable-header {
@@ -147,7 +147,7 @@
     .pill-pe { color: #4ade80; font-weight: 700; }
     .tag-exp {
       display: inline-block;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       padding: 1px 5px;
       border-radius: 4px;
       font-weight: 700;
@@ -158,7 +158,7 @@
     .tag-monthly { background: #1d4ed8; color: #dbeafe; }
     .tag-src {
       display: inline-block;
-      font-size: 0.62rem;
+      font-size: 0.61rem;
       padding: 1px 5px;
       border-radius: 3px;
       font-weight: 700;
@@ -181,17 +181,51 @@
     }
     .highlight-profit { color: var(--green); font-weight: 700; }
     .lot-edit {
-      width: 64px;
+      width: 62px;
       text-align: right;
       padding: 2px 5px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
       border-radius: 4px;
     }
     .lot-edit:focus { border-color: var(--accent); outline: none; }
-    .disclaimer { margin-top: 10px; font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-btn {
+      padding: 4px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .disclaimer { margin-top: 6px; font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
   </style>
 </head>
 <body>
@@ -314,6 +348,15 @@
         <tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">Loading...</td></tr>
       </tbody>
     </table>
+
+    <div class="pagination-bar" id="paginationBar">
+      <span id="pageRangeInfo">Showing 0–0 of 0 strikes</span>
+      <div class="pagination-controls">
+        <button type="button" class="page-btn" id="prevPageBtn" disabled>← Previous</button>
+        <span id="pageNumberInfo">Page 1 of 1</span>
+        <button type="button" class="page-btn" id="nextPageBtn" disabled>Next →</button>
+      </div>
+    </div>
   </div>
 
   <div class="disclaimer">
@@ -324,6 +367,8 @@
 <script>
   let activeContracts = [];
   let isTableReversed = false;
+  let currentPage = 1;
+  const PAGE_SIZE = 15;
 
   const DEFAULT_SYMBOLS_BY_EXCHANGE = {
     NSE: ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"],
@@ -400,6 +445,23 @@
       warnEl.style.display = "none";
       warnEl.textContent = "";
     }
+  }
+
+  function updatePaginationControls(totalRows) {
+    const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIdx = totalRows === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+    const endIdx = Math.min(totalRows, currentPage * PAGE_SIZE);
+
+    document.getElementById("pageRangeInfo").textContent =
+      `Showing ${startIdx}–${endIdx} of ${totalRows} strike(s)`;
+    document.getElementById("pageNumberInfo").textContent =
+      `Page ${currentPage} of ${totalPages}`;
+
+    document.getElementById("prevPageBtn").disabled = (currentPage <= 1 || totalRows === 0);
+    document.getElementById("nextPageBtn").disabled = (currentPage >= totalPages || totalRows === 0);
   }
 
   function populateSymbolDropdown() {
@@ -581,12 +643,12 @@
     };
   }
 
-  function bindLotSizeEditors(renderedList) {
+  function bindLotSizeEditors(renderedSlice) {
     document.querySelectorAll(".lot-edit").forEach(inp => {
       inp.addEventListener("change", (e) => {
         const idx = parseInt(e.target.dataset.idx, 10);
         const newLot = parseInt(e.target.value, 10);
-        const target = renderedList[idx];
+        const target = renderedSlice[idx];
         if (!target || !newLot || newLot <= 0) return;
 
         const ratio = newLot / target.lotSize;
@@ -626,6 +688,7 @@
 
     if (!activeContracts || activeContracts.length === 0) {
       updateHeaderNAWarning(0, 0);
+      updatePaginationControls(0);
       renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
       document.getElementById("scannerBody").innerHTML =
         `<tr><td colspan="13" style="text-align:center; color:var(--muted); padding:20px;">No contracts loaded.</td></tr>`;
@@ -697,6 +760,7 @@
     updateHeaderNAWarning(failedCandidates.length, combinedRows.length);
 
     if (combinedRows.length === 0) {
+      updatePaginationControls(0);
       renderTopBannerPending(
         "No Matching Contracts for Selected Filters",
         "Try lowering Min Volume or adjusting Expiry Date / Option Type."
@@ -777,7 +841,11 @@
     document.getElementById("contractHeader").textContent =
       `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
 
-    tbody.innerHTML = displayList.map((row, idx) => {
+    updatePaginationControls(displayList.length);
+    const pageStart = (currentPage - 1) * PAGE_SIZE;
+    const pageSlice = displayList.slice(pageStart, pageStart + PAGE_SIZE);
+
+    tbody.innerHTML = pageSlice.map((row, idx) => {
       if (row.isFailed) {
         return `
           <tr class="row-failed">
@@ -837,7 +905,7 @@
       `;
     }).join("");
 
-    bindLotSizeEditors(displayList);
+    bindLotSizeEditors(pageSlice);
   }
 
   async function initData() {
@@ -864,21 +932,45 @@
 
   ["equityExchangeFilter", "commodityExchangeFilter", "symbolFilter", "expiryTypeFilter", "expiryDateFilter"].forEach(id => {
     document.getElementById(id).addEventListener("change", () => {
+      currentPage = 1;
       syncDependentFilters(id);
       renderScanner();
     });
   });
 
   document.getElementById("contractHeader").addEventListener("click", () => {
+    currentPage = 1;
     isTableReversed = !isTableReversed;
     renderScanner();
   });
 
-  document.getElementById("optionTypeFilter").addEventListener("change", renderScanner);
+  document.getElementById("prevPageBtn").addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderScanner();
+    }
+  });
+
+  document.getElementById("nextPageBtn").addEventListener("click", () => {
+    currentPage++;
+    renderScanner();
+  });
+
+  document.getElementById("optionTypeFilter").addEventListener("change", () => {
+    currentPage = 1;
+    renderScanner();
+  });
+
   ["capitalInput", "minVolumeInput", "minOtmInput"].forEach(id => {
     const el = document.getElementById(id);
-    el.addEventListener("input", renderScanner);
-    el.addEventListener("change", renderScanner);
+    el.addEventListener("input", () => {
+      currentPage = 1;
+      renderScanner();
+    });
+    el.addEventListener("change", () => {
+      currentPage = 1;
+      renderScanner();
+    });
   });
 
   initData();
