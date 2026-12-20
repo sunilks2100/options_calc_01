@@ -23,10 +23,10 @@
     .badge { background: #0284c7; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
     .controls {
       display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 10px;
       background: var(--card);
-      padding: 12px;
+      padding: 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
@@ -37,37 +37,26 @@
     }
     label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    input, select, button {
+    input, select {
       width: 100%;
       min-width: 0;
-      padding: 8px 6px;
+      padding: 8px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
-    button {
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    button:hover { opacity: 0.92; }
     @media (max-width: 1024px) {
       .controls {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
     @media (max-width: 600px) {
@@ -233,10 +222,7 @@
     </div>
     <div>
       <label for="minOtmInput" title="OTM %">OTM %</label>
-      <input type="number" id="minOtmInput" value="5.0" min="0" max="30" step="0.5" />
-    </div>
-    <div>
-      <button id="recalcBtn" title="Calculate Best Strike">Calculate</button>
+      <input type="number" id="minOtmInput" value="5.0" min="0" max="30" step="1" />
     </div>
   </div>
 
@@ -319,7 +305,6 @@
 
   function hasValidLiquidity(c) {
     if (typeof c.oi === "number" && c.oi <= 0) return false;
-    // Filter out illiquid / unsellable commodity strikes with low volume or OI
     if (c.exchange === "MCX" || c.exchange === "NCO") {
       if ((c.volume || 0) < 25) return false;
       if (typeof c.oi === "number" && c.oi < 10) return false;
@@ -421,18 +406,22 @@
     const symSelect = document.getElementById("symbolFilter");
     const expSelect = document.getElementById("expiryTypeFilter");
 
-    if (changedControlId === "commodityExchangeFilter" && comSelect.value !== "ALL_COM" && comSelect.value !== "NONE") {
-      if (eqSelect.value !== "NONE") {
-        eqSelect.value = "NONE";
-        noticeMessages.push(`Auto-set Equity Exchange to NONE to show ${comSelect.value} contracts.`);
-      }
-    } else if (changedControlId === "equityExchangeFilter" && eqSelect.value !== "ALL_EQ" && eqSelect.value !== "NONE") {
+    // 1. Selecting any active option in Equity Exchange sets Commodity Exchange to NONE, and vice versa
+    if (changedControlId === "equityExchangeFilter" && eqSelect.value !== "NONE") {
       if (comSelect.value !== "NONE") {
         comSelect.value = "NONE";
-        noticeMessages.push(`Auto-set Commodity Exchange to NONE to show ${eqSelect.value} contracts.`);
+        const eqLabel = eqSelect.value === "ALL_EQ" ? "Equity Exchanges" : eqSelect.value;
+        noticeMessages.push(`Auto-set Commodity Exchange to NONE to show ${eqLabel}.`);
+      }
+    } else if (changedControlId === "commodityExchangeFilter" && comSelect.value !== "NONE") {
+      if (eqSelect.value !== "NONE") {
+        eqSelect.value = "NONE";
+        const comLabel = comSelect.value === "ALL_COM" ? "Commodity Exchanges" : comSelect.value;
+        noticeMessages.push(`Auto-set Equity Exchange to NONE to show ${comLabel}.`);
       }
     }
 
+    // 2. Prevent both exchange groups from being NONE simultaneously
     if (eqSelect.value === "NONE" && comSelect.value === "NONE") {
       if (changedControlId === "equityExchangeFilter") {
         comSelect.value = "ALL_COM";
@@ -443,6 +432,7 @@
       }
     }
 
+    // 3. Refresh Underlying dropdown for active exchanges
     if (changedControlId !== "expiryDateFilter") {
       populateSymbolDropdown();
     }
@@ -450,6 +440,7 @@
     const allowedEx = getAllowedExchanges();
     const selectedSym = symSelect.value;
 
+    // 4. Default to WEEKLY when changing exchange/underlying, then auto-fallback to MONTHLY if unavailable
     if (changedControlId !== "expiryTypeFilter" && changedControlId !== "expiryDateFilter") {
       expSelect.value = "WEEKLY";
     }
@@ -480,6 +471,7 @@
       }
     }
 
+    // 5. Refresh Expiry Date dropdown and auto-select next upcoming date
     populateExpiryDateDropdown(changedControlId === "expiryDateFilter");
     showAutoNotice(noticeMessages.join(" "));
   }
@@ -649,7 +641,6 @@
       return;
     }
 
-    // Only pick contracts where sellableLots > 0 (never show 0 Lots / ₹0 as Best Pick)
     const affordableContracts = validEvaluated.filter(v => v.sellableLots > 0);
     if (affordableContracts.length === 0) {
       const cheapest = [...validEvaluated].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
@@ -796,8 +787,11 @@
   });
 
   document.getElementById("optionTypeFilter").addEventListener("change", renderScanner);
-  document.getElementById("capitalInput").addEventListener("input", renderScanner);
-  document.getElementById("recalcBtn").addEventListener("click", renderScanner);
+  ["capitalInput", "minVolumeInput", "minOtmInput"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", renderScanner);
+    el.addEventListener("change", renderScanner);
+  });
 
   initData();
 </script>
