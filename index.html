@@ -794,6 +794,23 @@
   });
 
   initData();
+  
+  setInterval(async () => {
+    try {
+      const res = await fetch("./data.json?t=" + Date.now());
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (payload.contracts && payload.contracts.length > 0) {
+        activeContracts = payload.contracts;
+        const badge = document.getElementById("dataModeBadge");
+        badge.textContent = "LIVE DATA • UPDATED " + payload.updated_at_ist;
+        badge.style.background = "#15803d";
+        populateExpiryDateDropdown(true);
+        renderScanner();
+      }
+    } catch (_) {}
+  }, 60000);
+  
 </script>
 </body>
 </html>
