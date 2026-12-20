@@ -119,15 +119,6 @@
     .top-pick h2 { margin: 0 0 6px 0; font-size: 1.12rem; color: var(--green); }
     .secondary-pick h2 { color: var(--accent); }
     .top-pick p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
-    .fallback-note {
-      margin-top: 4px !important;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: rgba(245, 158, 11, 0.18);
-      border-left: 3px solid var(--amber);
-      color: #fde68a !important;
-      font-size: 0.85rem !important;
-    }
     .stats-grid { display: flex; gap: 22px; flex-wrap: wrap; }
     .stat-box span { display: block; font-size: 0.74rem; color: var(--muted); }
     .stat-box strong { font-size: 1.15rem; color: #fff; }
@@ -289,8 +280,6 @@
       </div>
       <div class="stats-grid" id="lastLiquidPeStats"></div>
     </div>
-
-    <p class="fallback-note" id="marginFallbackNote" style="display:none;"></p>
   </div>
 
   <div class="table-wrap">
@@ -593,7 +582,6 @@
     document.getElementById("topPickTitle").textContent = "N/A";
     document.getElementById("topPickDesc").textContent = message || "N/A";
     document.getElementById("lastLiquidPeRow").style.display = "none";
-    document.getElementById("marginFallbackNote").style.display = "none";
     document.getElementById("topPickStats").innerHTML = `
       <div class="stat-box"><span>Margin / Lot</span><strong>N/A</strong></div>
       <div class="stat-box"><span>Max Profit</span><strong>N/A</strong></div>
@@ -669,7 +657,6 @@
     failedCandidates.sort((a, b) => b.premiumPerLot - a.premiumPerLot);
 
     const tbody = document.getElementById("scannerBody");
-    const fallbackNoteEl = document.getElementById("marginFallbackNote");
     const lastPeRowEl = document.getElementById("lastLiquidPeRow");
 
     const combinedRows = [...validEvaluated, ...failedCandidates];
@@ -682,7 +669,6 @@
       return;
     }
 
-    // Update Top Banner (Best Pick) if at least one affordable contract has valid margin
     const affordableContracts = validEvaluated.filter(v => v.sellableLots > 0);
     if (affordableContracts.length === 0) {
       if (validEvaluated.length > 0) {
@@ -725,18 +711,8 @@
       } else {
         lastPeRowEl.style.display = "none";
       }
-
-      const skippedTop = failedCandidates.find(fc => fc.premiumPerLot >= best.premiumPerLot);
-      if (skippedTop) {
-        fallbackNoteEl.style.display = "block";
-        fallbackNoteEl.innerHTML = `No margin data available for <strong>${contractLabel(skippedTop)}</strong> (LTP ₹${skippedTop.ltp.toFixed(2)}, ${skippedTop.otmPct.toFixed(2)}% OTM) — used <strong>${contractLabel(best)}</strong> instead.`;
-      } else {
-        fallbackNoteEl.style.display = "none";
-        fallbackNoteEl.textContent = "";
-      }
     }
 
-    // Render all matching strikes—displaying market columns and marking margin columns N/A when unavailable
     const displayList = isTableReversed ? [...combinedRows].reverse() : combinedRows;
     document.getElementById("contractHeader").textContent =
       `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
