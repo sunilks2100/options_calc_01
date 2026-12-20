@@ -365,7 +365,9 @@ def is_plausible_upstox_margin(c, span_val, total_val):
     if notional > 0:
         if span_val < (notional * 0.045):
             return False
-        if total_val > (notional * 0.45):
+        # High-volatility MCX commodities (like NATURALGAS) legitimately require 45%-65% margin;
+        # only reject true multi-lot multiplier glitches (> 150% of single-lot notional).
+        if total_val > (notional * 1.50):
             return False
     return True
 
