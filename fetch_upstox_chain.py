@@ -15,10 +15,21 @@ HEADERS = {
 }
 
 MAX_DAYS_TO_EXPIRY = 31
+MIN_OTM_PCT = 5.0  # No upper OTM ceiling—includes every liquid OTM strike regardless of distance
 
-# Minimum liquidity thresholds for MCX strikes so dead/stale-priced strikes are excluded
-MCX_MIN_VOLUME = 25
-MCX_MIN_OI = 10
+MCX_MIN_VOLUME = 15
+MCX_MIN_OI = 5
+
+MCX_PRICE_MULTIPLIERS = {
+    "GOLD": 100,        # 1 kg quoted per 10g -> 100 units
+    "GOLDM": 10,        # 100g quoted per 10g -> 10 units
+    "SILVER": 30,       # 30 kg quoted per 1 kg -> 30 units
+    "SILVERM": 5,       # 5 kg quoted per 1 kg -> 5 units
+    "CRUDEOIL": 100,    # 100 barrels quoted per 1 bbl -> 100 units
+    "CRUDEOILM": 10,    # 10 barrels quoted per 1 bbl -> 10 units
+    "NATURALGAS": 1250, # 1250 mmBtu quoted per 1 mmBtu -> 1250 units
+    "NATGASMINI": 250,  # 250 mmBtu quoted per 1 mmBtu -> 250 units
+}
 
 INSTRUMENTS_URL = "".join(["https://", "assets.", "upstox.com", "/market-quote/instruments/exchange/complete.json.gz"])
 OPTION_CHAIN_URL = "".join(["https://", "api.", "upstox.com", "/v2/option/chain"])
@@ -34,19 +45,9 @@ UNDERLYINGS = [
     {"exchange": "BSE", "segment": "BSE_FO", "symbol": "BANKEX", "underlying_key": "BSE_INDEX|BANKEX"},
 ]
 
-MCX_COMMODITIES = [
-    "CRUDEOIL",
-    "CRUDEOILM",
-    "NATURALGAS",
-    "NATGASMINI",
-    "GOLD",
-    "GOLDM",
-    "SILVER",
-    "SILVERM",
-]
+MCX_COMMODITIES = list(MCX_PRICE_MULTIPLIERS.keys())
 
 def classify_equity_expiries(expiry_dates):
-    """Classify NSE/BSE option expiries within 31 days into WEEKLY vs MONTHLY."""
     today = datetime.date.today()
     sorted_dates = sorted(set(expiry_dates))
     last_of_month = {}
@@ -64,7 +65,6 @@ def classify_equity_expiries(expiry_dates):
     return valid_map
 
 def match_mcx_symbol(tsym, name):
-    """Strictly separate main vs mini MCX contracts (e.g. GOLD vs GOLDM, CRUDEOIL vs CRUDEOILM)."""
     first_word = tsym.split()[0] if tsym else ""
     if first_word in MCX_COMMODITIES:
         return first_word
@@ -109,6 +109,7 @@ def load_upstox_instruments():
             if 0 <= days_out <= MAX_DAYS_TO_EXPIRY:
                 matched_comm = match_mcx_symbol(tsym, name)
                 if matched_comm:
+                    true_lot_mult = MCX_PRICE_MULTIPLIERS.get(matched_comm, lot if lot > 0 else 1)
                     mcx_options.append({
                         "symbol": matched_comm,
                         "instrument_key": ikey,
@@ -117,7 +118,8 @@ def load_upstox_instruments():
                         "expiry": dt_exp.strftime("%Y-%m-%d"),
                         "strike": float(item.get("strike_price", 0) or 0),
                         "type": itype,
-                        "lotSize": lot if lot > 0 else 1,
+                        "lotSize": true_lot_mult,
+                        "apiLotQty": lot if lot > 0 else 1,
                     })
 
     return lot_map, expiries_by_sym, mcx_options
@@ -147,11 +149,12 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
             vol = int(mkt.get("volume", 0) or 0)
             oi = int(mkt.get("oi", 0) or 0)
 
-            if ltp <= 0 or oi <= 0 or not ikey:
+            # Require valid price, Open Interest > 0, and traded volume > 0
+            if ltp <= 0 or oi <= 0 or vol <= 0 or not ikey:
                 continue
 
             otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
-            if not (1.0 <= otm_pct <= 22.0):
+            if otm_pct < MIN_OTM_PCT:
                 continue
 
             lot_size = lot_map.get(ikey, 1)
@@ -168,6 +171,7 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
                 "volume": vol,
                 "oi": oi,
                 "lotSize": lot_size,
+                "apiLotQty": lot_size,
                 "otmPct": round(otm_pct, 2),
                 "premiumPerLot": round(ltp * lot_size, 2),
             })
@@ -230,10 +234,9 @@ def fetch_mcx_via_market_quotes(mcx_options):
             if opt["type"] == "CE"
             else ((spot - opt["strike"]) / spot * 100)
         )
-        if not (1.0 <= otm_pct <= 22.0):
+        if otm_pct < MIN_OTM_PCT:
             continue
 
-        # All MCX commodity options are MONTHLY expiries only (no weekly contracts on MCX)
         rows.append({
             "exchange": "MCX",
             "symbol": opt["symbol"],
@@ -247,6 +250,7 @@ def fetch_mcx_via_market_quotes(mcx_options):
             "volume": vol,
             "oi": oi,
             "lotSize": opt["lotSize"],
+            "apiLotQty": opt["apiLotQty"],
             "otmPct": round(otm_pct, 2),
             "premiumPerLot": round(ltp * opt["lotSize"], 2),
         })
@@ -262,7 +266,7 @@ def attach_upstox_margins(contracts):
         instruments_payload = [
             {
                 "instrument_key": c["instrument_key"],
-                "quantity": c["lotSize"],
+                "quantity": c.get("apiLotQty", c["lotSize"]),
                 "transaction_type": "SELL",
                 "product": "D",
             }
@@ -285,13 +289,13 @@ def attach_upstox_margins(contracts):
             exp_val = float(m.get("exposure_margin", 0) or 0) if m else 0
             total_val = float(m.get("total_margin", span_val + exp_val) or 0) if m else 0
 
-            # Normalize MCX margin if Upstox double-multiplied by lotSize (1-lot option margin is always < 35% of notional)
-            if c["exchange"] == "MCX" and total_val > 0 and c["lotSize"] > 1:
+            if c["exchange"] == "MCX" and total_val > 0:
                 notional_1_lot = c["spot"] * c["lotSize"]
-                if notional_1_lot > 0 and total_val > (notional_1_lot * 0.35):
-                    span_val = span_val / c["lotSize"]
-                    exp_val = exp_val / c["lotSize"]
-                    total_val = total_val / c["lotSize"]
+                api_qty = c.get("apiLotQty", c["lotSize"])
+                if notional_1_lot > 0 and total_val > (notional_1_lot * 0.35) and api_qty > 1:
+                    span_val = span_val / api_qty
+                    exp_val = exp_val / api_qty
+                    total_val = total_val / api_qty
 
             if total_val <= 0:
                 enriched.append({
@@ -334,7 +338,7 @@ if __name__ == "__main__":
                 rows = fetch_upstox_option_chain(
                     meta["exchange"], meta["symbol"], meta["underlying_key"], exp_iso, exp_type, lot_map
                 )
-                print(f"  -> {exp_iso} ({exp_type}): {len(rows)} OTM strikes with OI > 0")
+                print(f"  -> {exp_iso} ({exp_type}): {len(rows)} liquid OTM strikes")
                 raw_contracts.extend(rows)
                 time.sleep(0.2)
             except Exception as e:
