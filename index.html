@@ -239,17 +239,58 @@
       text-align: center;
     }
     .upcoming-expiries-ticker {
-      margin-top: 4px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 600;
-      line-height: 1.35;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      line-height: 1.2;
       opacity: 1;
       transition: opacity 0.8s ease-in-out;
     }
     .upcoming-expiries-ticker.fading {
       opacity: 0;
+    }
+    .ticker-label {
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.69rem;
+    }
+    .expiry-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .expiry-chip:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+    }
+    .expiry-chip.urgent {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .chip-days {
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+    .expiry-chip.urgent .chip-days {
+      background: var(--amber);
+      color: #0f172a;
     }
   </style>
 </head>
@@ -420,57 +461,106 @@
     return diffDays >= 0 && diffDays <= 31;
   }
 
-  function isWithinSevenDays(expiryStr) {
-    if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return false;
+  function getDaysUntilExpiry(expiryStr) {
+    if (!expiryStr || !/^\d{4}-\d{2}-\d{2}$/.test(expiryStr)) return -1;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const expDate = new Date(expiryStr + "T00:00:00");
-    const diffDays = (expDate - today) / (1000 * 60 * 60 * 24);
-    return diffDays >= 0 && diffDays <= 7;
+    return Math.round((expDate - today) / (1000 * 60 * 60 * 24));
   }
 
-  function buildUpcomingExpiriesText() {
+  function renderUpcomingExpiriesHtml() {
     if (!activeContracts || activeContracts.length === 0) {
-      return "Upcoming Expiries (Next 7 Days): N/A";
+      return `<span class="ticker-label">Next 7 Days Expiries:</span> <span style="color:var(--muted);">None</span>`;
     }
     const seen = new Map();
     for (const c of activeContracts) {
-      if (!isWithinSevenDays(c.expiry)) continue;
+      const dte = getDaysUntilExpiry(c.expiry);
+      if (dte < 0 || dte > 7) continue;
       const key = `${c.expiry}|${c.exchange}|${c.symbol}|${c.expiryType || "MONTHLY"}`;
       if (!seen.has(key)) {
         seen.set(key, {
           expiry: c.expiry,
           exchange: c.exchange,
           symbol: c.symbol,
-          expiryType: c.expiryType || "MONTHLY"
+          expiryType: c.expiryType || "MONTHLY",
+          dte
         });
       }
     }
 
     if (seen.size === 0) {
-      return "Upcoming Expiries (Next 7 Days): None";
+      return `<span class="ticker-label">Next 7 Days Expiries:</span> <span style="color:var(--muted);">None</span>`;
     }
 
     const sortedItems = [...seen.values()].sort(
-      (a, b) => a.expiry.localeCompare(b.expiry) || a.exchange.localeCompare(b.exchange) || a.symbol.localeCompare(b.symbol)
+      (a, b) => a.dte - b.dte || a.exchange.localeCompare(b.exchange) || a.symbol.localeCompare(b.symbol)
     );
 
-    const formattedList = sortedItems.map(
-      item => `${item.exchange} ${item.symbol} (${item.expiry} ${item.expiryType})`
-    );
-    return `Upcoming Expiries (Next 7 Days): ${formattedList.join("  •  ")}`;
+    const chipsHtml = sortedItems.map(item => {
+      const isUrgent = item.dte <= 1;
+      const dayBadge = item.dte === 0 ? "TODAY" : `${item.dte}d`;
+      return `
+        <span class="expiry-chip ${isUrgent ? "urgent" : ""}"
+              data-ex="${item.exchange}"
+              data-sym="${item.symbol}"
+              data-exptype="${item.expiryType}"
+              data-expdate="${item.expiry}"
+              title="Click to jump to ${item.exchange} ${item.symbol} (${item.expiry})">
+          <strong>${item.exchange} ${item.symbol}</strong>
+          <span>${item.expiry}</span>
+          <span class="chip-days">${dayBadge}</span>
+        </span>
+      `;
+    }).join("");
+
+    return `<span class="ticker-label">Next 7 Days Expiries:</span> ${chipsHtml}`;
+  }
+
+  function bindExpiryChipClicks() {
+    document.querySelectorAll(".expiry-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const ex = chip.dataset.ex;
+        const sym = chip.dataset.sym;
+        const expType = chip.dataset.exptype;
+        const expDate = chip.dataset.expdate;
+
+        const eqSelect = document.getElementById("equityExchangeFilter");
+        const comSelect = document.getElementById("commodityExchangeFilter");
+
+        if (ex === "NSE" || ex === "BSE") {
+          eqSelect.value = ex;
+          comSelect.value = "NONE";
+        } else {
+          comSelect.value = ex;
+          eqSelect.value = "NONE";
+        }
+
+        populateSymbolDropdown();
+        document.getElementById("symbolFilter").value = sym;
+        document.getElementById("expiryTypeFilter").value = expType;
+        populateExpiryDateDropdown(false);
+        document.getElementById("expiryDateFilter").value = expDate;
+
+        currentPage = 1;
+        showAutoNotice("");
+        renderScanner();
+      });
+    });
   }
 
   function refreshUpcomingExpiriesTicker(animateFade) {
     const tickerEl = document.getElementById("upcomingExpiriesTicker");
-    const text = buildUpcomingExpiriesText();
+    const html = renderUpcomingExpiriesHtml();
     if (!animateFade) {
-      tickerEl.textContent = text;
+      tickerEl.innerHTML = html;
+      bindExpiryChipClicks();
       return;
     }
     tickerEl.classList.add("fading");
     setTimeout(() => {
-      tickerEl.textContent = text;
+      tickerEl.innerHTML = html;
+      bindExpiryChipClicks();
       tickerEl.classList.remove("fading");
     }, 800);
   }
