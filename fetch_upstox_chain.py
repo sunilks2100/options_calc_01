@@ -253,7 +253,9 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
 
             if ltp <= 0 or oi <= 0 or vol <= 0 or not ikey:
                 continue
-
+            
+            ltp_chg_pct = round(((ltp - prev_close) / prev_close) * 100, 2) if prev_close > 0 else None
+            
             otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
             if otm_pct < MIN_OTM_PCT:
                 continue
@@ -275,6 +277,7 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
                 "apiLotQty": lot_size,
                 "otmPct": round(otm_pct, 2),
                 "premiumPerLot": round(ltp * lot_size, 2),
+                "ltpChangePct": ltp_chg_pct,
             })
     return rows
 
@@ -329,7 +332,7 @@ def fetch_mcx_via_market_quotes(mcx_options):
 
         if ltp <= 0 or vol < MCX_MIN_VOLUME or oi < MCX_MIN_OI:
             continue
-
+        ltp_chg_pct = round(((ltp - prev_close) / prev_close) * 100, 2) if prev_close > 0 else None
         otm_pct = (
             ((opt["strike"] - spot) / spot * 100)
             if opt["type"] == "CE"
@@ -354,6 +357,7 @@ def fetch_mcx_via_market_quotes(mcx_options):
             "apiLotQty": opt["apiLotQty"],
             "otmPct": round(otm_pct, 2),
             "premiumPerLot": round(ltp * opt["lotSize"], 2),
+            "ltpChangePct": ltp_chg_pct,
         })
 
     return rows
