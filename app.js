@@ -1,10 +1,11 @@
 let activeContracts = [];
 let lastUpdatedAtIst = "";
-let isTableReversed = false;
+let sortField = "maxProfit"; // "maxProfit" | "strike"
+let sortDir = "desc";        // "desc" | "asc"
 let currentPage = 1;
 let noticeHideTimer = null;
 const PAGE_SIZE = 17;
-const STATE_KEY = "scannerFilterState_v1";
+const STATE_KEY = "scannerFilterState_v2";
 
 const FILTER_IDS = [
   "capitalInput",
@@ -31,9 +32,10 @@ function formatINR(num) {
 
 function formatLtpChange(c) {
   if (typeof c.ltpChangePct !== "number" || isNaN(c.ltpChangePct)) return "";
-  const sign = c.ltpChangePct > 0 ? "+" : "";
-  const cls = c.ltpChangePct > 0 ? "pos" : c.ltpChangePct < 0 ? "neg" : "";
-  return ` <span class="ltp-chg ${cls}">(${sign}${c.ltpChangePct.toFixed(2)}%)</span>`;
+  const roundedPct = Math.round(c.ltpChangePct);
+  const sign = roundedPct > 0 ? "+" : "";
+  const cls = roundedPct > 0 ? "pos" : roundedPct < 0 ? "neg" : "";
+  return ` <span class="ltp-chg ${cls}">(${sign}${roundedPct}%)</span>`;
 }
 
 function contractLabel(c) {
@@ -41,7 +43,7 @@ function contractLabel(c) {
 }
 
 function saveFilterState() {
-  const state = { isTableReversed, currentPage };
+  const state = { sortField, sortDir, currentPage };
   for (const id of FILTER_IDS) {
     const el = document.getElementById(id);
     if (el) state[id] = el.value;
@@ -88,7 +90,8 @@ function restoreFilterState() {
       if (state[id] !== undefined) document.getElementById(id).value = state[id];
     }
 
-    if (typeof state.isTableReversed === "boolean") isTableReversed = state.isTableReversed;
+    if (state.sortField === "maxProfit" || state.sortField === "strike") sortField = state.sortField;
+    if (state.sortDir === "asc" || state.sortDir === "desc") sortDir = state.sortDir;
     if (typeof state.currentPage === "number" && state.currentPage >= 1) currentPage = state.currentPage;
     return true;
   } catch (_) {
@@ -371,7 +374,7 @@ function syncDependentFilters(changedControlId) {
   showAutoNotice(noticeMessages.join(" "));
 }
 
-function findLastReasonableVolumeOpposite(bestContract, capital, minVol, minOtm) {
+function findFarOtmOpposite(bestContract, capital, minVol, minOtm) {
   const targetType = bestContract.type === "CE" ? "PE" : "CE";
   const reasonableVolThreshold = Math.max(minVol, 100);
   const sameChainOpposite = activeContracts.filter(
@@ -425,6 +428,18 @@ function renderTopBannerPending(titleText, descText) {
     `<div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div>` +
     `<div class="stat-box"><span>Max Profit</span><strong>--</strong></div>` +
     `<div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>`;
+}
+
+function updateSortHeaders() {
+  const contractTh = document.getElementById("contractHeader");
+  const maxProfitTh = document.getElementById("maxProfitHeader");
+  if (sortField === "strike") {
+    contractTh.textContent = `Contract / Strike ${sortDir === "asc" ? "▲" : "▼"}`;
+    maxProfitTh.textContent = "Max Profit (₹)";
+  } else {
+    contractTh.textContent = "Contract / Strike";
+    maxProfitTh.textContent = `Max Profit (₹) ${sortDir === "asc" ? "▲" : "▼"}`;
+  }
 }
 
 function renderScanner() {
@@ -485,19 +500,22 @@ function renderScanner() {
     });
   }
 
-  validEvaluated.sort((a, b) => b.totalMaxProfit - a.totalMaxProfit || b.roiPct - a.roiPct);
+  // Keep Best Pick ranked strictly by highest Max Profit descending
+  const bestRanked = [...validEvaluated].sort((a, b) => b.totalMaxProfit - a.totalMaxProfit || b.roiPct - a.roiPct);
   failedCandidates.sort((a, b) => b.premiumPerLot - a.premiumPerLot);
 
   const tbody = document.getElementById("scannerBody");
   const lastPeRowEl = document.getElementById("lastLiquidPeRow");
-  const combinedRows = [...validEvaluated, ...failedCandidates];
-  updateUnifiedStatusBadge(failedCandidates.length, combinedRows.length);
+  const totalMatchingCount = validEvaluated.length + failedCandidates.length;
+  updateUnifiedStatusBadge(failedCandidates.length, totalMatchingCount);
 
   const spotRef =
-    combinedRows[0] || activeContracts.find(c => allowedEx.has(c.exchange) && (symFilter === "ALL" || c.symbol === symFilter));
+    bestRanked[0] ||
+    failedCandidates[0] ||
+    activeContracts.find(c => allowedEx.has(c.exchange) && (symFilter === "ALL" || c.symbol === symFilter));
   updateHeaderSpotLevel(spotRef);
 
-  if (combinedRows.length === 0) {
+  if (totalMatchingCount === 0) {
     updatePaginationControls(0);
     renderTopBannerPending(
       "No Matching Contracts for Selected Filters",
@@ -508,10 +526,10 @@ function renderScanner() {
     return;
   }
 
-  const affordableContracts = validEvaluated.filter(v => v.sellableLots > 0);
+  const affordableContracts = bestRanked.filter(v => v.sellableLots > 0);
   if (affordableContracts.length === 0) {
-    if (validEvaluated.length > 0) {
-      const cheapest = [...validEvaluated].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
+    if (bestRanked.length > 0) {
+      const cheapest = [...bestRanked].sort((a, b) => a.totalMarginPerLot - b.totalMarginPerLot)[0];
       renderTopBannerPending(
         "Insufficient Margin for Selected Contracts",
         `Lowest margin contract (${contractLabel(cheapest)}) requires ${formatINR(cheapest.totalMarginPerLot)} per lot.`
@@ -534,23 +552,23 @@ function renderScanner() {
       `<div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>` +
       `<div class="stat-box"><span>Yield / Lot</span><strong>${best.roiPct.toFixed(2)}%</strong></div>`;
 
-    const lastOpp = findLastReasonableVolumeOpposite(best, capital, minVol, minOtm);
-    if (lastOpp) {
-      const headingPrefix = `Last Liquid OTM ${lastOpp.targetType}`;
+    const farOpp = findFarOtmOpposite(best, capital, minVol, minOtm);
+    if (farOpp) {
+      const headingPrefix = `Far OTM ${farOpp.targetType}`;
       lastPeRowEl.style.display = "flex";
-      if (lastOpp.hasMargin && lastOpp.sellableLots > 0) {
+      if (farOpp.hasMargin && farOpp.sellableLots > 0) {
         document.getElementById("lastLiquidPeTitle").textContent =
-          `${headingPrefix}: Sell ${lastOpp.sellableLots} Lot(s) of ${contractLabel(lastOpp)}`;
+          `${headingPrefix}: Sell ${farOpp.sellableLots} Lot(s) of ${contractLabel(farOpp)}`;
         document.getElementById("lastLiquidPeDesc").innerHTML =
-          `<span class="dash-sep"> - </span>Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)}${formatLtpChange(lastOpp)} • ${lastOpp.otmPct.toFixed(2)}% OTM.`;
+          `<span class="dash-sep"> - </span>Expiry: ${farOpp.expiry} (${farOpp.expiryType}) • Lot Size: ${farOpp.lotSize} • OI: ${(farOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${farOpp.volume.toLocaleString("en-IN")} • LTP: ₹${farOpp.ltp.toFixed(2)}${formatLtpChange(farOpp)} • ${farOpp.otmPct.toFixed(2)}% OTM.`;
         document.getElementById("lastLiquidPeStats").innerHTML =
-          `<div class="stat-box"><strong>${formatINR(lastOpp.totalMarginPerLot)}</strong></div>` +
-          `<div class="stat-box"><strong style="color:var(--accent)">${formatINR(lastOpp.maxProfit)}</strong></div>` +
-          `<div class="stat-box"><strong>${lastOpp.roiPct.toFixed(2)}%</strong></div>`;
+          `<div class="stat-box"><strong>${formatINR(farOpp.totalMarginPerLot)}</strong></div>` +
+          `<div class="stat-box"><strong style="color:var(--accent)">${formatINR(farOpp.maxProfit)}</strong></div>` +
+          `<div class="stat-box"><strong>${farOpp.roiPct.toFixed(2)}%</strong></div>`;
       } else {
-        document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: ${contractLabel(lastOpp)}`;
+        document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: ${contractLabel(farOpp)}`;
         document.getElementById("lastLiquidPeDesc").innerHTML =
-          `<span class="dash-sep"> - </span>Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)}${formatLtpChange(lastOpp)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
+          `<span class="dash-sep"> - </span>Expiry: ${farOpp.expiry} (${farOpp.expiryType}) • Lot Size: ${farOpp.lotSize} • OI: ${(farOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${farOpp.volume.toLocaleString("en-IN")} • LTP: ₹${farOpp.ltp.toFixed(2)}${formatLtpChange(farOpp)} • ${farOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
         document.getElementById("lastLiquidPeStats").innerHTML =
           `<div class="stat-box"><strong>--</strong></div>` +
           `<div class="stat-box"><strong>--</strong></div>` +
@@ -561,8 +579,27 @@ function renderScanner() {
     }
   }
 
-  const displayList = isTableReversed ? [...combinedRows].reverse() : combinedRows;
-  document.getElementById("contractHeader").textContent = `Contract / Strike ${isTableReversed ? "▲" : "▼"}`;
+  // Sort table rows by active sortField & sortDir (keep N/A margin rows at the bottom)
+  const sortedValid = [...validEvaluated].sort((a, b) => {
+    if (sortField === "strike") {
+      const diff = a.strike - b.strike || a.symbol.localeCompare(b.symbol);
+      return sortDir === "asc" ? diff : -diff;
+    }
+    const diff = a.totalMaxProfit - b.totalMaxProfit || a.roiPct - b.roiPct;
+    return sortDir === "asc" ? diff : -diff;
+  });
+
+  const sortedFailed = [...failedCandidates].sort((a, b) => {
+    if (sortField === "strike") {
+      const diff = a.strike - b.strike || a.symbol.localeCompare(b.symbol);
+      return sortDir === "asc" ? diff : -diff;
+    }
+    const diff = a.premiumPerLot - b.premiumPerLot;
+    return sortDir === "asc" ? diff : -diff;
+  });
+
+  const displayList = [...sortedValid, ...sortedFailed];
+  updateSortHeaders();
   updatePaginationControls(displayList.length);
   const pageSlice = displayList.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
@@ -644,7 +681,23 @@ document.querySelectorAll(".step-btn").forEach(btn => {
 
 document.getElementById("contractHeader").addEventListener("click", () => {
   currentPage = 1;
-  isTableReversed = !isTableReversed;
+  if (sortField === "strike") {
+    sortDir = sortDir === "asc" ? "desc" : "asc";
+  } else {
+    sortField = "strike";
+    sortDir = "asc";
+  }
+  renderScanner();
+});
+
+document.getElementById("maxProfitHeader").addEventListener("click", () => {
+  currentPage = 1;
+  if (sortField === "maxProfit") {
+    sortDir = sortDir === "desc" ? "asc" : "desc";
+  } else {
+    sortField = "maxProfit";
+    sortDir = "desc";
+  }
   renderScanner();
 });
 
