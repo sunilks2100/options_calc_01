@@ -4,7 +4,6 @@ let sortField = "maxProfit"; // "maxProfit" | "strike"
 let sortDir = "desc";        // "desc" | "asc"
 let currentPage = 1;
 let noticeHideTimer = null;
-const PAGE_SIZE = 17;
 const STATE_KEY = "scannerFilterState_v2";
 
 const FILTER_IDS = [
@@ -25,6 +24,26 @@ const DEFAULT_SYMBOLS_BY_EXCHANGE = {
   MCX: ["CRUDEOIL", "CRUDEOILM", "NATURALGAS", "NATGASMINI", "GOLD", "GOLDM", "SILVER", "SILVERM"],
   NCO: []
 };
+
+const MIN_PAGE_SIZE = 8;
+const DEFAULT_PAGE_SIZE = 17;
+
+function getDynamicPageSize() {
+  const tbody = document.getElementById("scannerBody");
+  if (!tbody) return DEFAULT_PAGE_SIZE;
+
+  const rect = tbody.getBoundingClientRect();
+  // Account for pagination bar (~44px), upcoming expiries bar (~34px), and bottom body padding (~16px)
+  const bottomChromeHeight = 94;
+  const availableHeight = window.innerHeight - rect.top - bottomChromeHeight;
+  if (availableHeight <= 0) return MIN_PAGE_SIZE;
+
+  const sampleRow = tbody.querySelector("tr");
+  const rowHeight = sampleRow && sampleRow.offsetHeight >= 18 ? sampleRow.offsetHeight : 25;
+  const computedRows = Math.floor(availableHeight / rowHeight);
+
+  return Math.max(MIN_PAGE_SIZE, computedRows);
+}
 
 function formatINR(num) {
   return "₹" + Math.round(num).toLocaleString("en-IN");
@@ -279,12 +298,12 @@ function updateUnifiedStatusBadge(naCount, totalShown) {
   }
 }
 
-function updatePaginationControls(totalRows) {
-  const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
+function updatePaginationControls(totalRows, pageSize) {
+  const totalPages = Math.max(1, Math.ceil(totalRows / pageSize));
   if (currentPage > totalPages) currentPage = totalPages;
   if (currentPage < 1) currentPage = 1;
-  const startIdx = totalRows === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
-  const endIdx = Math.min(totalRows, currentPage * PAGE_SIZE);
+  const startIdx = totalRows === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+  const endIdx = Math.min(totalRows, currentPage * pageSize);
   document.getElementById("pageRangeInfo").textContent = `Showing ${startIdx}–${endIdx} of ${totalRows} strike(s)`;
   document.getElementById("pageNumberInfo").textContent = `Page ${currentPage} of ${totalPages}`;
   document.getElementById("prevPageBtn").disabled = currentPage <= 1 || totalRows === 0;
@@ -471,7 +490,7 @@ function renderScanner() {
   const card = document.getElementById("topPickCard");
   if (!activeContracts || activeContracts.length === 0) {
     updateUnifiedStatusBadge(0, 0);
-    updatePaginationControls(0);
+    updatePaginationControls(0, getDynamicPageSize());
     updateHeaderSpotLevel(null);
     renderTopBannerPending("No Live Market Data Loaded", "Run the GitHub Action workflow to populate data.json.");
     document.getElementById("scannerBody").innerHTML =
@@ -540,7 +559,7 @@ function renderScanner() {
   updateHeaderSpotLevel(spotRef);
 
   if (totalMatchingCount === 0) {
-    updatePaginationControls(0);
+    updatePaginationControls(0, getDynamicPageSize());
     renderTopBannerPending(
       "No Matching Contracts for Selected Filters",
       "Try lowering Min Volume or adjusting Expiry Date / Option Type."
@@ -623,8 +642,9 @@ function renderScanner() {
 
   const displayList = [...sortedValid, ...sortedFailed];
   updateSortHeaders();
-  updatePaginationControls(displayList.length);
-  const pageSlice = displayList.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const pageSize = getDynamicPageSize();
+  updatePaginationControls(displayList.length, pageSize);
+  const pageSlice = displayList.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   tbody.innerHTML = pageSlice
     .map(row => {
@@ -680,6 +700,14 @@ async function fetchFreshData() {
     clearTimeout(timer);
   }
 }
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    renderScanner();
+  }, 150);
+});
 
 async function initData() {
   const hadCache = loadCachedPayload();
