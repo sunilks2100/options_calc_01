@@ -2,583 +2,583 @@
   "BSE_FO|826302": {
     "exchange": "BSE",
     "spanMargin": 82500.2,
-    "exposureMargin": 33328.93,
-    "totalMarginPerLot": 115829.13,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.48,
+    "totalMarginPerLot": 115835.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|827125": {
     "exchange": "BSE",
     "spanMargin": 81801.4,
-    "exposureMargin": 33328.85,
-    "totalMarginPerLot": 115130.25,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.3,
+    "totalMarginPerLot": 115136.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|826376": {
     "exchange": "BSE",
     "spanMargin": 81095.0,
-    "exposureMargin": 33328.81,
-    "totalMarginPerLot": 114423.81,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.2,
+    "totalMarginPerLot": 114430.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|827205": {
     "exchange": "BSE",
     "spanMargin": 80400.0,
-    "exposureMargin": 33328.81,
-    "totalMarginPerLot": 113728.81,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.2,
+    "totalMarginPerLot": 113735.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|826453": {
     "exchange": "BSE",
     "spanMargin": 79695.6,
-    "exposureMargin": 33328.69,
-    "totalMarginPerLot": 113024.29,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.2,
+    "totalMarginPerLot": 113030.8,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|827072": {
     "exchange": "BSE",
     "spanMargin": 78989.6,
-    "exposureMargin": 33328.67,
-    "totalMarginPerLot": 112318.27,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.04,
+    "totalMarginPerLot": 112324.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|827855": {
     "exchange": "BSE",
     "spanMargin": 78291.4,
-    "exposureMargin": 33328.63,
-    "totalMarginPerLot": 111620.03,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33335.02,
+    "totalMarginPerLot": 111626.42,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|828507": {
     "exchange": "BSE",
     "spanMargin": 77587.0,
-    "exposureMargin": 33328.59,
-    "totalMarginPerLot": 110915.59,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33334.96,
+    "totalMarginPerLot": 110921.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|828843": {
     "exchange": "BSE",
     "spanMargin": 76879.4,
-    "exposureMargin": 33328.49,
-    "totalMarginPerLot": 110207.89,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33334.88,
+    "totalMarginPerLot": 110214.28,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|828576": {
     "exchange": "BSE",
     "spanMargin": 76176.6,
-    "exposureMargin": 33328.39,
-    "totalMarginPerLot": 109504.99,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33334.76,
+    "totalMarginPerLot": 109511.36,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|828911": {
     "exchange": "BSE",
     "spanMargin": 75475.4,
-    "exposureMargin": 33328.45,
-    "totalMarginPerLot": 108803.85,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33334.8,
+    "totalMarginPerLot": 108810.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|826728": {
     "exchange": "BSE",
-    "spanMargin": 79725.6,
-    "exposureMargin": 33333.73,
-    "totalMarginPerLot": 113059.33,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 150.4,
+    "exposureMargin": 33343.99,
+    "totalMarginPerLot": 33494.39,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|828288": {
     "exchange": "BSE",
-    "spanMargin": 75512.0,
-    "exposureMargin": 33337.05,
-    "totalMarginPerLot": 108849.05,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 6081.0,
+    "exposureMargin": 33347.95,
+    "totalMarginPerLot": 39428.95,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "BSE_FO|831737": {
     "exchange": "BSE",
-    "spanMargin": 101461.5,
-    "exposureMargin": 41688.51,
-    "totalMarginPerLot": 143150.02,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 7853.16,
+    "exposureMargin": 41702.88,
+    "totalMarginPerLot": 49556.05,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|567592": {
     "exchange": "MCX",
     "spanMargin": 1036218.0,
-    "exposureMargin": 157068.75,
-    "totalMarginPerLot": 1193286.75,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157208.13,
+    "totalMarginPerLot": 1193426.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|567590": {
     "exchange": "MCX",
     "spanMargin": 1026118.0,
-    "exposureMargin": 157070.0,
-    "totalMarginPerLot": 1183188.0,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157200.0,
+    "totalMarginPerLot": 1183318.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|567588": {
     "exchange": "MCX",
     "spanMargin": 1022168.0,
-    "exposureMargin": 156991.25,
-    "totalMarginPerLot": 1179159.25,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157121.25,
+    "totalMarginPerLot": 1179289.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|567586": {
     "exchange": "MCX",
     "spanMargin": 1021168.0,
-    "exposureMargin": 156916.88,
-    "totalMarginPerLot": 1178084.88,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157045.63,
+    "totalMarginPerLot": 1178213.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|566352": {
     "exchange": "MCX",
     "spanMargin": 1015768.0,
-    "exposureMargin": 156902.5,
-    "totalMarginPerLot": 1172670.5,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157032.5,
+    "totalMarginPerLot": 1172800.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|566346": {
     "exchange": "MCX",
     "spanMargin": 1013018.0,
-    "exposureMargin": 156840.63,
-    "totalMarginPerLot": 1169858.63,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 156973.13,
+    "totalMarginPerLot": 1169991.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|559998": {
     "exchange": "MCX",
     "spanMargin": 1010168.0,
-    "exposureMargin": 156821.88,
-    "totalMarginPerLot": 1166989.88,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 156952.5,
+    "totalMarginPerLot": 1167120.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|559988": {
     "exchange": "MCX",
     "spanMargin": 1009318.0,
-    "exposureMargin": 156815.0,
-    "totalMarginPerLot": 1166133.0,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 156947.5,
+    "totalMarginPerLot": 1166265.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|559978": {
     "exchange": "MCX",
     "spanMargin": 1008918.0,
-    "exposureMargin": 156813.13,
-    "totalMarginPerLot": 1165731.13,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157000.0,
+    "totalMarginPerLot": 1165918.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|580102": {
     "exchange": "MCX",
     "spanMargin": 1050018.0,
-    "exposureMargin": 157293.75,
-    "totalMarginPerLot": 1207311.75,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157483.75,
+    "totalMarginPerLot": 1207501.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592056": {
     "exchange": "MCX",
     "spanMargin": 1021918.0,
-    "exposureMargin": 156912.5,
-    "totalMarginPerLot": 1178830.5,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157097.5,
+    "totalMarginPerLot": 1179015.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593014": {
     "exchange": "MCX",
     "spanMargin": 1012668.0,
-    "exposureMargin": 156841.88,
-    "totalMarginPerLot": 1169509.88,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157032.5,
+    "totalMarginPerLot": 1169700.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|594049": {
     "exchange": "MCX",
     "spanMargin": 1010618.0,
-    "exposureMargin": 156817.5,
-    "totalMarginPerLot": 1167435.5,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157007.5,
+    "totalMarginPerLot": 1167625.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|594752": {
     "exchange": "MCX",
     "spanMargin": 1009568.0,
-    "exposureMargin": 156814.38,
-    "totalMarginPerLot": 1166382.38,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 157005.0,
+    "totalMarginPerLot": 1166573.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|590770": {
     "exchange": "MCX",
     "spanMargin": 465606.5,
-    "exposureMargin": 48000.78,
-    "totalMarginPerLot": 513607.28,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48136.72,
+    "totalMarginPerLot": 513743.22,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|590769": {
     "exchange": "MCX",
     "spanMargin": 461681.5,
-    "exposureMargin": 47963.75,
-    "totalMarginPerLot": 509645.25,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48093.44,
+    "totalMarginPerLot": 509774.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|590513": {
     "exchange": "MCX",
     "spanMargin": 457769.0,
-    "exposureMargin": 47925.78,
-    "totalMarginPerLot": 505694.78,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48054.38,
+    "totalMarginPerLot": 505823.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589939": {
     "exchange": "MCX",
     "spanMargin": 454994.0,
-    "exposureMargin": 47900.0,
-    "totalMarginPerLot": 502894.0,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48024.06,
+    "totalMarginPerLot": 503018.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589938": {
     "exchange": "MCX",
     "spanMargin": 452131.5,
-    "exposureMargin": 47876.88,
-    "totalMarginPerLot": 500008.38,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47995.0,
+    "totalMarginPerLot": 500126.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589937": {
     "exchange": "MCX",
-    "spanMargin": 450231.5,
-    "exposureMargin": 47859.38,
-    "totalMarginPerLot": 498090.88,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 513987.5,
+    "exposureMargin": 47972.5,
+    "totalMarginPerLot": 561960.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589936": {
     "exchange": "MCX",
-    "spanMargin": 448494.0,
-    "exposureMargin": 47841.88,
-    "totalMarginPerLot": 496335.88,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 505275.0,
+    "exposureMargin": 47958.44,
+    "totalMarginPerLot": 553233.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589562": {
     "exchange": "MCX",
-    "spanMargin": 447044.0,
-    "exposureMargin": 47827.34,
-    "totalMarginPerLot": 494871.34,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 496775.0,
+    "exposureMargin": 47943.59,
+    "totalMarginPerLot": 544718.59,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589556": {
     "exchange": "MCX",
     "spanMargin": 449012.5,
-    "exposureMargin": 47792.5,
-    "totalMarginPerLot": 496805.0,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47908.44,
+    "totalMarginPerLot": 496920.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589555": {
     "exchange": "MCX",
     "spanMargin": 441225.0,
-    "exposureMargin": 47790.63,
-    "totalMarginPerLot": 489015.63,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47906.25,
+    "totalMarginPerLot": 489131.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|589554": {
     "exchange": "MCX",
     "spanMargin": 433425.0,
-    "exposureMargin": 47787.97,
-    "totalMarginPerLot": 481212.97,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47904.53,
+    "totalMarginPerLot": 481329.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|587918": {
     "exchange": "MCX",
     "spanMargin": 425775.0,
-    "exposureMargin": 47786.56,
-    "totalMarginPerLot": 473561.56,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47902.66,
+    "totalMarginPerLot": 473677.66,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|587917": {
     "exchange": "MCX",
     "spanMargin": 418187.5,
-    "exposureMargin": 47790.78,
-    "totalMarginPerLot": 465978.28,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47907.34,
+    "totalMarginPerLot": 466094.84,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|587916": {
     "exchange": "MCX",
     "spanMargin": 410612.5,
-    "exposureMargin": 47789.38,
-    "totalMarginPerLot": 458401.88,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47900.63,
+    "totalMarginPerLot": 458513.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|587915": {
     "exchange": "MCX",
     "spanMargin": 403037.5,
-    "exposureMargin": 47783.91,
-    "totalMarginPerLot": 450821.41,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47899.69,
+    "totalMarginPerLot": 450937.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592248": {
     "exchange": "MCX",
     "spanMargin": 473381.5,
-    "exposureMargin": 48077.5,
-    "totalMarginPerLot": 521459.0,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48175.63,
+    "totalMarginPerLot": 521557.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592249": {
     "exchange": "MCX",
     "spanMargin": 469831.5,
-    "exposureMargin": 48034.22,
-    "totalMarginPerLot": 517865.72,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48130.78,
+    "totalMarginPerLot": 517962.28,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592672": {
     "exchange": "MCX",
     "spanMargin": 465719.0,
-    "exposureMargin": 47993.91,
-    "totalMarginPerLot": 513712.91,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48095.63,
+    "totalMarginPerLot": 513814.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592673": {
     "exchange": "MCX",
     "spanMargin": 461981.5,
-    "exposureMargin": 47959.84,
-    "totalMarginPerLot": 509941.34,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48064.38,
+    "totalMarginPerLot": 510045.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592674": {
     "exchange": "MCX",
     "spanMargin": 458706.5,
-    "exposureMargin": 47934.06,
-    "totalMarginPerLot": 506640.56,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48035.0,
+    "totalMarginPerLot": 506741.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592675": {
     "exchange": "MCX",
     "spanMargin": 456044.0,
-    "exposureMargin": 47908.75,
-    "totalMarginPerLot": 503952.75,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 48011.25,
+    "totalMarginPerLot": 504055.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592676": {
     "exchange": "MCX",
     "spanMargin": 453581.5,
-    "exposureMargin": 47890.94,
-    "totalMarginPerLot": 501472.44,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47992.81,
+    "totalMarginPerLot": 501574.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592677": {
     "exchange": "MCX",
     "spanMargin": 451906.5,
-    "exposureMargin": 47871.09,
-    "totalMarginPerLot": 499777.59,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47977.03,
+    "totalMarginPerLot": 499883.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592678": {
     "exchange": "MCX",
     "spanMargin": 449794.0,
-    "exposureMargin": 47857.19,
-    "totalMarginPerLot": 497651.19,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47961.72,
+    "totalMarginPerLot": 497755.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|592679": {
     "exchange": "MCX",
     "spanMargin": 448319.0,
-    "exposureMargin": 47841.72,
-    "totalMarginPerLot": 496160.72,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47950.78,
+    "totalMarginPerLot": 496269.78,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593474": {
     "exchange": "MCX",
-    "spanMargin": 446981.5,
-    "exposureMargin": 47832.19,
-    "totalMarginPerLot": 494813.69,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 476887.5,
+    "exposureMargin": 47940.63,
+    "totalMarginPerLot": 524828.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593475": {
     "exchange": "MCX",
-    "spanMargin": 446119.0,
-    "exposureMargin": 47824.06,
-    "totalMarginPerLot": 493943.06,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 468800.0,
+    "exposureMargin": 47933.44,
+    "totalMarginPerLot": 516733.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593476": {
     "exchange": "MCX",
-    "spanMargin": 445069.0,
-    "exposureMargin": 47817.34,
-    "totalMarginPerLot": 492886.34,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 460575.0,
+    "exposureMargin": 47926.88,
+    "totalMarginPerLot": 508501.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593477": {
     "exchange": "MCX",
-    "spanMargin": 444369.0,
-    "exposureMargin": 47810.63,
-    "totalMarginPerLot": 492179.63,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 452600.0,
+    "exposureMargin": 47920.94,
+    "totalMarginPerLot": 500520.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593478": {
     "exchange": "MCX",
-    "spanMargin": 443506.5,
-    "exposureMargin": 47805.47,
-    "totalMarginPerLot": 491311.97,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 444487.5,
+    "exposureMargin": 47915.0,
+    "totalMarginPerLot": 492402.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593479": {
     "exchange": "MCX",
-    "spanMargin": 442881.5,
-    "exposureMargin": 47800.16,
-    "totalMarginPerLot": 490681.66,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 436562.5,
+    "exposureMargin": 47911.56,
+    "totalMarginPerLot": 484474.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|593481": {
     "exchange": "MCX",
-    "spanMargin": 442206.5,
-    "exposureMargin": 47794.84,
-    "totalMarginPerLot": 490001.34,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 421112.5,
+    "exposureMargin": 47907.66,
+    "totalMarginPerLot": 469020.16,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|594199": {
     "exchange": "MCX",
-    "spanMargin": 441469.0,
-    "exposureMargin": 47788.28,
-    "totalMarginPerLot": 489257.28,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 398125.0,
+    "exposureMargin": 47901.72,
+    "totalMarginPerLot": 446026.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|595248": {
     "exchange": "MCX",
-    "spanMargin": 441044.0,
-    "exposureMargin": 47784.06,
-    "totalMarginPerLot": 488828.06,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 434496.0,
+    "exposureMargin": 47897.66,
+    "totalMarginPerLot": 482393.66,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|595253": {
     "exchange": "MCX",
     "spanMargin": 440619.0,
-    "exposureMargin": 47781.25,
-    "totalMarginPerLot": 488400.25,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47893.91,
+    "totalMarginPerLot": 488512.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|595254": {
     "exchange": "MCX",
     "spanMargin": 440681.5,
-    "exposureMargin": 47780.94,
-    "totalMarginPerLot": 488462.44,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47893.91,
+    "totalMarginPerLot": 488575.41,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|595704": {
     "exchange": "MCX",
     "spanMargin": 440556.5,
-    "exposureMargin": 47779.69,
-    "totalMarginPerLot": 488336.19,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47892.97,
+    "totalMarginPerLot": 488449.47,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|596082": {
     "exchange": "MCX",
     "spanMargin": 440406.5,
-    "exposureMargin": 47778.28,
-    "totalMarginPerLot": 488184.78,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47891.88,
+    "totalMarginPerLot": 488298.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "MCX_FO|596084": {
     "exchange": "MCX",
     "spanMargin": 440206.5,
-    "exposureMargin": 47777.5,
-    "totalMarginPerLot": 487984.0,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 47890.0,
+    "totalMarginPerLot": 488096.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60023": {
     "exchange": "NSE",
     "spanMargin": 103936.8,
-    "exposureMargin": 38016.51,
-    "totalMarginPerLot": 141953.31,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37989.54,
+    "totalMarginPerLot": 141926.34,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60026": {
     "exchange": "NSE",
     "spanMargin": 101344.2,
-    "exposureMargin": 38015.73,
-    "totalMarginPerLot": 139359.93,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37988.55,
+    "totalMarginPerLot": 139332.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60028": {
     "exchange": "NSE",
     "spanMargin": 98775.3,
-    "exposureMargin": 38013.81,
-    "totalMarginPerLot": 136789.11,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37987.65,
+    "totalMarginPerLot": 136762.95,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60033": {
     "exchange": "NSE",
     "spanMargin": 96188.1,
-    "exposureMargin": 38013.24,
-    "totalMarginPerLot": 134201.34,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37987.17,
+    "totalMarginPerLot": 134175.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60038": {
     "exchange": "NSE",
     "spanMargin": 93684.3,
-    "exposureMargin": 38012.19,
-    "totalMarginPerLot": 131696.49,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37986.06,
+    "totalMarginPerLot": 131670.36,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60040": {
     "exchange": "NSE",
     "spanMargin": 91164.0,
-    "exposureMargin": 38011.41,
-    "totalMarginPerLot": 129175.41,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37985.58,
+    "totalMarginPerLot": 129149.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60042": {
     "exchange": "NSE",
-    "spanMargin": 88617.0,
-    "exposureMargin": 38010.57,
-    "totalMarginPerLot": 126627.57,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 92548.2,
+    "exposureMargin": 37985.34,
+    "totalMarginPerLot": 130533.54,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60044": {
     "exchange": "NSE",
-    "spanMargin": 88229.4,
-    "exposureMargin": 38009.61,
-    "totalMarginPerLot": 126239.01,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 91483.2,
+    "exposureMargin": 37984.71,
+    "totalMarginPerLot": 129467.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|53252": {
     "exchange": "NSE",
     "spanMargin": 88364.4,
-    "exposureMargin": 38008.05,
-    "totalMarginPerLot": 126372.45,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37983.27,
+    "totalMarginPerLot": 126347.67,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60050": {
     "exchange": "NSE",
     "spanMargin": 87301.5,
-    "exposureMargin": 38007.48,
-    "totalMarginPerLot": 125308.98,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37983.48,
+    "totalMarginPerLot": 125284.98,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|60052": {
     "exchange": "NSE",
     "spanMargin": 86241.9,
-    "exposureMargin": 38033.76,
-    "totalMarginPerLot": 124275.66,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 37982.79,
+    "totalMarginPerLot": 124224.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61379": {
     "exchange": "NSE",
     "spanMargin": 95517.6,
-    "exposureMargin": 34921.68,
-    "totalMarginPerLot": 130439.28,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 34838.64,
+    "totalMarginPerLot": 130356.24,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61381": {
     "exchange": "NSE",
     "spanMargin": 92997.6,
-    "exposureMargin": 34919.88,
-    "totalMarginPerLot": 127917.48,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 34833.24,
+    "totalMarginPerLot": 127830.84,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61385": {
     "exchange": "NSE",
     "spanMargin": 91233.6,
-    "exposureMargin": 34919.16,
-    "totalMarginPerLot": 126152.76,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 34834.44,
+    "totalMarginPerLot": 126068.04,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61395": {
     "exchange": "NSE",
     "spanMargin": 83041.2,
-    "exposureMargin": 34913.52,
-    "totalMarginPerLot": 117954.72,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 34830.36,
+    "totalMarginPerLot": 117871.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61403": {
     "exchange": "NSE",
-    "spanMargin": 82561.2,
-    "exposureMargin": 34911.48,
-    "totalMarginPerLot": 117472.68,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 83118.0,
+    "exposureMargin": 34828.56,
+    "totalMarginPerLot": 117946.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61196": {
     "exchange": "NSE",
@@ -589,128 +589,4797 @@
   },
   "NSE_FO|61194": {
     "exchange": "NSE",
-    "spanMargin": 81475.2,
-    "exposureMargin": 34909.44,
-    "totalMarginPerLot": 116384.64,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 121.2,
+    "exposureMargin": 34835.64,
+    "totalMarginPerLot": 34956.84,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61190": {
     "exchange": "NSE",
-    "spanMargin": 80656.8,
-    "exposureMargin": 34908.72,
-    "totalMarginPerLot": 115565.52,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 350.4,
+    "exposureMargin": 34838.16,
+    "totalMarginPerLot": 35188.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|61188": {
     "exchange": "NSE",
-    "spanMargin": 79333.2,
-    "exposureMargin": 34907.88,
-    "totalMarginPerLot": 114241.08,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 59206.8,
+    "exposureMargin": 34835.64,
+    "totalMarginPerLot": 94042.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|58823": {
     "exchange": "NSE",
     "spanMargin": 81151.85,
-    "exposureMargin": 33315.23,
-    "totalMarginPerLot": 114467.08,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33294.56,
+    "totalMarginPerLot": 114446.41,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|58833": {
     "exchange": "NSE",
     "spanMargin": 80014.35,
-    "exposureMargin": 33315.23,
-    "totalMarginPerLot": 113329.58,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33294.49,
+    "totalMarginPerLot": 113308.85,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|58835": {
     "exchange": "NSE",
     "spanMargin": 78876.85,
-    "exposureMargin": 33315.17,
-    "totalMarginPerLot": 112192.01,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33294.43,
+    "totalMarginPerLot": 112171.28,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|58841": {
     "exchange": "NSE",
     "spanMargin": 77729.6,
-    "exposureMargin": 33315.03,
-    "totalMarginPerLot": 111044.64,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33294.43,
+    "totalMarginPerLot": 111024.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|58847": {
     "exchange": "NSE",
     "spanMargin": 76592.1,
-    "exposureMargin": 33315.04,
-    "totalMarginPerLot": 109907.14,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33294.3,
+    "totalMarginPerLot": 109886.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|58849": {
     "exchange": "NSE",
     "spanMargin": 75454.6,
-    "exposureMargin": 33314.97,
-    "totalMarginPerLot": 108769.57,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33294.23,
+    "totalMarginPerLot": 108748.83,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|50978": {
     "exchange": "NSE",
-    "spanMargin": 74967.1,
-    "exposureMargin": 33320.56,
-    "totalMarginPerLot": 108287.66,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 73.45,
+    "exposureMargin": 33299.37,
+    "totalMarginPerLot": 33372.82,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|64249": {
     "exchange": "NSE",
     "spanMargin": 75247.9,
-    "exposureMargin": 33319.07,
-    "totalMarginPerLot": 108566.96,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33298.01,
+    "totalMarginPerLot": 108545.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|44232": {
     "exchange": "NSE",
-    "spanMargin": 81757.0,
-    "exposureMargin": 33329.6,
-    "totalMarginPerLot": 115086.6,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 81363.75,
+    "exposureMargin": 33311.53,
+    "totalMarginPerLot": 114675.28,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|44239": {
     "exchange": "NSE",
     "spanMargin": 80579.85,
-    "exposureMargin": 33328.3,
-    "totalMarginPerLot": 113908.14,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33305.61,
+    "totalMarginPerLot": 113885.46,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|44242": {
     "exchange": "NSE",
     "spanMargin": 79458.6,
-    "exposureMargin": 33326.99,
-    "totalMarginPerLot": 112785.59,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33303.99,
+    "totalMarginPerLot": 112762.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|44245": {
     "exchange": "NSE",
     "spanMargin": 78273.0,
-    "exposureMargin": 33325.69,
-    "totalMarginPerLot": 111598.69,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33303.33,
+    "totalMarginPerLot": 111576.33,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|44250": {
     "exchange": "NSE",
     "spanMargin": 77134.85,
-    "exposureMargin": 33324.46,
-    "totalMarginPerLot": 110459.31,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33302.04,
+    "totalMarginPerLot": 110436.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|48144": {
     "exchange": "NSE",
     "spanMargin": 83091.45,
-    "exposureMargin": 33350.01,
-    "totalMarginPerLot": 116441.45,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "exposureMargin": 33326.02,
+    "totalMarginPerLot": 116417.47,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   },
   "NSE_FO|50781": {
     "exchange": "NSE",
-    "spanMargin": 84795.1,
-    "exposureMargin": 33381.34,
-    "totalMarginPerLot": 118176.43,
-    "cached_at_ist": "2026-12-21 09:20 IST"
+    "spanMargin": 9101.52,
+    "exposureMargin": 33356.44,
+    "totalMarginPerLot": 42457.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|828711": {
+    "exchange": "BSE",
+    "spanMargin": 119137.5,
+    "exposureMargin": 42784.97,
+    "totalMarginPerLot": 161922.47,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|1145782": {
+    "exchange": "BSE",
+    "spanMargin": 0.3,
+    "exposureMargin": 64132.45,
+    "totalMarginPerLot": 64132.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|828648": {
+    "exchange": "BSE",
+    "spanMargin": 74769.4,
+    "exposureMargin": 33334.78,
+    "totalMarginPerLot": 108104.18,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|828994": {
+    "exchange": "BSE",
+    "spanMargin": 74064.2,
+    "exposureMargin": 33334.68,
+    "totalMarginPerLot": 107398.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|828721": {
+    "exchange": "BSE",
+    "spanMargin": 73362.8,
+    "exposureMargin": 33334.64,
+    "totalMarginPerLot": 106697.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|828442": {
+    "exchange": "BSE",
+    "spanMargin": 72663.4,
+    "exposureMargin": 33334.6,
+    "totalMarginPerLot": 105998.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|830883": {
+    "exchange": "BSE",
+    "spanMargin": 71958.0,
+    "exposureMargin": 33334.48,
+    "totalMarginPerLot": 105292.48,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|830707": {
+    "exchange": "BSE",
+    "spanMargin": 71258.4,
+    "exposureMargin": 33334.4,
+    "totalMarginPerLot": 104592.8,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831365": {
+    "exchange": "BSE",
+    "spanMargin": 70555.0,
+    "exposureMargin": 33334.36,
+    "totalMarginPerLot": 103889.36,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831029": {
+    "exchange": "BSE",
+    "spanMargin": 69854.4,
+    "exposureMargin": 33337.45,
+    "totalMarginPerLot": 103191.85,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831390": {
+    "exchange": "BSE",
+    "spanMargin": 69151.8,
+    "exposureMargin": 33337.39,
+    "totalMarginPerLot": 102489.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831055": {
+    "exchange": "BSE",
+    "spanMargin": 68447.2,
+    "exposureMargin": 33337.45,
+    "totalMarginPerLot": 101784.65,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831640": {
+    "exchange": "BSE",
+    "spanMargin": 67748.6,
+    "exposureMargin": 33337.33,
+    "totalMarginPerLot": 101085.93,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|832247": {
+    "exchange": "BSE",
+    "spanMargin": 67046.0,
+    "exposureMargin": 33337.37,
+    "totalMarginPerLot": 100383.37,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831687": {
+    "exchange": "BSE",
+    "spanMargin": 66345.4,
+    "exposureMargin": 33337.33,
+    "totalMarginPerLot": 99682.73,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|832296": {
+    "exchange": "BSE",
+    "spanMargin": 65640.8,
+    "exposureMargin": 33337.33,
+    "totalMarginPerLot": 98978.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|832139": {
+    "exchange": "BSE",
+    "spanMargin": 64937.0,
+    "exposureMargin": 33337.29,
+    "totalMarginPerLot": 98274.29,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|833139": {
+    "exchange": "BSE",
+    "spanMargin": 64235.4,
+    "exposureMargin": 33337.21,
+    "totalMarginPerLot": 97572.61,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|832961": {
+    "exchange": "BSE",
+    "spanMargin": 63535.8,
+    "exposureMargin": 33337.19,
+    "totalMarginPerLot": 96872.99,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|832446": {
+    "exchange": "BSE",
+    "spanMargin": 62821.2,
+    "exposureMargin": 33337.25,
+    "totalMarginPerLot": 96158.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|833013": {
+    "exchange": "BSE",
+    "spanMargin": 62124.4,
+    "exposureMargin": 33337.15,
+    "totalMarginPerLot": 95461.55,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|832851": {
+    "exchange": "BSE",
+    "spanMargin": 61426.8,
+    "exposureMargin": 33337.07,
+    "totalMarginPerLot": 94763.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|836095": {
+    "exchange": "BSE",
+    "spanMargin": 57924.6,
+    "exposureMargin": 33337.01,
+    "totalMarginPerLot": 91261.61,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824814": {
+    "exchange": "BSE",
+    "spanMargin": 122.2,
+    "exposureMargin": 33338.33,
+    "totalMarginPerLot": 33460.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824173": {
+    "exchange": "BSE",
+    "spanMargin": 122.6,
+    "exposureMargin": 33338.21,
+    "totalMarginPerLot": 33460.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825021": {
+    "exchange": "BSE",
+    "spanMargin": 117.8,
+    "exposureMargin": 33338.23,
+    "totalMarginPerLot": 33456.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825521": {
+    "exchange": "BSE",
+    "spanMargin": 116.2,
+    "exposureMargin": 33338.15,
+    "totalMarginPerLot": 33454.35,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824906": {
+    "exchange": "BSE",
+    "spanMargin": 110.4,
+    "exposureMargin": 33338.01,
+    "totalMarginPerLot": 33448.41,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825396": {
+    "exchange": "BSE",
+    "spanMargin": 106.6,
+    "exposureMargin": 33337.97,
+    "totalMarginPerLot": 33444.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824772": {
+    "exchange": "BSE",
+    "spanMargin": 72734.6,
+    "exposureMargin": 33334.74,
+    "totalMarginPerLot": 106069.34,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825254": {
+    "exchange": "BSE",
+    "spanMargin": 72033.0,
+    "exposureMargin": 33334.68,
+    "totalMarginPerLot": 105367.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825785": {
+    "exchange": "BSE",
+    "spanMargin": 71331.6,
+    "exposureMargin": 33334.62,
+    "totalMarginPerLot": 104666.22,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825125": {
+    "exchange": "BSE",
+    "spanMargin": 70626.8,
+    "exposureMargin": 33334.56,
+    "totalMarginPerLot": 103961.36,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825644": {
+    "exchange": "BSE",
+    "spanMargin": 69923.2,
+    "exposureMargin": 33334.48,
+    "totalMarginPerLot": 103257.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825003": {
+    "exchange": "BSE",
+    "spanMargin": 69218.6,
+    "exposureMargin": 33334.4,
+    "totalMarginPerLot": 102553.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825889": {
+    "exchange": "BSE",
+    "spanMargin": 68521.0,
+    "exposureMargin": 33334.34,
+    "totalMarginPerLot": 101855.34,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824331": {
+    "exchange": "BSE",
+    "spanMargin": 67817.4,
+    "exposureMargin": 33334.34,
+    "totalMarginPerLot": 101151.74,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825740": {
+    "exchange": "BSE",
+    "spanMargin": 67114.8,
+    "exposureMargin": 33334.26,
+    "totalMarginPerLot": 100449.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824189": {
+    "exchange": "BSE",
+    "spanMargin": 66411.0,
+    "exposureMargin": 33334.26,
+    "totalMarginPerLot": 99745.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824705": {
+    "exchange": "BSE",
+    "spanMargin": 65709.4,
+    "exposureMargin": 33334.18,
+    "totalMarginPerLot": 99043.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824054": {
+    "exchange": "BSE",
+    "spanMargin": 65010.8,
+    "exposureMargin": 33334.1,
+    "totalMarginPerLot": 98344.9,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824571": {
+    "exchange": "BSE",
+    "spanMargin": 64309.2,
+    "exposureMargin": 33334.1,
+    "totalMarginPerLot": 97643.3,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|826007": {
+    "exchange": "BSE",
+    "spanMargin": 63608.4,
+    "exposureMargin": 33333.92,
+    "totalMarginPerLot": 96942.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824446": {
+    "exchange": "BSE",
+    "spanMargin": 62907.8,
+    "exposureMargin": 33333.9,
+    "totalMarginPerLot": 96241.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825866": {
+    "exchange": "BSE",
+    "spanMargin": 62198.2,
+    "exposureMargin": 33333.84,
+    "totalMarginPerLot": 95532.04,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825141": {
+    "exchange": "BSE",
+    "spanMargin": 60805.8,
+    "exposureMargin": 33333.9,
+    "totalMarginPerLot": 94139.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825519": {
+    "exchange": "BSE",
+    "spanMargin": 58700.0,
+    "exposureMargin": 33333.8,
+    "totalMarginPerLot": 92033.8,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825395": {
+    "exchange": "BSE",
+    "spanMargin": 57299.6,
+    "exposureMargin": 33333.64,
+    "totalMarginPerLot": 90633.24,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825253": {
+    "exchange": "BSE",
+    "spanMargin": 55839.4,
+    "exposureMargin": 33334.04,
+    "totalMarginPerLot": 89173.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825782": {
+    "exchange": "BSE",
+    "spanMargin": 55191.6,
+    "exposureMargin": 33338.53,
+    "totalMarginPerLot": 88530.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824330": {
+    "exchange": "BSE",
+    "spanMargin": 51693.4,
+    "exposureMargin": 33338.47,
+    "totalMarginPerLot": 85031.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824703": {
+    "exchange": "BSE",
+    "spanMargin": 49542.6,
+    "exposureMargin": 50007.94,
+    "totalMarginPerLot": 99550.54,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824051": {
+    "exchange": "BSE",
+    "spanMargin": 48896.8,
+    "exposureMargin": 50007.76,
+    "totalMarginPerLot": 98904.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824570": {
+    "exchange": "BSE",
+    "spanMargin": 48190.0,
+    "exposureMargin": 50007.64,
+    "totalMarginPerLot": 98197.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825394": {
+    "exchange": "BSE",
+    "spanMargin": 41194.6,
+    "exposureMargin": 50007.52,
+    "totalMarginPerLot": 91202.12,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824070": {
+    "exchange": "BSE",
+    "spanMargin": 39095.6,
+    "exposureMargin": 50007.67,
+    "totalMarginPerLot": 89103.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|826021": {
+    "exchange": "BSE",
+    "spanMargin": 37648.4,
+    "exposureMargin": 50008.03,
+    "totalMarginPerLot": 87656.43,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|824454": {
+    "exchange": "BSE",
+    "spanMargin": 37000.6,
+    "exposureMargin": 50007.85,
+    "totalMarginPerLot": 87008.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825535": {
+    "exchange": "BSE",
+    "spanMargin": 32824.6,
+    "exposureMargin": 50008.0,
+    "totalMarginPerLot": 82832.6,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|825798": {
+    "exchange": "BSE",
+    "spanMargin": 29293.4,
+    "exposureMargin": 50007.61,
+    "totalMarginPerLot": 79301.01,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|827033": {
+    "exchange": "BSE",
+    "spanMargin": 2151.22,
+    "exposureMargin": 33346.81,
+    "totalMarginPerLot": 35498.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|827112": {
+    "exchange": "BSE",
+    "spanMargin": 409.8,
+    "exposureMargin": 33344.15,
+    "totalMarginPerLot": 33753.95,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|826578": {
+    "exchange": "BSE",
+    "spanMargin": 253.2,
+    "exposureMargin": 33347.67,
+    "totalMarginPerLot": 33600.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|828560": {
+    "exchange": "BSE",
+    "spanMargin": 120.2,
+    "exposureMargin": 33341.91,
+    "totalMarginPerLot": 33462.11,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|830798": {
+    "exchange": "BSE",
+    "spanMargin": 72690.0,
+    "exposureMargin": 33341.21,
+    "totalMarginPerLot": 106031.21,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831992": {
+    "exchange": "BSE",
+    "spanMargin": 67718.4,
+    "exposureMargin": 33339.41,
+    "totalMarginPerLot": 101057.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|831868": {
+    "exchange": "BSE",
+    "spanMargin": 65710.4,
+    "exposureMargin": 33340.47,
+    "totalMarginPerLot": 99050.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|841701": {
+    "exchange": "BSE",
+    "spanMargin": 58709.4,
+    "exposureMargin": 33339.87,
+    "totalMarginPerLot": 92049.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|840765": {
+    "exchange": "BSE",
+    "spanMargin": 17090.4,
+    "exposureMargin": 33344.19,
+    "totalMarginPerLot": 50434.59,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|842114": {
+    "exchange": "BSE",
+    "spanMargin": 68678.6,
+    "exposureMargin": 33341.05,
+    "totalMarginPerLot": 102019.65,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|844454": {
+    "exchange": "BSE",
+    "spanMargin": 61643.2,
+    "exposureMargin": 33340.23,
+    "totalMarginPerLot": 94983.43,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "BSE_FO|1164169": {
+    "exchange": "BSE",
+    "spanMargin": 131.6,
+    "exposureMargin": 50018.56,
+    "totalMarginPerLot": 50150.16,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588679": {
+    "exchange": "MCX",
+    "spanMargin": 24243000.0,
+    "exposureMargin": 963475.0,
+    "totalMarginPerLot": 25206475.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588678": {
+    "exchange": "MCX",
+    "spanMargin": 24108000.0,
+    "exposureMargin": 961462.5,
+    "totalMarginPerLot": 25069462.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588677": {
+    "exchange": "MCX",
+    "spanMargin": 23982000.0,
+    "exposureMargin": 960000.0,
+    "totalMarginPerLot": 24942000.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588676": {
+    "exchange": "MCX",
+    "spanMargin": 23872000.0,
+    "exposureMargin": 958575.0,
+    "totalMarginPerLot": 24830575.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588675": {
+    "exchange": "MCX",
+    "spanMargin": 23776000.0,
+    "exposureMargin": 957300.0,
+    "totalMarginPerLot": 24733300.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588674": {
+    "exchange": "MCX",
+    "spanMargin": 23683000.0,
+    "exposureMargin": 956225.0,
+    "totalMarginPerLot": 24639225.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588673": {
+    "exchange": "MCX",
+    "spanMargin": 23595000.0,
+    "exposureMargin": 955150.0,
+    "totalMarginPerLot": 24550150.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588672": {
+    "exchange": "MCX",
+    "spanMargin": 23524000.0,
+    "exposureMargin": 954225.0,
+    "totalMarginPerLot": 24478225.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588671": {
+    "exchange": "MCX",
+    "spanMargin": 23453000.0,
+    "exposureMargin": 953625.0,
+    "totalMarginPerLot": 24406625.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588670": {
+    "exchange": "MCX",
+    "spanMargin": 23391000.0,
+    "exposureMargin": 952925.0,
+    "totalMarginPerLot": 24343925.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588668": {
+    "exchange": "MCX",
+    "spanMargin": 23277000.0,
+    "exposureMargin": 951262.5,
+    "totalMarginPerLot": 24228262.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588666": {
+    "exchange": "MCX",
+    "spanMargin": 23197000.0,
+    "exposureMargin": 950337.5,
+    "totalMarginPerLot": 24147337.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588664": {
+    "exchange": "MCX",
+    "spanMargin": 23127000.0,
+    "exposureMargin": 949387.5,
+    "totalMarginPerLot": 24076387.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588658": {
+    "exchange": "MCX",
+    "spanMargin": 22966000.0,
+    "exposureMargin": 947525.0,
+    "totalMarginPerLot": 23913525.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588737": {
+    "exchange": "MCX",
+    "spanMargin": 22837000.0,
+    "exposureMargin": 945900.0,
+    "totalMarginPerLot": 23782900.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588847": {
+    "exchange": "MCX",
+    "spanMargin": 24259000.0,
+    "exposureMargin": 962325.0,
+    "totalMarginPerLot": 25221325.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588848": {
+    "exchange": "MCX",
+    "spanMargin": 24096000.0,
+    "exposureMargin": 960475.0,
+    "totalMarginPerLot": 25056475.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588849": {
+    "exchange": "MCX",
+    "spanMargin": 23958000.0,
+    "exposureMargin": 958800.0,
+    "totalMarginPerLot": 24916800.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588850": {
+    "exchange": "MCX",
+    "spanMargin": 23827000.0,
+    "exposureMargin": 957250.0,
+    "totalMarginPerLot": 24784250.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588851": {
+    "exchange": "MCX",
+    "spanMargin": 23714000.0,
+    "exposureMargin": 956037.5,
+    "totalMarginPerLot": 24670037.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588852": {
+    "exchange": "MCX",
+    "spanMargin": 23607000.0,
+    "exposureMargin": 954537.5,
+    "totalMarginPerLot": 24561537.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588853": {
+    "exchange": "MCX",
+    "spanMargin": 23504000.0,
+    "exposureMargin": 953162.5,
+    "totalMarginPerLot": 24457162.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588854": {
+    "exchange": "MCX",
+    "spanMargin": 23418000.0,
+    "exposureMargin": 952287.5,
+    "totalMarginPerLot": 24370287.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588855": {
+    "exchange": "MCX",
+    "spanMargin": 23335000.0,
+    "exposureMargin": 951425.0,
+    "totalMarginPerLot": 24286425.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588856": {
+    "exchange": "MCX",
+    "spanMargin": 23265000.0,
+    "exposureMargin": 950537.5,
+    "totalMarginPerLot": 24215537.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588858": {
+    "exchange": "MCX",
+    "spanMargin": 23158000.0,
+    "exposureMargin": 949212.5,
+    "totalMarginPerLot": 24107212.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588860": {
+    "exchange": "MCX",
+    "spanMargin": 23038000.0,
+    "exposureMargin": 947925.0,
+    "totalMarginPerLot": 23985925.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588861": {
+    "exchange": "MCX",
+    "spanMargin": 23016000.0,
+    "exposureMargin": 948050.0,
+    "totalMarginPerLot": 23964050.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588862": {
+    "exchange": "MCX",
+    "spanMargin": 22983000.0,
+    "exposureMargin": 947250.0,
+    "totalMarginPerLot": 23930250.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588870": {
+    "exchange": "MCX",
+    "spanMargin": 22818000.0,
+    "exposureMargin": 945562.5,
+    "totalMarginPerLot": 23763562.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588880": {
+    "exchange": "MCX",
+    "spanMargin": 22732000.0,
+    "exposureMargin": 944625.0,
+    "totalMarginPerLot": 23676625.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591703": {
+    "exchange": "MCX",
+    "spanMargin": 22693000.0,
+    "exposureMargin": 944250.0,
+    "totalMarginPerLot": 23637250.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588982": {
+    "exchange": "MCX",
+    "spanMargin": 242720.0,
+    "exposureMargin": 9637.5,
+    "totalMarginPerLot": 252357.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588981": {
+    "exchange": "MCX",
+    "spanMargin": 241520.0,
+    "exposureMargin": 9619.5,
+    "totalMarginPerLot": 251139.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588980": {
+    "exchange": "MCX",
+    "spanMargin": 240180.0,
+    "exposureMargin": 9607.5,
+    "totalMarginPerLot": 249787.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588979": {
+    "exchange": "MCX",
+    "spanMargin": 239160.0,
+    "exposureMargin": 9592.75,
+    "totalMarginPerLot": 248752.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588978": {
+    "exchange": "MCX",
+    "spanMargin": 238110.0,
+    "exposureMargin": 9579.56,
+    "totalMarginPerLot": 247689.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588977": {
+    "exchange": "MCX",
+    "spanMargin": 237200.0,
+    "exposureMargin": 9567.75,
+    "totalMarginPerLot": 246767.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588976": {
+    "exchange": "MCX",
+    "spanMargin": 236480.0,
+    "exposureMargin": 9557.38,
+    "totalMarginPerLot": 246037.37,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588975": {
+    "exchange": "MCX",
+    "spanMargin": 235690.0,
+    "exposureMargin": 9547.25,
+    "totalMarginPerLot": 245237.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588974": {
+    "exchange": "MCX",
+    "spanMargin": 234945.0,
+    "exposureMargin": 9539.94,
+    "totalMarginPerLot": 244484.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588973": {
+    "exchange": "MCX",
+    "spanMargin": 234245.0,
+    "exposureMargin": 9530.56,
+    "totalMarginPerLot": 243775.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588971": {
+    "exchange": "MCX",
+    "spanMargin": 233135.0,
+    "exposureMargin": 9517.13,
+    "totalMarginPerLot": 242652.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588966": {
+    "exchange": "MCX",
+    "spanMargin": 231585.0,
+    "exposureMargin": 9500.69,
+    "totalMarginPerLot": 241085.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|588961": {
+    "exchange": "MCX",
+    "spanMargin": 229960.0,
+    "exposureMargin": 9478.88,
+    "totalMarginPerLot": 239438.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589041": {
+    "exchange": "MCX",
+    "spanMargin": 228530.0,
+    "exposureMargin": 9461.19,
+    "totalMarginPerLot": 237991.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589150": {
+    "exchange": "MCX",
+    "spanMargin": 243155.0,
+    "exposureMargin": 9630.56,
+    "totalMarginPerLot": 252785.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589151": {
+    "exchange": "MCX",
+    "spanMargin": 241550.0,
+    "exposureMargin": 9611.5,
+    "totalMarginPerLot": 251161.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589152": {
+    "exchange": "MCX",
+    "spanMargin": 240115.0,
+    "exposureMargin": 9594.69,
+    "totalMarginPerLot": 249709.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589153": {
+    "exchange": "MCX",
+    "spanMargin": 238680.0,
+    "exposureMargin": 9577.5,
+    "totalMarginPerLot": 248257.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589154": {
+    "exchange": "MCX",
+    "spanMargin": 237520.0,
+    "exposureMargin": 9563.25,
+    "totalMarginPerLot": 247083.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589155": {
+    "exchange": "MCX",
+    "spanMargin": 236415.0,
+    "exposureMargin": 9549.38,
+    "totalMarginPerLot": 245964.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589156": {
+    "exchange": "MCX",
+    "spanMargin": 235420.0,
+    "exposureMargin": 9537.38,
+    "totalMarginPerLot": 244957.37,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589157": {
+    "exchange": "MCX",
+    "spanMargin": 234310.0,
+    "exposureMargin": 9525.25,
+    "totalMarginPerLot": 243835.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589158": {
+    "exchange": "MCX",
+    "spanMargin": 233635.0,
+    "exposureMargin": 9517.31,
+    "totalMarginPerLot": 243152.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589159": {
+    "exchange": "MCX",
+    "spanMargin": 232790.0,
+    "exposureMargin": 9507.5,
+    "totalMarginPerLot": 242297.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589160": {
+    "exchange": "MCX",
+    "spanMargin": 232190.0,
+    "exposureMargin": 9500.56,
+    "totalMarginPerLot": 241690.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589161": {
+    "exchange": "MCX",
+    "spanMargin": 231655.0,
+    "exposureMargin": 9493.75,
+    "totalMarginPerLot": 241148.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589163": {
+    "exchange": "MCX",
+    "spanMargin": 230665.0,
+    "exposureMargin": 9482.69,
+    "totalMarginPerLot": 240147.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589164": {
+    "exchange": "MCX",
+    "spanMargin": 228395.0,
+    "exposureMargin": 9499.44,
+    "totalMarginPerLot": 237894.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589173": {
+    "exchange": "MCX",
+    "spanMargin": 228425.0,
+    "exposureMargin": 9458.69,
+    "totalMarginPerLot": 237883.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589183": {
+    "exchange": "MCX",
+    "spanMargin": 227480.0,
+    "exposureMargin": 9448.5,
+    "totalMarginPerLot": 236928.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591728": {
+    "exchange": "MCX",
+    "spanMargin": 227010.0,
+    "exposureMargin": 9442.69,
+    "totalMarginPerLot": 236452.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592015": {
+    "exchange": "MCX",
+    "spanMargin": 226755.0,
+    "exposureMargin": 9437.63,
+    "totalMarginPerLot": 236192.62,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|596796": {
+    "exchange": "MCX",
+    "spanMargin": 226690.0,
+    "exposureMargin": 9439.0,
+    "totalMarginPerLot": 236129.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|566350": {
+    "exchange": "MCX",
+    "spanMargin": 1014968.0,
+    "exposureMargin": 156981.25,
+    "totalMarginPerLot": 1171949.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587366": {
+    "exchange": "MCX",
+    "spanMargin": 10212580.0,
+    "exposureMargin": 1560906.25,
+    "totalMarginPerLot": 11773486.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587365": {
+    "exchange": "MCX",
+    "spanMargin": 10172580.0,
+    "exposureMargin": 1560525.0,
+    "totalMarginPerLot": 11733105.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587364": {
+    "exchange": "MCX",
+    "spanMargin": 10140080.0,
+    "exposureMargin": 1560237.5,
+    "totalMarginPerLot": 11700317.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587363": {
+    "exchange": "MCX",
+    "spanMargin": 10114580.0,
+    "exposureMargin": 1560000.0,
+    "totalMarginPerLot": 11674580.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587362": {
+    "exchange": "MCX",
+    "spanMargin": 10100580.0,
+    "exposureMargin": 1559875.0,
+    "totalMarginPerLot": 11660455.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587361": {
+    "exchange": "MCX",
+    "spanMargin": 10083080.0,
+    "exposureMargin": 1559731.25,
+    "totalMarginPerLot": 11642811.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587360": {
+    "exchange": "MCX",
+    "spanMargin": 10076080.0,
+    "exposureMargin": 1559612.5,
+    "totalMarginPerLot": 11635692.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587359": {
+    "exchange": "MCX",
+    "spanMargin": 10069080.0,
+    "exposureMargin": 1559556.25,
+    "totalMarginPerLot": 11628636.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587358": {
+    "exchange": "MCX",
+    "spanMargin": 10065080.0,
+    "exposureMargin": 1559525.0,
+    "totalMarginPerLot": 11624605.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587357": {
+    "exchange": "MCX",
+    "spanMargin": 10056080.0,
+    "exposureMargin": 1559431.25,
+    "totalMarginPerLot": 11615511.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587356": {
+    "exchange": "MCX",
+    "spanMargin": 10053580.0,
+    "exposureMargin": 1559400.0,
+    "totalMarginPerLot": 11612980.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587355": {
+    "exchange": "MCX",
+    "spanMargin": 10046080.0,
+    "exposureMargin": 1559368.75,
+    "totalMarginPerLot": 11605448.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587354": {
+    "exchange": "MCX",
+    "spanMargin": 10042580.0,
+    "exposureMargin": 1559312.5,
+    "totalMarginPerLot": 11601892.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587353": {
+    "exchange": "MCX",
+    "spanMargin": 10040580.0,
+    "exposureMargin": 1559293.75,
+    "totalMarginPerLot": 11599873.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587352": {
+    "exchange": "MCX",
+    "spanMargin": 10038080.0,
+    "exposureMargin": 1559650.0,
+    "totalMarginPerLot": 11597730.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587350": {
+    "exchange": "MCX",
+    "spanMargin": 10032580.0,
+    "exposureMargin": 1559606.25,
+    "totalMarginPerLot": 11592186.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587349": {
+    "exchange": "MCX",
+    "spanMargin": 10031580.0,
+    "exposureMargin": 1559575.0,
+    "totalMarginPerLot": 11591155.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587348": {
+    "exchange": "MCX",
+    "spanMargin": 10031580.0,
+    "exposureMargin": 1559600.0,
+    "totalMarginPerLot": 11591180.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587346": {
+    "exchange": "MCX",
+    "spanMargin": 10030580.0,
+    "exposureMargin": 1559606.25,
+    "totalMarginPerLot": 11590186.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587345": {
+    "exchange": "MCX",
+    "spanMargin": 10028080.0,
+    "exposureMargin": 1559718.75,
+    "totalMarginPerLot": 11587798.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587344": {
+    "exchange": "MCX",
+    "spanMargin": 10030080.0,
+    "exposureMargin": 1559606.25,
+    "totalMarginPerLot": 11589686.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587342": {
+    "exchange": "MCX",
+    "spanMargin": 10027580.0,
+    "exposureMargin": 1559600.0,
+    "totalMarginPerLot": 11587180.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587340": {
+    "exchange": "MCX",
+    "spanMargin": 10026580.0,
+    "exposureMargin": 1559593.75,
+    "totalMarginPerLot": 11586173.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587338": {
+    "exchange": "MCX",
+    "spanMargin": 10023580.0,
+    "exposureMargin": 1559575.0,
+    "totalMarginPerLot": 11583155.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587336": {
+    "exchange": "MCX",
+    "spanMargin": 10024080.0,
+    "exposureMargin": 1559700.0,
+    "totalMarginPerLot": 11583780.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587334": {
+    "exchange": "MCX",
+    "spanMargin": 10022580.0,
+    "exposureMargin": 1559637.5,
+    "totalMarginPerLot": 11582217.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587332": {
+    "exchange": "MCX",
+    "spanMargin": 10022080.0,
+    "exposureMargin": 1559568.75,
+    "totalMarginPerLot": 11581648.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587328": {
+    "exchange": "MCX",
+    "spanMargin": 10018580.0,
+    "exposureMargin": 1559537.5,
+    "totalMarginPerLot": 11578117.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587386": {
+    "exchange": "MCX",
+    "spanMargin": 10012580.0,
+    "exposureMargin": 1559512.5,
+    "totalMarginPerLot": 11572092.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587396": {
+    "exchange": "MCX",
+    "spanMargin": 10007580.0,
+    "exposureMargin": 1559468.75,
+    "totalMarginPerLot": 11567048.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587406": {
+    "exchange": "MCX",
+    "spanMargin": 10006080.0,
+    "exposureMargin": 1559418.75,
+    "totalMarginPerLot": 11565498.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591087": {
+    "exchange": "MCX",
+    "spanMargin": 10274080.0,
+    "exposureMargin": 1561656.25,
+    "totalMarginPerLot": 11835736.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591088": {
+    "exchange": "MCX",
+    "spanMargin": 10238080.0,
+    "exposureMargin": 1561318.75,
+    "totalMarginPerLot": 11799398.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591089": {
+    "exchange": "MCX",
+    "spanMargin": 10203580.0,
+    "exposureMargin": 1561025.0,
+    "totalMarginPerLot": 11764605.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591090": {
+    "exchange": "MCX",
+    "spanMargin": 10175080.0,
+    "exposureMargin": 1560725.0,
+    "totalMarginPerLot": 11735805.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591091": {
+    "exchange": "MCX",
+    "spanMargin": 10154580.0,
+    "exposureMargin": 1560531.25,
+    "totalMarginPerLot": 11715111.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591092": {
+    "exchange": "MCX",
+    "spanMargin": 10135080.0,
+    "exposureMargin": 1560350.0,
+    "totalMarginPerLot": 11695430.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|591093": {
+    "exchange": "MCX",
+    "spanMargin": 10118080.0,
+    "exposureMargin": 1560218.75,
+    "totalMarginPerLot": 11678298.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592086": {
+    "exchange": "MCX",
+    "spanMargin": 10099580.0,
+    "exposureMargin": 1560087.5,
+    "totalMarginPerLot": 11659667.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592087": {
+    "exchange": "MCX",
+    "spanMargin": 10086580.0,
+    "exposureMargin": 1559975.0,
+    "totalMarginPerLot": 11646555.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592089": {
+    "exchange": "MCX",
+    "spanMargin": 10070080.0,
+    "exposureMargin": 1559868.75,
+    "totalMarginPerLot": 11629948.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592390": {
+    "exchange": "MCX",
+    "spanMargin": 10064080.0,
+    "exposureMargin": 1559825.0,
+    "totalMarginPerLot": 11623905.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592391": {
+    "exchange": "MCX",
+    "spanMargin": 10057080.0,
+    "exposureMargin": 1559787.5,
+    "totalMarginPerLot": 11616867.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592393": {
+    "exchange": "MCX",
+    "spanMargin": 10053580.0,
+    "exposureMargin": 1559768.75,
+    "totalMarginPerLot": 11613348.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593149": {
+    "exchange": "MCX",
+    "spanMargin": 10049080.0,
+    "exposureMargin": 1559750.0,
+    "totalMarginPerLot": 11608830.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593151": {
+    "exchange": "MCX",
+    "spanMargin": 10044580.0,
+    "exposureMargin": 1559712.5,
+    "totalMarginPerLot": 11604292.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593153": {
+    "exchange": "MCX",
+    "spanMargin": 9991080.0,
+    "exposureMargin": 1561118.75,
+    "totalMarginPerLot": 11552198.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593155": {
+    "exchange": "MCX",
+    "spanMargin": 10037080.0,
+    "exposureMargin": 1559656.25,
+    "totalMarginPerLot": 11596736.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|594119": {
+    "exchange": "MCX",
+    "spanMargin": 10034580.0,
+    "exposureMargin": 1559643.75,
+    "totalMarginPerLot": 11594223.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|594927": {
+    "exchange": "MCX",
+    "spanMargin": 10024580.0,
+    "exposureMargin": 1559600.0,
+    "totalMarginPerLot": 11584180.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586760": {
+    "exchange": "MCX",
+    "spanMargin": 4140625.0,
+    "exposureMargin": 256835.94,
+    "totalMarginPerLot": 4397460.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586759": {
+    "exchange": "MCX",
+    "spanMargin": 4009375.0,
+    "exposureMargin": 256250.0,
+    "totalMarginPerLot": 4265625.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586758": {
+    "exchange": "MCX",
+    "spanMargin": 3884375.0,
+    "exposureMargin": 255859.38,
+    "totalMarginPerLot": 4140234.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586757": {
+    "exchange": "MCX",
+    "spanMargin": 3771875.0,
+    "exposureMargin": 255507.81,
+    "totalMarginPerLot": 4027382.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586756": {
+    "exchange": "MCX",
+    "spanMargin": 3668750.0,
+    "exposureMargin": 255234.38,
+    "totalMarginPerLot": 3923984.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586755": {
+    "exchange": "MCX",
+    "spanMargin": 3515625.0,
+    "exposureMargin": 255000.0,
+    "totalMarginPerLot": 3770625.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586795": {
+    "exchange": "MCX",
+    "spanMargin": 3421875.0,
+    "exposureMargin": 254882.81,
+    "totalMarginPerLot": 3676757.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586796": {
+    "exchange": "MCX",
+    "spanMargin": 3275000.0,
+    "exposureMargin": 254726.56,
+    "totalMarginPerLot": 3529726.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586797": {
+    "exchange": "MCX",
+    "spanMargin": 3193750.0,
+    "exposureMargin": 254609.38,
+    "totalMarginPerLot": 3448359.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586583": {
+    "exchange": "MCX",
+    "spanMargin": 3112500.0,
+    "exposureMargin": 254570.31,
+    "totalMarginPerLot": 3367070.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586798": {
+    "exchange": "MCX",
+    "spanMargin": 2978125.0,
+    "exposureMargin": 254531.25,
+    "totalMarginPerLot": 3232656.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586799": {
+    "exchange": "MCX",
+    "spanMargin": 2909375.0,
+    "exposureMargin": 254531.25,
+    "totalMarginPerLot": 3163906.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586800": {
+    "exchange": "MCX",
+    "spanMargin": 2775000.0,
+    "exposureMargin": 254492.19,
+    "totalMarginPerLot": 3029492.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586801": {
+    "exchange": "MCX",
+    "spanMargin": 2706250.0,
+    "exposureMargin": 254492.19,
+    "totalMarginPerLot": 2960742.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586802": {
+    "exchange": "MCX",
+    "spanMargin": 2578125.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2832578.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586803": {
+    "exchange": "MCX",
+    "spanMargin": 2515625.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2770078.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586804": {
+    "exchange": "MCX",
+    "spanMargin": 2387500.0,
+    "exposureMargin": 254414.06,
+    "totalMarginPerLot": 2641914.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586805": {
+    "exchange": "MCX",
+    "spanMargin": 2325000.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2579453.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586806": {
+    "exchange": "MCX",
+    "spanMargin": 2200000.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2454453.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586807": {
+    "exchange": "MCX",
+    "spanMargin": 2134375.0,
+    "exposureMargin": 254453.12,
+    "totalMarginPerLot": 2388828.12,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586808": {
+    "exchange": "MCX",
+    "spanMargin": 2009375.0,
+    "exposureMargin": 254492.19,
+    "totalMarginPerLot": 2263867.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586809": {
+    "exchange": "MCX",
+    "spanMargin": 1946875.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2201328.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586811": {
+    "exchange": "MCX",
+    "spanMargin": 2256250.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2510703.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586813": {
+    "exchange": "MCX",
+    "spanMargin": 2693750.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2948203.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586815": {
+    "exchange": "MCX",
+    "spanMargin": 2693750.0,
+    "exposureMargin": 254414.06,
+    "totalMarginPerLot": 2948164.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586819": {
+    "exchange": "MCX",
+    "spanMargin": 2690625.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2945078.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586829": {
+    "exchange": "MCX",
+    "spanMargin": 2690625.0,
+    "exposureMargin": 254414.06,
+    "totalMarginPerLot": 2945039.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586848": {
+    "exchange": "MCX",
+    "spanMargin": 2821875.0,
+    "exposureMargin": 255859.38,
+    "totalMarginPerLot": 3077734.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586849": {
+    "exchange": "MCX",
+    "spanMargin": 2778125.0,
+    "exposureMargin": 255312.5,
+    "totalMarginPerLot": 3033437.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586850": {
+    "exchange": "MCX",
+    "spanMargin": 2746875.0,
+    "exposureMargin": 255039.06,
+    "totalMarginPerLot": 3001914.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586851": {
+    "exchange": "MCX",
+    "spanMargin": 2728125.0,
+    "exposureMargin": 254804.69,
+    "totalMarginPerLot": 2982929.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586852": {
+    "exchange": "MCX",
+    "spanMargin": 2715625.0,
+    "exposureMargin": 254648.44,
+    "totalMarginPerLot": 2970273.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586853": {
+    "exchange": "MCX",
+    "spanMargin": 2709375.0,
+    "exposureMargin": 254570.31,
+    "totalMarginPerLot": 2963945.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586854": {
+    "exchange": "MCX",
+    "spanMargin": 2703125.0,
+    "exposureMargin": 254531.25,
+    "totalMarginPerLot": 2957656.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586855": {
+    "exchange": "MCX",
+    "spanMargin": 2700000.0,
+    "exposureMargin": 254492.19,
+    "totalMarginPerLot": 2954492.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586857": {
+    "exchange": "MCX",
+    "spanMargin": 2693750.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2948203.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586858": {
+    "exchange": "MCX",
+    "spanMargin": 2693750.0,
+    "exposureMargin": 254414.06,
+    "totalMarginPerLot": 2948164.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586859": {
+    "exchange": "MCX",
+    "spanMargin": 2693750.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2948203.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586861": {
+    "exchange": "MCX",
+    "spanMargin": 2690625.0,
+    "exposureMargin": 254453.13,
+    "totalMarginPerLot": 2945078.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586863": {
+    "exchange": "MCX",
+    "spanMargin": 2690625.0,
+    "exposureMargin": 254414.06,
+    "totalMarginPerLot": 2945039.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586869": {
+    "exchange": "MCX",
+    "spanMargin": 2690625.0,
+    "exposureMargin": 254414.06,
+    "totalMarginPerLot": 2945039.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590358": {
+    "exchange": "MCX",
+    "spanMargin": 4062500.0,
+    "exposureMargin": 240351.56,
+    "totalMarginPerLot": 4302851.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590362": {
+    "exchange": "MCX",
+    "spanMargin": 3753125.0,
+    "exposureMargin": 236992.19,
+    "totalMarginPerLot": 3990117.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590364": {
+    "exchange": "MCX",
+    "spanMargin": 3631250.0,
+    "exposureMargin": 235429.69,
+    "totalMarginPerLot": 3866679.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590366": {
+    "exchange": "MCX",
+    "spanMargin": 3512500.0,
+    "exposureMargin": 234375.0,
+    "totalMarginPerLot": 3746875.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590368": {
+    "exchange": "MCX",
+    "spanMargin": 3418750.0,
+    "exposureMargin": 233398.44,
+    "totalMarginPerLot": 3652148.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590372": {
+    "exchange": "MCX",
+    "spanMargin": 3262500.0,
+    "exposureMargin": 231601.56,
+    "totalMarginPerLot": 3494101.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590374": {
+    "exchange": "MCX",
+    "spanMargin": 3190625.0,
+    "exposureMargin": 230781.25,
+    "totalMarginPerLot": 3421406.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590376": {
+    "exchange": "MCX",
+    "spanMargin": 3143750.0,
+    "exposureMargin": 230390.63,
+    "totalMarginPerLot": 3374140.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590386": {
+    "exchange": "MCX",
+    "spanMargin": 2940625.0,
+    "exposureMargin": 228398.44,
+    "totalMarginPerLot": 3169023.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590405": {
+    "exchange": "MCX",
+    "spanMargin": 3643750.0,
+    "exposureMargin": 237343.75,
+    "totalMarginPerLot": 3881093.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590407": {
+    "exchange": "MCX",
+    "spanMargin": 3356250.0,
+    "exposureMargin": 233789.06,
+    "totalMarginPerLot": 3590039.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590409": {
+    "exchange": "MCX",
+    "spanMargin": 3128125.0,
+    "exposureMargin": 231093.75,
+    "totalMarginPerLot": 3359218.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586592": {
+    "exchange": "MCX",
+    "spanMargin": 99355996.99,
+    "exposureMargin": 6417968.75,
+    "totalMarginPerLot": 105773965.74,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586591": {
+    "exchange": "MCX",
+    "spanMargin": 99986829.62,
+    "exposureMargin": 6406250.0,
+    "totalMarginPerLot": 106393079.62,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586590": {
+    "exchange": "MCX",
+    "spanMargin": 96860604.18,
+    "exposureMargin": 6393554.69,
+    "totalMarginPerLot": 103254158.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586589": {
+    "exchange": "MCX",
+    "spanMargin": 93914001.32,
+    "exposureMargin": 6386718.75,
+    "totalMarginPerLot": 100300720.07,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586588": {
+    "exchange": "MCX",
+    "spanMargin": 91356153.61,
+    "exposureMargin": 6379882.81,
+    "totalMarginPerLot": 97736036.42,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586587": {
+    "exchange": "MCX",
+    "spanMargin": 87455681.57,
+    "exposureMargin": 6375000.0,
+    "totalMarginPerLot": 93830681.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586627": {
+    "exchange": "MCX",
+    "spanMargin": 85153428.95,
+    "exposureMargin": 6372070.31,
+    "totalMarginPerLot": 91525499.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586628": {
+    "exchange": "MCX",
+    "spanMargin": 82944670.9,
+    "exposureMargin": 6367187.5,
+    "totalMarginPerLot": 89311858.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586629": {
+    "exchange": "MCX",
+    "spanMargin": 79325167.8,
+    "exposureMargin": 6366210.94,
+    "totalMarginPerLot": 85691378.74,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586581": {
+    "exchange": "MCX",
+    "spanMargin": 77333037.96,
+    "exposureMargin": 6363281.25,
+    "totalMarginPerLot": 83696319.21,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586630": {
+    "exchange": "MCX",
+    "spanMargin": 73803596.86,
+    "exposureMargin": 6364257.81,
+    "totalMarginPerLot": 80167854.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586631": {
+    "exchange": "MCX",
+    "spanMargin": 72734375.0,
+    "exposureMargin": 6362304.69,
+    "totalMarginPerLot": 79096679.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586632": {
+    "exchange": "MCX",
+    "spanMargin": 69296875.0,
+    "exposureMargin": 6360351.56,
+    "totalMarginPerLot": 75657226.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586633": {
+    "exchange": "MCX",
+    "spanMargin": 67734375.0,
+    "exposureMargin": 6360351.56,
+    "totalMarginPerLot": 74094726.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586634": {
+    "exchange": "MCX",
+    "spanMargin": 64531250.0,
+    "exposureMargin": 6360351.56,
+    "totalMarginPerLot": 70891601.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586635": {
+    "exchange": "MCX",
+    "spanMargin": 64296875.0,
+    "exposureMargin": 6360351.56,
+    "totalMarginPerLot": 70657226.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586636": {
+    "exchange": "MCX",
+    "spanMargin": 67546875.0,
+    "exposureMargin": 6360351.56,
+    "totalMarginPerLot": 73907226.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586637": {
+    "exchange": "MCX",
+    "spanMargin": 67468750.0,
+    "exposureMargin": 6359375.0,
+    "totalMarginPerLot": 73828125.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586638": {
+    "exchange": "MCX",
+    "spanMargin": 67468750.0,
+    "exposureMargin": 6359375.0,
+    "totalMarginPerLot": 73828125.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586639": {
+    "exchange": "MCX",
+    "spanMargin": 67468750.0,
+    "exposureMargin": 6359375.0,
+    "totalMarginPerLot": 73828125.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586641": {
+    "exchange": "MCX",
+    "spanMargin": 67390625.0,
+    "exposureMargin": 6359375.0,
+    "totalMarginPerLot": 73750000.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586643": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73670898.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586644": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73670898.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586645": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73670898.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586646": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73670898.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586647": {
+    "exchange": "MCX",
+    "spanMargin": 67234375.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73592773.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586649": {
+    "exchange": "MCX",
+    "spanMargin": 67234375.0,
+    "exposureMargin": 6359375.0,
+    "totalMarginPerLot": 73593750.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586651": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73670898.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586654": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73670898.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586659": {
+    "exchange": "MCX",
+    "spanMargin": 67234375.0,
+    "exposureMargin": 6358398.44,
+    "totalMarginPerLot": 73592773.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586661": {
+    "exchange": "MCX",
+    "spanMargin": 67312500.0,
+    "exposureMargin": 6359375.0,
+    "totalMarginPerLot": 73671875.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586680": {
+    "exchange": "MCX",
+    "spanMargin": 95546875.0,
+    "exposureMargin": 6397460.94,
+    "totalMarginPerLot": 101944335.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586681": {
+    "exchange": "MCX",
+    "spanMargin": 91328125.0,
+    "exposureMargin": 6384765.63,
+    "totalMarginPerLot": 97712890.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586682": {
+    "exchange": "MCX",
+    "spanMargin": 88984375.0,
+    "exposureMargin": 6377929.69,
+    "totalMarginPerLot": 95362304.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586683": {
+    "exchange": "MCX",
+    "spanMargin": 85390625.0,
+    "exposureMargin": 6373046.88,
+    "totalMarginPerLot": 91763671.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586684": {
+    "exchange": "MCX",
+    "spanMargin": 83515625.0,
+    "exposureMargin": 6370117.19,
+    "totalMarginPerLot": 89885742.19,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586685": {
+    "exchange": "MCX",
+    "spanMargin": 81796875.0,
+    "exposureMargin": 6368164.06,
+    "totalMarginPerLot": 88165039.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586686": {
+    "exchange": "MCX",
+    "spanMargin": 78593750.0,
+    "exposureMargin": 6365234.38,
+    "totalMarginPerLot": 84958984.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586687": {
+    "exchange": "MCX",
+    "spanMargin": 76796875.0,
+    "exposureMargin": 6363281.25,
+    "totalMarginPerLot": 83160156.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586688": {
+    "exchange": "MCX",
+    "spanMargin": 73671875.0,
+    "exposureMargin": 6362304.69,
+    "totalMarginPerLot": 80034179.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586689": {
+    "exchange": "MCX",
+    "spanMargin": 72109375.0,
+    "exposureMargin": 6363281.25,
+    "totalMarginPerLot": 78472656.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586690": {
+    "exchange": "MCX",
+    "spanMargin": 68906250.0,
+    "exposureMargin": 6363281.25,
+    "totalMarginPerLot": 75269531.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586692": {
+    "exchange": "MCX",
+    "spanMargin": 64140625.0,
+    "exposureMargin": 6362304.69,
+    "totalMarginPerLot": 70502929.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586693": {
+    "exchange": "MCX",
+    "spanMargin": 62656250.0,
+    "exposureMargin": 6363281.25,
+    "totalMarginPerLot": 69019531.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586695": {
+    "exchange": "MCX",
+    "spanMargin": 57968750.0,
+    "exposureMargin": 6362304.69,
+    "totalMarginPerLot": 64331054.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|586701": {
+    "exchange": "MCX",
+    "spanMargin": 43828125.0,
+    "exposureMargin": 6362304.69,
+    "totalMarginPerLot": 50190429.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590192": {
+    "exchange": "MCX",
+    "spanMargin": 43732600.2,
+    "exposureMargin": 6007812.5,
+    "totalMarginPerLot": 49740412.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590196": {
+    "exchange": "MCX",
+    "spanMargin": 44329899.8,
+    "exposureMargin": 5917968.75,
+    "totalMarginPerLot": 50247868.55,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590198": {
+    "exchange": "MCX",
+    "spanMargin": 90515625.0,
+    "exposureMargin": 5881835.94,
+    "totalMarginPerLot": 96397460.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590200": {
+    "exchange": "MCX",
+    "spanMargin": 87859375.0,
+    "exposureMargin": 5857421.88,
+    "totalMarginPerLot": 93716796.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590202": {
+    "exchange": "MCX",
+    "spanMargin": 85671875.0,
+    "exposureMargin": 5828125.0,
+    "totalMarginPerLot": 91500000.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590204": {
+    "exchange": "MCX",
+    "spanMargin": 83484375.0,
+    "exposureMargin": 5806640.63,
+    "totalMarginPerLot": 89291015.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590206": {
+    "exchange": "MCX",
+    "spanMargin": 81453125.0,
+    "exposureMargin": 5786132.81,
+    "totalMarginPerLot": 87239257.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590208": {
+    "exchange": "MCX",
+    "spanMargin": 79812500.0,
+    "exposureMargin": 5768554.69,
+    "totalMarginPerLot": 85581054.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590210": {
+    "exchange": "MCX",
+    "spanMargin": 78484375.0,
+    "exposureMargin": 5754882.81,
+    "totalMarginPerLot": 84239257.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590220": {
+    "exchange": "MCX",
+    "spanMargin": 73562500.0,
+    "exposureMargin": 5705078.13,
+    "totalMarginPerLot": 79267578.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590230": {
+    "exchange": "MCX",
+    "spanMargin": 71531250.0,
+    "exposureMargin": 5681640.63,
+    "totalMarginPerLot": 77212890.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590239": {
+    "exchange": "MCX",
+    "spanMargin": 91296875.0,
+    "exposureMargin": 5940429.69,
+    "totalMarginPerLot": 97237304.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590240": {
+    "exchange": "MCX",
+    "spanMargin": 87078125.0,
+    "exposureMargin": 5896484.37,
+    "totalMarginPerLot": 92974609.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590241": {
+    "exchange": "MCX",
+    "spanMargin": 84031250.0,
+    "exposureMargin": 5845703.13,
+    "totalMarginPerLot": 89876953.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590243": {
+    "exchange": "MCX",
+    "spanMargin": 78093750.0,
+    "exposureMargin": 5775390.63,
+    "totalMarginPerLot": 83869140.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590245": {
+    "exchange": "MCX",
+    "spanMargin": 73640625.0,
+    "exposureMargin": 5723632.81,
+    "totalMarginPerLot": 79364257.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590246": {
+    "exchange": "MCX",
+    "spanMargin": 72312500.0,
+    "exposureMargin": 5704101.56,
+    "totalMarginPerLot": 78016601.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|590490": {
+    "exchange": "MCX",
+    "spanMargin": 20537550.0,
+    "exposureMargin": 1715878.13,
+    "totalMarginPerLot": 22253428.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589848": {
+    "exchange": "MCX",
+    "spanMargin": 18831150.0,
+    "exposureMargin": 1710360.0,
+    "totalMarginPerLot": 20541510.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589390": {
+    "exchange": "MCX",
+    "spanMargin": 17329500.0,
+    "exposureMargin": 1708143.75,
+    "totalMarginPerLot": 19037643.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587733": {
+    "exchange": "MCX",
+    "spanMargin": 15928200.0,
+    "exposureMargin": 1707766.88,
+    "totalMarginPerLot": 17635966.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587728": {
+    "exchange": "MCX",
+    "spanMargin": 14568300.0,
+    "exposureMargin": 1707609.38,
+    "totalMarginPerLot": 16275909.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|580261": {
+    "exchange": "MCX",
+    "spanMargin": 13207950.0,
+    "exposureMargin": 1707480.0,
+    "totalMarginPerLot": 14915430.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|577494": {
+    "exchange": "MCX",
+    "spanMargin": 11850300.0,
+    "exposureMargin": 1707345.0,
+    "totalMarginPerLot": 13557645.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|577489": {
+    "exchange": "MCX",
+    "spanMargin": 14867262.0,
+    "exposureMargin": 1707294.38,
+    "totalMarginPerLot": 16574556.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|577484": {
+    "exchange": "MCX",
+    "spanMargin": 15710364.0,
+    "exposureMargin": 1707316.88,
+    "totalMarginPerLot": 17417680.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|567818": {
+    "exchange": "MCX",
+    "spanMargin": 15702714.0,
+    "exposureMargin": 1707260.63,
+    "totalMarginPerLot": 17409974.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|566598": {
+    "exchange": "MCX",
+    "spanMargin": 15696864.0,
+    "exposureMargin": 1707238.13,
+    "totalMarginPerLot": 17404102.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592195": {
+    "exchange": "MCX",
+    "spanMargin": 17016714.0,
+    "exposureMargin": 1718291.25,
+    "totalMarginPerLot": 18735005.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592196": {
+    "exchange": "MCX",
+    "spanMargin": 16923114.0,
+    "exposureMargin": 1724130.0,
+    "totalMarginPerLot": 18647244.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592197": {
+    "exchange": "MCX",
+    "spanMargin": 16726914.0,
+    "exposureMargin": 1734975.0,
+    "totalMarginPerLot": 18461889.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592497": {
+    "exchange": "MCX",
+    "spanMargin": 16406964.0,
+    "exposureMargin": 1712857.5,
+    "totalMarginPerLot": 18119821.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592498": {
+    "exchange": "MCX",
+    "spanMargin": 16408314.0,
+    "exposureMargin": 1715692.5,
+    "totalMarginPerLot": 18124006.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|592502": {
+    "exchange": "MCX",
+    "spanMargin": 16024914.0,
+    "exposureMargin": 1709735.63,
+    "totalMarginPerLot": 17734649.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593273": {
+    "exchange": "MCX",
+    "spanMargin": 15828714.0,
+    "exposureMargin": 1718977.5,
+    "totalMarginPerLot": 17547691.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593276": {
+    "exchange": "MCX",
+    "spanMargin": 15844464.0,
+    "exposureMargin": 1708312.5,
+    "totalMarginPerLot": 17552776.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|593281": {
+    "exchange": "MCX",
+    "spanMargin": 15757164.0,
+    "exposureMargin": 1707896.25,
+    "totalMarginPerLot": 17465060.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|595050": {
+    "exchange": "MCX",
+    "spanMargin": 15737364.0,
+    "exposureMargin": 1707688.13,
+    "totalMarginPerLot": 17445052.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|595668": {
+    "exchange": "MCX",
+    "spanMargin": 15719364.0,
+    "exposureMargin": 1707480.0,
+    "totalMarginPerLot": 17426844.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|595994": {
+    "exchange": "MCX",
+    "spanMargin": 15711264.0,
+    "exposureMargin": 1707384.38,
+    "totalMarginPerLot": 17418648.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589561": {
+    "exchange": "MCX",
+    "spanMargin": 488575.0,
+    "exposureMargin": 47933.13,
+    "totalMarginPerLot": 536508.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589560": {
+    "exchange": "MCX",
+    "spanMargin": 480237.5,
+    "exposureMargin": 47922.19,
+    "totalMarginPerLot": 528159.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589559": {
+    "exchange": "MCX",
+    "spanMargin": 472337.5,
+    "exposureMargin": 47917.81,
+    "totalMarginPerLot": 520255.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589558": {
+    "exchange": "MCX",
+    "spanMargin": 464550.0,
+    "exposureMargin": 47913.44,
+    "totalMarginPerLot": 512463.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|589557": {
+    "exchange": "MCX",
+    "spanMargin": 456762.5,
+    "exposureMargin": 47911.09,
+    "totalMarginPerLot": 504673.59,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587914": {
+    "exchange": "MCX",
+    "spanMargin": 395475.0,
+    "exposureMargin": 47898.91,
+    "totalMarginPerLot": 443373.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587913": {
+    "exchange": "MCX",
+    "spanMargin": 387800.0,
+    "exposureMargin": 47897.5,
+    "totalMarginPerLot": 435697.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587911": {
+    "exchange": "MCX",
+    "spanMargin": 372675.0,
+    "exposureMargin": 47901.72,
+    "totalMarginPerLot": 420576.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587910": {
+    "exchange": "MCX",
+    "spanMargin": 411611.0,
+    "exposureMargin": 47895.94,
+    "totalMarginPerLot": 459506.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|587909": {
+    "exchange": "MCX",
+    "spanMargin": 440969.0,
+    "exposureMargin": 47895.47,
+    "totalMarginPerLot": 488864.47,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|580308": {
+    "exchange": "MCX",
+    "spanMargin": 440694.0,
+    "exposureMargin": 47892.81,
+    "totalMarginPerLot": 488586.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|580202": {
+    "exchange": "MCX",
+    "spanMargin": 440519.0,
+    "exposureMargin": 47891.56,
+    "totalMarginPerLot": 488410.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|577825": {
+    "exchange": "MCX",
+    "spanMargin": 440394.0,
+    "exposureMargin": 47890.0,
+    "totalMarginPerLot": 488284.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|577820": {
+    "exchange": "MCX",
+    "spanMargin": 440306.5,
+    "exposureMargin": 47890.0,
+    "totalMarginPerLot": 488196.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|577815": {
+    "exchange": "MCX",
+    "spanMargin": 440244.0,
+    "exposureMargin": 47889.84,
+    "totalMarginPerLot": 488133.84,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|568047": {
+    "exchange": "MCX",
+    "spanMargin": 440181.5,
+    "exposureMargin": 47889.22,
+    "totalMarginPerLot": 488070.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|567895": {
+    "exchange": "MCX",
+    "spanMargin": 440169.0,
+    "exposureMargin": 47889.53,
+    "totalMarginPerLot": 488058.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|566799": {
+    "exchange": "MCX",
+    "spanMargin": 440094.0,
+    "exposureMargin": 47889.06,
+    "totalMarginPerLot": 487983.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|566789": {
+    "exchange": "MCX",
+    "spanMargin": 440044.0,
+    "exposureMargin": 47888.44,
+    "totalMarginPerLot": 487932.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "MCX_FO|565741": {
+    "exchange": "MCX",
+    "spanMargin": 440006.5,
+    "exposureMargin": 47887.97,
+    "totalMarginPerLot": 487894.47,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60046": {
+    "exchange": "NSE",
+    "spanMargin": 90460.2,
+    "exposureMargin": 37984.44,
+    "totalMarginPerLot": 128444.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60048": {
+    "exchange": "NSE",
+    "spanMargin": 89406.0,
+    "exposureMargin": 37984.02,
+    "totalMarginPerLot": 127390.02,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60054": {
+    "exchange": "NSE",
+    "spanMargin": 85191.3,
+    "exposureMargin": 37982.85,
+    "totalMarginPerLot": 123174.15,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60062": {
+    "exchange": "NSE",
+    "spanMargin": 84122.1,
+    "exposureMargin": 37982.46,
+    "totalMarginPerLot": 122104.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60068": {
+    "exchange": "NSE",
+    "spanMargin": 83103.3,
+    "exposureMargin": 37982.07,
+    "totalMarginPerLot": 121085.37,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60070": {
+    "exchange": "NSE",
+    "spanMargin": 82039.2,
+    "exposureMargin": 37981.8,
+    "totalMarginPerLot": 120021.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60074": {
+    "exchange": "NSE",
+    "spanMargin": 81009.9,
+    "exposureMargin": 37981.86,
+    "totalMarginPerLot": 118991.76,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60076": {
+    "exchange": "NSE",
+    "spanMargin": 79920.6,
+    "exposureMargin": 37981.38,
+    "totalMarginPerLot": 117901.98,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60078": {
+    "exchange": "NSE",
+    "spanMargin": 78911.7,
+    "exposureMargin": 37981.68,
+    "totalMarginPerLot": 116893.38,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60080": {
+    "exchange": "NSE",
+    "spanMargin": 77838.9,
+    "exposureMargin": 37980.96,
+    "totalMarginPerLot": 115819.86,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60082": {
+    "exchange": "NSE",
+    "spanMargin": 76813.5,
+    "exposureMargin": 37981.14,
+    "totalMarginPerLot": 114794.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60084": {
+    "exchange": "NSE",
+    "spanMargin": 75758.1,
+    "exposureMargin": 37980.75,
+    "totalMarginPerLot": 113738.85,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60086": {
+    "exchange": "NSE",
+    "spanMargin": 74690.4,
+    "exposureMargin": 37980.66,
+    "totalMarginPerLot": 112671.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60088": {
+    "exchange": "NSE",
+    "spanMargin": 73643.7,
+    "exposureMargin": 37980.54,
+    "totalMarginPerLot": 111624.24,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53254": {
+    "exchange": "NSE",
+    "spanMargin": 72577.8,
+    "exposureMargin": 37979.91,
+    "totalMarginPerLot": 110557.71,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60090": {
+    "exchange": "NSE",
+    "spanMargin": 71543.7,
+    "exposureMargin": 37973.37,
+    "totalMarginPerLot": 109517.07,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60092": {
+    "exchange": "NSE",
+    "spanMargin": 70492.2,
+    "exposureMargin": 37972.86,
+    "totalMarginPerLot": 108465.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60098": {
+    "exchange": "NSE",
+    "spanMargin": 69453.3,
+    "exposureMargin": 37972.74,
+    "totalMarginPerLot": 107426.04,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|35000": {
+    "exchange": "NSE",
+    "spanMargin": 68403.3,
+    "exposureMargin": 37973.01,
+    "totalMarginPerLot": 106376.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60100": {
+    "exchange": "NSE",
+    "spanMargin": 67350.9,
+    "exposureMargin": 37973.04,
+    "totalMarginPerLot": 105323.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|35002": {
+    "exchange": "NSE",
+    "spanMargin": 66287.7,
+    "exposureMargin": 37973.67,
+    "totalMarginPerLot": 104261.37,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|38839": {
+    "exchange": "NSE",
+    "spanMargin": 65250.9,
+    "exposureMargin": 37972.68,
+    "totalMarginPerLot": 103223.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|39559": {
+    "exchange": "NSE",
+    "spanMargin": 64174.8,
+    "exposureMargin": 37972.38,
+    "totalMarginPerLot": 102147.18,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|39561": {
+    "exchange": "NSE",
+    "spanMargin": 63137.7,
+    "exposureMargin": 37973.04,
+    "totalMarginPerLot": 101110.74,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60105": {
+    "exchange": "NSE",
+    "spanMargin": 62098.8,
+    "exposureMargin": 37972.77,
+    "totalMarginPerLot": 100071.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|39563": {
+    "exchange": "NSE",
+    "spanMargin": 61037.4,
+    "exposureMargin": 37972.77,
+    "totalMarginPerLot": 99010.17,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43907": {
+    "exchange": "NSE",
+    "spanMargin": 60018.3,
+    "exposureMargin": 37972.53,
+    "totalMarginPerLot": 97990.83,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43909": {
+    "exchange": "NSE",
+    "spanMargin": 58951.2,
+    "exposureMargin": 37972.59,
+    "totalMarginPerLot": 96923.79,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44702": {
+    "exchange": "NSE",
+    "spanMargin": 57894.9,
+    "exposureMargin": 56957.76,
+    "totalMarginPerLot": 114852.66,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53256": {
+    "exchange": "NSE",
+    "spanMargin": 56870.7,
+    "exposureMargin": 56958.93,
+    "totalMarginPerLot": 113829.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60107": {
+    "exchange": "NSE",
+    "spanMargin": 51651.3,
+    "exposureMargin": 56958.66,
+    "totalMarginPerLot": 108609.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60112": {
+    "exchange": "NSE",
+    "spanMargin": 46444.5,
+    "exposureMargin": 56957.9,
+    "totalMarginPerLot": 103402.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53258": {
+    "exchange": "NSE",
+    "spanMargin": 41311.2,
+    "exposureMargin": 56957.27,
+    "totalMarginPerLot": 98268.46,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60114": {
+    "exchange": "NSE",
+    "spanMargin": 36290.7,
+    "exposureMargin": 56956.99,
+    "totalMarginPerLot": 93247.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59866": {
+    "exchange": "NSE",
+    "spanMargin": 464.1,
+    "exposureMargin": 37986.45,
+    "totalMarginPerLot": 38450.55,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53241": {
+    "exchange": "NSE",
+    "spanMargin": 83314.2,
+    "exposureMargin": 37985.4,
+    "totalMarginPerLot": 121299.6,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59855": {
+    "exchange": "NSE",
+    "spanMargin": 82221.9,
+    "exposureMargin": 37984.17,
+    "totalMarginPerLot": 120206.07,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59853": {
+    "exchange": "NSE",
+    "spanMargin": 81169.2,
+    "exposureMargin": 37983.12,
+    "totalMarginPerLot": 119152.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59851": {
+    "exchange": "NSE",
+    "spanMargin": 80116.8,
+    "exposureMargin": 37982.52,
+    "totalMarginPerLot": 118099.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59849": {
+    "exchange": "NSE",
+    "spanMargin": 79082.1,
+    "exposureMargin": 37981.62,
+    "totalMarginPerLot": 117063.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59847": {
+    "exchange": "NSE",
+    "spanMargin": 77985.3,
+    "exposureMargin": 37979.88,
+    "totalMarginPerLot": 115965.18,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59845": {
+    "exchange": "NSE",
+    "spanMargin": 76939.2,
+    "exposureMargin": 37979.76,
+    "totalMarginPerLot": 114918.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59843": {
+    "exchange": "NSE",
+    "spanMargin": 75876.9,
+    "exposureMargin": 37978.77,
+    "totalMarginPerLot": 113855.67,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59839": {
+    "exchange": "NSE",
+    "spanMargin": 74805.6,
+    "exposureMargin": 37978.29,
+    "totalMarginPerLot": 112783.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59837": {
+    "exchange": "NSE",
+    "spanMargin": 73772.1,
+    "exposureMargin": 37978.32,
+    "totalMarginPerLot": 111750.42,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59835": {
+    "exchange": "NSE",
+    "spanMargin": 72679.2,
+    "exposureMargin": 37976.91,
+    "totalMarginPerLot": 110656.11,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59833": {
+    "exchange": "NSE",
+    "spanMargin": 71640.6,
+    "exposureMargin": 37976.61,
+    "totalMarginPerLot": 109617.21,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59831": {
+    "exchange": "NSE",
+    "spanMargin": 70580.4,
+    "exposureMargin": 37976.37,
+    "totalMarginPerLot": 108556.77,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59829": {
+    "exchange": "NSE",
+    "spanMargin": 69540.6,
+    "exposureMargin": 37976.16,
+    "totalMarginPerLot": 107516.76,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59827": {
+    "exchange": "NSE",
+    "spanMargin": 68462.7,
+    "exposureMargin": 37975.62,
+    "totalMarginPerLot": 106438.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53236": {
+    "exchange": "NSE",
+    "spanMargin": 67406.7,
+    "exposureMargin": 37975.59,
+    "totalMarginPerLot": 105382.29,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59825": {
+    "exchange": "NSE",
+    "spanMargin": 66368.4,
+    "exposureMargin": 37975.59,
+    "totalMarginPerLot": 104343.99,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59823": {
+    "exchange": "NSE",
+    "spanMargin": 65302.5,
+    "exposureMargin": 37975.23,
+    "totalMarginPerLot": 103277.73,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59821": {
+    "exchange": "NSE",
+    "spanMargin": 64240.8,
+    "exposureMargin": 37974.99,
+    "totalMarginPerLot": 102215.79,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59819": {
+    "exchange": "NSE",
+    "spanMargin": 63196.8,
+    "exposureMargin": 37974.93,
+    "totalMarginPerLot": 101171.73,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59817": {
+    "exchange": "NSE",
+    "spanMargin": 62122.8,
+    "exposureMargin": 37985.37,
+    "totalMarginPerLot": 100108.17,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59809": {
+    "exchange": "NSE",
+    "spanMargin": 58974.3,
+    "exposureMargin": 37984.74,
+    "totalMarginPerLot": 96959.04,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59783": {
+    "exchange": "NSE",
+    "spanMargin": 56842.8,
+    "exposureMargin": 56976.75,
+    "totalMarginPerLot": 113819.55,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59703": {
+    "exchange": "NSE",
+    "spanMargin": 52642.8,
+    "exposureMargin": 56977.11,
+    "totalMarginPerLot": 109619.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53229": {
+    "exchange": "NSE",
+    "spanMargin": 51607.2,
+    "exposureMargin": 56976.71,
+    "totalMarginPerLot": 108583.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59701": {
+    "exchange": "NSE",
+    "spanMargin": 50624.1,
+    "exposureMargin": 56976.39,
+    "totalMarginPerLot": 107600.49,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59691": {
+    "exchange": "NSE",
+    "spanMargin": 49509.3,
+    "exposureMargin": 56976.21,
+    "totalMarginPerLot": 106485.51,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59643": {
+    "exchange": "NSE",
+    "spanMargin": 48477.3,
+    "exposureMargin": 56975.13,
+    "totalMarginPerLot": 105452.43,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59637": {
+    "exchange": "NSE",
+    "spanMargin": 47217.6,
+    "exposureMargin": 56975.49,
+    "totalMarginPerLot": 104193.09,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59635": {
+    "exchange": "NSE",
+    "spanMargin": 46365.9,
+    "exposureMargin": 56976.12,
+    "totalMarginPerLot": 103342.02,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59633": {
+    "exchange": "NSE",
+    "spanMargin": 45282.3,
+    "exposureMargin": 56975.72,
+    "totalMarginPerLot": 102258.02,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59625": {
+    "exchange": "NSE",
+    "spanMargin": 44236.8,
+    "exposureMargin": 56976.25,
+    "totalMarginPerLot": 101213.05,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59623": {
+    "exchange": "NSE",
+    "spanMargin": 43196.4,
+    "exposureMargin": 56975.49,
+    "totalMarginPerLot": 100171.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59610": {
+    "exchange": "NSE",
+    "spanMargin": 41124.9,
+    "exposureMargin": 56975.98,
+    "totalMarginPerLot": 98100.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59608": {
+    "exchange": "NSE",
+    "spanMargin": 40073.4,
+    "exposureMargin": 56975.54,
+    "totalMarginPerLot": 97048.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59606": {
+    "exchange": "NSE",
+    "spanMargin": 39012.6,
+    "exposureMargin": 56975.63,
+    "totalMarginPerLot": 95988.22,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53227": {
+    "exchange": "NSE",
+    "spanMargin": 35917.5,
+    "exposureMargin": 56975.94,
+    "totalMarginPerLot": 92893.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59563": {
+    "exchange": "NSE",
+    "spanMargin": 34713.6,
+    "exposureMargin": 56975.49,
+    "totalMarginPerLot": 91689.09,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59561": {
+    "exchange": "NSE",
+    "spanMargin": 33681.6,
+    "exposureMargin": 56975.49,
+    "totalMarginPerLot": 90657.09,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59558": {
+    "exchange": "NSE",
+    "spanMargin": 32795.1,
+    "exposureMargin": 56975.4,
+    "totalMarginPerLot": 89770.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59556": {
+    "exchange": "NSE",
+    "spanMargin": 31776.9,
+    "exposureMargin": 56959.24,
+    "totalMarginPerLot": 88736.14,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59554": {
+    "exchange": "NSE",
+    "spanMargin": 30757.8,
+    "exposureMargin": 56959.24,
+    "totalMarginPerLot": 87717.04,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59550": {
+    "exchange": "NSE",
+    "spanMargin": 28723.5,
+    "exposureMargin": 56959.24,
+    "totalMarginPerLot": 85682.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59548": {
+    "exchange": "NSE",
+    "spanMargin": 27565.8,
+    "exposureMargin": 56961.95,
+    "totalMarginPerLot": 84527.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59546": {
+    "exchange": "NSE",
+    "spanMargin": 26564.1,
+    "exposureMargin": 56959.15,
+    "totalMarginPerLot": 83523.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59544": {
+    "exchange": "NSE",
+    "spanMargin": 25716.0,
+    "exposureMargin": 56958.57,
+    "totalMarginPerLot": 82674.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53225": {
+    "exchange": "NSE",
+    "spanMargin": 20859.3,
+    "exposureMargin": 56958.71,
+    "totalMarginPerLot": 77818.01,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59534": {
+    "exchange": "NSE",
+    "spanMargin": 19785.9,
+    "exposureMargin": 56959.24,
+    "totalMarginPerLot": 76745.14,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59532": {
+    "exchange": "NSE",
+    "spanMargin": 18862.2,
+    "exposureMargin": 56958.79,
+    "totalMarginPerLot": 75821.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59530": {
+    "exchange": "NSE",
+    "spanMargin": 18075.6,
+    "exposureMargin": 56957.49,
+    "totalMarginPerLot": 75033.09,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59528": {
+    "exchange": "NSE",
+    "spanMargin": 17058.3,
+    "exposureMargin": 56957.49,
+    "totalMarginPerLot": 74015.79,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59526": {
+    "exchange": "NSE",
+    "spanMargin": 16298.7,
+    "exposureMargin": 56958.12,
+    "totalMarginPerLot": 73256.82,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59516": {
+    "exchange": "NSE",
+    "spanMargin": 12179.7,
+    "exposureMargin": 56957.76,
+    "totalMarginPerLot": 69137.46,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53223": {
+    "exchange": "NSE",
+    "spanMargin": 8651.1,
+    "exposureMargin": 56957.44,
+    "totalMarginPerLot": 65608.54,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59498": {
+    "exchange": "NSE",
+    "spanMargin": 5782.2,
+    "exposureMargin": 56957.72,
+    "totalMarginPerLot": 62739.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59488": {
+    "exchange": "NSE",
+    "spanMargin": 3590.7,
+    "exposureMargin": 56956.99,
+    "totalMarginPerLot": 60547.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59484": {
+    "exchange": "NSE",
+    "spanMargin": 2947.5,
+    "exposureMargin": 56957.63,
+    "totalMarginPerLot": 59905.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|53221": {
+    "exchange": "NSE",
+    "spanMargin": 2098.2,
+    "exposureMargin": 56956.77,
+    "totalMarginPerLot": 59054.97,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59474": {
+    "exchange": "NSE",
+    "spanMargin": 1378.2,
+    "exposureMargin": 56956.72,
+    "totalMarginPerLot": 58334.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59460": {
+    "exchange": "NSE",
+    "spanMargin": 554.7,
+    "exposureMargin": 56956.5,
+    "totalMarginPerLot": 57511.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59441": {
+    "exchange": "NSE",
+    "spanMargin": 149.4,
+    "exposureMargin": 56955.87,
+    "totalMarginPerLot": 57105.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59420": {
+    "exchange": "NSE",
+    "spanMargin": 87.9,
+    "exposureMargin": 56956.55,
+    "totalMarginPerLot": 57044.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60799": {
+    "exchange": "NSE",
+    "spanMargin": 87396.0,
+    "exposureMargin": 34282.92,
+    "totalMarginPerLot": 121678.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60813": {
+    "exchange": "NSE",
+    "spanMargin": 75175.8,
+    "exposureMargin": 34273.02,
+    "totalMarginPerLot": 109448.82,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60817": {
+    "exchange": "NSE",
+    "spanMargin": 65171.4,
+    "exposureMargin": 34268.28,
+    "totalMarginPerLot": 99439.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60823": {
+    "exchange": "NSE",
+    "spanMargin": 44184.6,
+    "exposureMargin": 51399.0,
+    "totalMarginPerLot": 95583.6,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60726": {
+    "exchange": "NSE",
+    "spanMargin": 483.6,
+    "exposureMargin": 34278.6,
+    "totalMarginPerLot": 34762.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60700": {
+    "exchange": "NSE",
+    "spanMargin": 183.6,
+    "exposureMargin": 34267.02,
+    "totalMarginPerLot": 34450.62,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|60678": {
+    "exchange": "NSE",
+    "spanMargin": 144.0,
+    "exposureMargin": 51398.55,
+    "totalMarginPerLot": 51542.55,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61377": {
+    "exchange": "NSE",
+    "spanMargin": 98037.6,
+    "exposureMargin": 34838.04,
+    "totalMarginPerLot": 132875.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61399": {
+    "exchange": "NSE",
+    "spanMargin": 80366.4,
+    "exposureMargin": 34833.6,
+    "totalMarginPerLot": 115200.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61413": {
+    "exchange": "NSE",
+    "spanMargin": 78957.6,
+    "exposureMargin": 34826.88,
+    "totalMarginPerLot": 113784.48,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61421": {
+    "exchange": "NSE",
+    "spanMargin": 74726.4,
+    "exposureMargin": 34826.04,
+    "totalMarginPerLot": 109552.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61427": {
+    "exchange": "NSE",
+    "spanMargin": 71443.2,
+    "exposureMargin": 34827.72,
+    "totalMarginPerLot": 106270.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61429": {
+    "exchange": "NSE",
+    "spanMargin": 70563.6,
+    "exposureMargin": 34824.48,
+    "totalMarginPerLot": 105388.08,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61439": {
+    "exchange": "NSE",
+    "spanMargin": 66381.6,
+    "exposureMargin": 34832.16,
+    "totalMarginPerLot": 101213.76,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61443": {
+    "exchange": "NSE",
+    "spanMargin": 62214.0,
+    "exposureMargin": 34833.0,
+    "totalMarginPerLot": 97047.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61450": {
+    "exchange": "NSE",
+    "spanMargin": 53826.0,
+    "exposureMargin": 52246.44,
+    "totalMarginPerLot": 106072.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61186": {
+    "exchange": "NSE",
+    "spanMargin": 78514.8,
+    "exposureMargin": 34836.6,
+    "totalMarginPerLot": 113351.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61184": {
+    "exchange": "NSE",
+    "spanMargin": 77205.6,
+    "exposureMargin": 34834.68,
+    "totalMarginPerLot": 112040.28,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61176": {
+    "exchange": "NSE",
+    "spanMargin": 74272.8,
+    "exposureMargin": 34834.32,
+    "totalMarginPerLot": 109107.12,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61172": {
+    "exchange": "NSE",
+    "spanMargin": 71925.6,
+    "exposureMargin": 34834.08,
+    "totalMarginPerLot": 106759.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61166": {
+    "exchange": "NSE",
+    "spanMargin": 70046.4,
+    "exposureMargin": 34833.48,
+    "totalMarginPerLot": 104879.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61160": {
+    "exchange": "NSE",
+    "spanMargin": 67722.0,
+    "exposureMargin": 34832.4,
+    "totalMarginPerLot": 102554.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61156": {
+    "exchange": "NSE",
+    "spanMargin": 65811.6,
+    "exposureMargin": 34831.8,
+    "totalMarginPerLot": 100643.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61154": {
+    "exchange": "NSE",
+    "spanMargin": 64575.6,
+    "exposureMargin": 34831.92,
+    "totalMarginPerLot": 99407.52,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61152": {
+    "exchange": "NSE",
+    "spanMargin": 64154.4,
+    "exposureMargin": 34831.32,
+    "totalMarginPerLot": 98985.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61148": {
+    "exchange": "NSE",
+    "spanMargin": 62479.2,
+    "exposureMargin": 34831.56,
+    "totalMarginPerLot": 97310.76,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61146": {
+    "exchange": "NSE",
+    "spanMargin": 61600.8,
+    "exposureMargin": 34831.08,
+    "totalMarginPerLot": 96431.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61134": {
+    "exchange": "NSE",
+    "spanMargin": 57402.0,
+    "exposureMargin": 34831.2,
+    "totalMarginPerLot": 92233.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61118": {
+    "exchange": "NSE",
+    "spanMargin": 53049.6,
+    "exposureMargin": 52250.04,
+    "totalMarginPerLot": 105299.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61100": {
+    "exchange": "NSE",
+    "spanMargin": 49027.2,
+    "exposureMargin": 52247.88,
+    "totalMarginPerLot": 101275.08,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61046": {
+    "exchange": "NSE",
+    "spanMargin": 32310.0,
+    "exposureMargin": 52240.86,
+    "totalMarginPerLot": 84550.86,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|61038": {
+    "exchange": "NSE",
+    "spanMargin": 28226.4,
+    "exposureMargin": 52239.96,
+    "totalMarginPerLot": 80466.36,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58821": {
+    "exchange": "NSE",
+    "spanMargin": 82289.35,
+    "exposureMargin": 33294.56,
+    "totalMarginPerLot": 115583.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58855": {
+    "exchange": "NSE",
+    "spanMargin": 74320.35,
+    "exposureMargin": 33294.23,
+    "totalMarginPerLot": 107614.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58857": {
+    "exchange": "NSE",
+    "spanMargin": 73173.1,
+    "exposureMargin": 33294.17,
+    "totalMarginPerLot": 106467.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58861": {
+    "exchange": "NSE",
+    "spanMargin": 72038.85,
+    "exposureMargin": 33294.24,
+    "totalMarginPerLot": 105333.09,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58867": {
+    "exchange": "NSE",
+    "spanMargin": 70894.85,
+    "exposureMargin": 33294.04,
+    "totalMarginPerLot": 104188.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58898": {
+    "exchange": "NSE",
+    "spanMargin": 69757.35,
+    "exposureMargin": 33293.97,
+    "totalMarginPerLot": 103051.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58900": {
+    "exchange": "NSE",
+    "spanMargin": 68616.6,
+    "exposureMargin": 33293.98,
+    "totalMarginPerLot": 101910.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58902": {
+    "exchange": "NSE",
+    "spanMargin": 67479.1,
+    "exposureMargin": 33293.98,
+    "totalMarginPerLot": 100773.08,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58904": {
+    "exchange": "NSE",
+    "spanMargin": 66341.6,
+    "exposureMargin": 33293.91,
+    "totalMarginPerLot": 99635.51,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58912": {
+    "exchange": "NSE",
+    "spanMargin": 65207.35,
+    "exposureMargin": 33293.91,
+    "totalMarginPerLot": 98501.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58914": {
+    "exchange": "NSE",
+    "spanMargin": 64066.6,
+    "exposureMargin": 33293.84,
+    "totalMarginPerLot": 97360.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58939": {
+    "exchange": "NSE",
+    "spanMargin": 62932.35,
+    "exposureMargin": 33293.91,
+    "totalMarginPerLot": 96226.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58954": {
+    "exchange": "NSE",
+    "spanMargin": 61788.35,
+    "exposureMargin": 33293.78,
+    "totalMarginPerLot": 95082.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58956": {
+    "exchange": "NSE",
+    "spanMargin": 60654.1,
+    "exposureMargin": 33293.85,
+    "totalMarginPerLot": 93947.95,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58966": {
+    "exchange": "NSE",
+    "spanMargin": 59513.35,
+    "exposureMargin": 33293.78,
+    "totalMarginPerLot": 92807.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58968": {
+    "exchange": "NSE",
+    "spanMargin": 58375.85,
+    "exposureMargin": 33293.78,
+    "totalMarginPerLot": 91669.63,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58986": {
+    "exchange": "NSE",
+    "spanMargin": 57235.1,
+    "exposureMargin": 33293.72,
+    "totalMarginPerLot": 90528.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59140": {
+    "exchange": "NSE",
+    "spanMargin": 56100.85,
+    "exposureMargin": 33293.85,
+    "totalMarginPerLot": 89394.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59160": {
+    "exchange": "NSE",
+    "spanMargin": 54963.35,
+    "exposureMargin": 33293.78,
+    "totalMarginPerLot": 88257.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59162": {
+    "exchange": "NSE",
+    "spanMargin": 53819.35,
+    "exposureMargin": 33293.58,
+    "totalMarginPerLot": 87112.93,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59220": {
+    "exchange": "NSE",
+    "spanMargin": 52681.85,
+    "exposureMargin": 33293.65,
+    "totalMarginPerLot": 85975.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59223": {
+    "exchange": "NSE",
+    "spanMargin": 51544.35,
+    "exposureMargin": 33293.65,
+    "totalMarginPerLot": 84838.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59233": {
+    "exchange": "NSE",
+    "spanMargin": 50406.85,
+    "exposureMargin": 33293.72,
+    "totalMarginPerLot": 83700.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59237": {
+    "exchange": "NSE",
+    "spanMargin": 49272.6,
+    "exposureMargin": 49940.67,
+    "totalMarginPerLot": 99213.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59241": {
+    "exchange": "NSE",
+    "spanMargin": 48128.6,
+    "exposureMargin": 49940.57,
+    "totalMarginPerLot": 98069.17,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59243": {
+    "exchange": "NSE",
+    "spanMargin": 46991.1,
+    "exposureMargin": 49940.67,
+    "totalMarginPerLot": 96931.77,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59263": {
+    "exchange": "NSE",
+    "spanMargin": 45853.6,
+    "exposureMargin": 49940.67,
+    "totalMarginPerLot": 95794.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59277": {
+    "exchange": "NSE",
+    "spanMargin": 44716.1,
+    "exposureMargin": 49940.47,
+    "totalMarginPerLot": 94656.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59292": {
+    "exchange": "NSE",
+    "spanMargin": 43578.6,
+    "exposureMargin": 49940.47,
+    "totalMarginPerLot": 93519.07,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59294": {
+    "exchange": "NSE",
+    "spanMargin": 42437.85,
+    "exposureMargin": 49940.38,
+    "totalMarginPerLot": 92378.23,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|59306": {
+    "exchange": "NSE",
+    "spanMargin": 41300.35,
+    "exposureMargin": 49940.38,
+    "totalMarginPerLot": 91240.73,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58461": {
+    "exchange": "NSE",
+    "spanMargin": 74.75,
+    "exposureMargin": 33294.23,
+    "totalMarginPerLot": 33368.98,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58459": {
+    "exchange": "NSE",
+    "spanMargin": 75307.05,
+    "exposureMargin": 33295.47,
+    "totalMarginPerLot": 108602.52,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58457": {
+    "exchange": "NSE",
+    "spanMargin": 74172.8,
+    "exposureMargin": 33295.47,
+    "totalMarginPerLot": 107468.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58455": {
+    "exchange": "NSE",
+    "spanMargin": 73032.05,
+    "exposureMargin": 33295.47,
+    "totalMarginPerLot": 106327.52,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58453": {
+    "exchange": "NSE",
+    "spanMargin": 71891.3,
+    "exposureMargin": 33295.34,
+    "totalMarginPerLot": 105186.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58445": {
+    "exchange": "NSE",
+    "spanMargin": 70753.8,
+    "exposureMargin": 33295.34,
+    "totalMarginPerLot": 104049.14,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58441": {
+    "exchange": "NSE",
+    "spanMargin": 69616.3,
+    "exposureMargin": 33295.41,
+    "totalMarginPerLot": 102911.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58439": {
+    "exchange": "NSE",
+    "spanMargin": 68475.55,
+    "exposureMargin": 33295.34,
+    "totalMarginPerLot": 101770.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58437": {
+    "exchange": "NSE",
+    "spanMargin": 67338.05,
+    "exposureMargin": 33295.15,
+    "totalMarginPerLot": 100633.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58435": {
+    "exchange": "NSE",
+    "spanMargin": 66194.05,
+    "exposureMargin": 33295.21,
+    "totalMarginPerLot": 99489.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58433": {
+    "exchange": "NSE",
+    "spanMargin": 65056.55,
+    "exposureMargin": 33295.15,
+    "totalMarginPerLot": 98351.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58417": {
+    "exchange": "NSE",
+    "spanMargin": 63915.8,
+    "exposureMargin": 33295.08,
+    "totalMarginPerLot": 97210.88,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58415": {
+    "exchange": "NSE",
+    "spanMargin": 62778.3,
+    "exposureMargin": 33295.15,
+    "totalMarginPerLot": 96073.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58405": {
+    "exchange": "NSE",
+    "spanMargin": 61640.8,
+    "exposureMargin": 33295.21,
+    "totalMarginPerLot": 94936.01,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58391": {
+    "exchange": "NSE",
+    "spanMargin": 60500.05,
+    "exposureMargin": 33295.08,
+    "totalMarginPerLot": 93795.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58380": {
+    "exchange": "NSE",
+    "spanMargin": 59362.55,
+    "exposureMargin": 33295.02,
+    "totalMarginPerLot": 92657.57,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58375": {
+    "exchange": "NSE",
+    "spanMargin": 58218.55,
+    "exposureMargin": 33294.95,
+    "totalMarginPerLot": 91513.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58373": {
+    "exchange": "NSE",
+    "spanMargin": 57077.8,
+    "exposureMargin": 33294.89,
+    "totalMarginPerLot": 90372.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58367": {
+    "exchange": "NSE",
+    "spanMargin": 55940.3,
+    "exposureMargin": 33294.95,
+    "totalMarginPerLot": 89235.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58365": {
+    "exchange": "NSE",
+    "spanMargin": 54799.55,
+    "exposureMargin": 33294.95,
+    "totalMarginPerLot": 88094.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58363": {
+    "exchange": "NSE",
+    "spanMargin": 53662.05,
+    "exposureMargin": 33294.89,
+    "totalMarginPerLot": 86956.94,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58361": {
+    "exchange": "NSE",
+    "spanMargin": 52521.3,
+    "exposureMargin": 33295.28,
+    "totalMarginPerLot": 85816.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58354": {
+    "exchange": "NSE",
+    "spanMargin": 51380.55,
+    "exposureMargin": 33295.34,
+    "totalMarginPerLot": 84675.89,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58352": {
+    "exchange": "NSE",
+    "spanMargin": 50243.05,
+    "exposureMargin": 49942.91,
+    "totalMarginPerLot": 100185.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58349": {
+    "exchange": "NSE",
+    "spanMargin": 49105.55,
+    "exposureMargin": 49943.01,
+    "totalMarginPerLot": 99048.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58345": {
+    "exchange": "NSE",
+    "spanMargin": 47974.55,
+    "exposureMargin": 49943.01,
+    "totalMarginPerLot": 97917.56,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58343": {
+    "exchange": "NSE",
+    "spanMargin": 46833.8,
+    "exposureMargin": 49943.11,
+    "totalMarginPerLot": 96776.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58335": {
+    "exchange": "NSE",
+    "spanMargin": 45696.3,
+    "exposureMargin": 49942.91,
+    "totalMarginPerLot": 95639.21,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58333": {
+    "exchange": "NSE",
+    "spanMargin": 44555.55,
+    "exposureMargin": 49942.91,
+    "totalMarginPerLot": 94498.46,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58331": {
+    "exchange": "NSE",
+    "spanMargin": 43414.8,
+    "exposureMargin": 49942.82,
+    "totalMarginPerLot": 93357.61,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64204": {
+    "exchange": "NSE",
+    "spanMargin": 1748.55,
+    "exposureMargin": 33299.89,
+    "totalMarginPerLot": 35048.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64212": {
+    "exchange": "NSE",
+    "spanMargin": 51.35,
+    "exposureMargin": 33299.57,
+    "totalMarginPerLot": 33350.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64214": {
+    "exchange": "NSE",
+    "spanMargin": 73.45,
+    "exposureMargin": 33298.85,
+    "totalMarginPerLot": 33372.3,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64224": {
+    "exchange": "NSE",
+    "spanMargin": 83.85,
+    "exposureMargin": 33298.66,
+    "totalMarginPerLot": 33382.51,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64229": {
+    "exchange": "NSE",
+    "spanMargin": 50261.25,
+    "exposureMargin": 33298.33,
+    "totalMarginPerLot": 83559.58,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64231": {
+    "exchange": "NSE",
+    "spanMargin": 76380.2,
+    "exposureMargin": 33298.14,
+    "totalMarginPerLot": 109678.34,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64251": {
+    "exchange": "NSE",
+    "spanMargin": 74113.0,
+    "exposureMargin": 33297.81,
+    "totalMarginPerLot": 107410.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64253": {
+    "exchange": "NSE",
+    "spanMargin": 72978.1,
+    "exposureMargin": 33297.75,
+    "totalMarginPerLot": 106275.85,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64255": {
+    "exchange": "NSE",
+    "spanMargin": 71834.1,
+    "exposureMargin": 33297.35,
+    "totalMarginPerLot": 105131.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64257": {
+    "exchange": "NSE",
+    "spanMargin": 70701.8,
+    "exposureMargin": 33297.23,
+    "totalMarginPerLot": 103999.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64259": {
+    "exchange": "NSE",
+    "spanMargin": 69561.05,
+    "exposureMargin": 33297.23,
+    "totalMarginPerLot": 102858.28,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64261": {
+    "exchange": "NSE",
+    "spanMargin": 68431.35,
+    "exposureMargin": 33296.97,
+    "totalMarginPerLot": 101728.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64263": {
+    "exchange": "NSE",
+    "spanMargin": 67284.75,
+    "exposureMargin": 33296.77,
+    "totalMarginPerLot": 100581.52,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64273": {
+    "exchange": "NSE",
+    "spanMargin": 65018.2,
+    "exposureMargin": 33296.77,
+    "totalMarginPerLot": 98314.97,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64281": {
+    "exchange": "NSE",
+    "spanMargin": 63888.5,
+    "exposureMargin": 33296.83,
+    "totalMarginPerLot": 97185.33,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64283": {
+    "exchange": "NSE",
+    "spanMargin": 62758.15,
+    "exposureMargin": 33296.77,
+    "totalMarginPerLot": 96054.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64292": {
+    "exchange": "NSE",
+    "spanMargin": 61623.9,
+    "exposureMargin": 33296.77,
+    "totalMarginPerLot": 94920.67,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64297": {
+    "exchange": "NSE",
+    "spanMargin": 60479.9,
+    "exposureMargin": 33296.77,
+    "totalMarginPerLot": 93776.67,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|64299": {
+    "exchange": "NSE",
+    "spanMargin": 59345.65,
+    "exposureMargin": 33296.77,
+    "totalMarginPerLot": 92642.42,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|50547": {
+    "exchange": "NSE",
+    "spanMargin": 58217.25,
+    "exposureMargin": 33296.71,
+    "totalMarginPerLot": 91513.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|40222": {
+    "exchange": "NSE",
+    "spanMargin": 57079.1,
+    "exposureMargin": 33296.71,
+    "totalMarginPerLot": 90375.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44816": {
+    "exchange": "NSE",
+    "spanMargin": 55930.55,
+    "exposureMargin": 33296.32,
+    "totalMarginPerLot": 89226.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44823": {
+    "exchange": "NSE",
+    "spanMargin": 54802.15,
+    "exposureMargin": 33296.32,
+    "totalMarginPerLot": 88098.47,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44828": {
+    "exchange": "NSE",
+    "spanMargin": 53656.85,
+    "exposureMargin": 33296.32,
+    "totalMarginPerLot": 86953.16,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44830": {
+    "exchange": "NSE",
+    "spanMargin": 52531.7,
+    "exposureMargin": 33296.32,
+    "totalMarginPerLot": 85828.02,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|46297": {
+    "exchange": "NSE",
+    "spanMargin": 51383.15,
+    "exposureMargin": 33296.18,
+    "totalMarginPerLot": 84679.33,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|46301": {
+    "exchange": "NSE",
+    "spanMargin": 49110.1,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 99054.18,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|55330": {
+    "exchange": "NSE",
+    "spanMargin": 46837.7,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 96781.78,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|40638": {
+    "exchange": "NSE",
+    "spanMargin": 44563.35,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 94507.43,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|40646": {
+    "exchange": "NSE",
+    "spanMargin": 42310.45,
+    "exposureMargin": 49951.98,
+    "totalMarginPerLot": 92262.43,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|38158": {
+    "exchange": "NSE",
+    "spanMargin": 35532.9,
+    "exposureMargin": 49949.44,
+    "totalMarginPerLot": 85482.35,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|35235": {
+    "exchange": "NSE",
+    "spanMargin": 14651.0,
+    "exposureMargin": 49948.86,
+    "totalMarginPerLot": 64599.86,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|55332": {
+    "exchange": "NSE",
+    "spanMargin": 772.2,
+    "exposureMargin": 49949.05,
+    "totalMarginPerLot": 50721.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|47190": {
+    "exchange": "NSE",
+    "spanMargin": 44.2,
+    "exposureMargin": 49949.05,
+    "totalMarginPerLot": 49993.25,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|63443": {
+    "exchange": "NSE",
+    "spanMargin": 217.75,
+    "exposureMargin": 33303.4,
+    "totalMarginPerLot": 33521.15,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|63287": {
+    "exchange": "NSE",
+    "spanMargin": 57231.2,
+    "exposureMargin": 33302.95,
+    "totalMarginPerLot": 90534.15,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|63267": {
+    "exchange": "NSE",
+    "spanMargin": 73503.95,
+    "exposureMargin": 33302.82,
+    "totalMarginPerLot": 106806.77,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|63265": {
+    "exchange": "NSE",
+    "spanMargin": 72360.6,
+    "exposureMargin": 33302.36,
+    "totalMarginPerLot": 105662.96,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62981": {
+    "exchange": "NSE",
+    "spanMargin": 71231.55,
+    "exposureMargin": 33302.29,
+    "totalMarginPerLot": 104533.84,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62971": {
+    "exchange": "NSE",
+    "spanMargin": 70090.8,
+    "exposureMargin": 33302.23,
+    "totalMarginPerLot": 103393.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|71502": {
+    "exchange": "NSE",
+    "spanMargin": 68955.9,
+    "exposureMargin": 33302.1,
+    "totalMarginPerLot": 102258.0,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62969": {
+    "exchange": "NSE",
+    "spanMargin": 67797.6,
+    "exposureMargin": 33301.91,
+    "totalMarginPerLot": 101099.51,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62963": {
+    "exchange": "NSE",
+    "spanMargin": 66673.75,
+    "exposureMargin": 33301.78,
+    "totalMarginPerLot": 99975.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62959": {
+    "exchange": "NSE",
+    "spanMargin": 65533.65,
+    "exposureMargin": 33301.58,
+    "totalMarginPerLot": 98835.23,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62957": {
+    "exchange": "NSE",
+    "spanMargin": 64399.4,
+    "exposureMargin": 33301.52,
+    "totalMarginPerLot": 97700.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62951": {
+    "exchange": "NSE",
+    "spanMargin": 63258.0,
+    "exposureMargin": 33301.39,
+    "totalMarginPerLot": 96559.39,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62943": {
+    "exchange": "NSE",
+    "spanMargin": 62103.6,
+    "exposureMargin": 33301.19,
+    "totalMarginPerLot": 95404.79,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62941": {
+    "exchange": "NSE",
+    "spanMargin": 60968.7,
+    "exposureMargin": 33301.06,
+    "totalMarginPerLot": 94269.76,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62939": {
+    "exchange": "NSE",
+    "spanMargin": 59820.15,
+    "exposureMargin": 33300.8,
+    "totalMarginPerLot": 93120.95,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62934": {
+    "exchange": "NSE",
+    "spanMargin": 58678.1,
+    "exposureMargin": 33297.23,
+    "totalMarginPerLot": 91975.33,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62885": {
+    "exchange": "NSE",
+    "spanMargin": 57555.55,
+    "exposureMargin": 33296.9,
+    "totalMarginPerLot": 90852.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62883": {
+    "exchange": "NSE",
+    "spanMargin": 56403.75,
+    "exposureMargin": 33296.97,
+    "totalMarginPerLot": 89700.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62881": {
+    "exchange": "NSE",
+    "spanMargin": 55271.45,
+    "exposureMargin": 33296.71,
+    "totalMarginPerLot": 88568.16,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62868": {
+    "exchange": "NSE",
+    "spanMargin": 53995.5,
+    "exposureMargin": 33296.9,
+    "totalMarginPerLot": 87292.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62806": {
+    "exchange": "NSE",
+    "spanMargin": 52993.2,
+    "exposureMargin": 33296.57,
+    "totalMarginPerLot": 86289.78,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62801": {
+    "exchange": "NSE",
+    "spanMargin": 51838.15,
+    "exposureMargin": 33296.38,
+    "totalMarginPerLot": 85134.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62730": {
+    "exchange": "NSE",
+    "spanMargin": 50714.95,
+    "exposureMargin": 33296.45,
+    "totalMarginPerLot": 84011.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62722": {
+    "exchange": "NSE",
+    "spanMargin": 48433.45,
+    "exposureMargin": 49944.86,
+    "totalMarginPerLot": 98378.31,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62701": {
+    "exchange": "NSE",
+    "spanMargin": 47310.9,
+    "exposureMargin": 49944.96,
+    "totalMarginPerLot": 97255.86,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|37810": {
+    "exchange": "NSE",
+    "spanMargin": 46168.85,
+    "exposureMargin": 49944.67,
+    "totalMarginPerLot": 96113.52,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62699": {
+    "exchange": "NSE",
+    "spanMargin": 45006.65,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 94950.73,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62689": {
+    "exchange": "NSE",
+    "spanMargin": 43890.6,
+    "exposureMargin": 49944.67,
+    "totalMarginPerLot": 93835.27,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62673": {
+    "exchange": "NSE",
+    "spanMargin": 42637.4,
+    "exposureMargin": 49944.28,
+    "totalMarginPerLot": 92581.68,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62661": {
+    "exchange": "NSE",
+    "spanMargin": 41602.6,
+    "exposureMargin": 49944.38,
+    "totalMarginPerLot": 91546.97,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62651": {
+    "exchange": "NSE",
+    "spanMargin": 40463.8,
+    "exposureMargin": 49943.79,
+    "totalMarginPerLot": 90407.59,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62633": {
+    "exchange": "NSE",
+    "spanMargin": 39341.25,
+    "exposureMargin": 49944.28,
+    "totalMarginPerLot": 89285.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62613": {
+    "exchange": "NSE",
+    "spanMargin": 38205.7,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 88149.78,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62579": {
+    "exchange": "NSE",
+    "spanMargin": 37063.65,
+    "exposureMargin": 49944.18,
+    "totalMarginPerLot": 87007.83,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62573": {
+    "exchange": "NSE",
+    "spanMargin": 35928.75,
+    "exposureMargin": 49944.28,
+    "totalMarginPerLot": 85873.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|55327": {
+    "exchange": "NSE",
+    "spanMargin": 34774.35,
+    "exposureMargin": 49943.79,
+    "totalMarginPerLot": 84718.14,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62558": {
+    "exchange": "NSE",
+    "spanMargin": 32519.5,
+    "exposureMargin": 49943.79,
+    "totalMarginPerLot": 82463.29,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62554": {
+    "exchange": "NSE",
+    "spanMargin": 30254.25,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 80198.33,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62550": {
+    "exchange": "NSE",
+    "spanMargin": 29123.25,
+    "exposureMargin": 49943.5,
+    "totalMarginPerLot": 79066.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62546": {
+    "exchange": "NSE",
+    "spanMargin": 27971.45,
+    "exposureMargin": 49943.4,
+    "totalMarginPerLot": 77914.85,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62536": {
+    "exchange": "NSE",
+    "spanMargin": 26866.45,
+    "exposureMargin": 49943.6,
+    "totalMarginPerLot": 76810.05,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62506": {
+    "exchange": "NSE",
+    "spanMargin": 25741.95,
+    "exposureMargin": 49943.69,
+    "totalMarginPerLot": 75685.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62504": {
+    "exchange": "NSE",
+    "spanMargin": 24617.45,
+    "exposureMargin": 49943.69,
+    "totalMarginPerLot": 74561.14,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58649": {
+    "exchange": "NSE",
+    "spanMargin": 23496.85,
+    "exposureMargin": 49943.79,
+    "totalMarginPerLot": 73440.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62500": {
+    "exchange": "NSE",
+    "spanMargin": 22365.85,
+    "exposureMargin": 49943.59,
+    "totalMarginPerLot": 72309.44,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62496": {
+    "exchange": "NSE",
+    "spanMargin": 21301.8,
+    "exposureMargin": 49944.38,
+    "totalMarginPerLot": 71246.18,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62494": {
+    "exchange": "NSE",
+    "spanMargin": 20168.2,
+    "exposureMargin": 49943.2,
+    "totalMarginPerLot": 70111.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62492": {
+    "exchange": "NSE",
+    "spanMargin": 19104.8,
+    "exposureMargin": 49943.4,
+    "totalMarginPerLot": 69048.2,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62478": {
+    "exchange": "NSE",
+    "spanMargin": 17922.45,
+    "exposureMargin": 49943.69,
+    "totalMarginPerLot": 67866.14,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62470": {
+    "exchange": "NSE",
+    "spanMargin": 16941.6,
+    "exposureMargin": 49943.5,
+    "totalMarginPerLot": 66885.1,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62452": {
+    "exchange": "NSE",
+    "spanMargin": 14867.45,
+    "exposureMargin": 49944.08,
+    "totalMarginPerLot": 64811.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62450": {
+    "exchange": "NSE",
+    "spanMargin": 13828.1,
+    "exposureMargin": 49943.59,
+    "totalMarginPerLot": 63771.69,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62444": {
+    "exchange": "NSE",
+    "spanMargin": 12847.25,
+    "exposureMargin": 49943.5,
+    "totalMarginPerLot": 62790.75,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62425": {
+    "exchange": "NSE",
+    "spanMargin": 9181.9,
+    "exposureMargin": 49943.5,
+    "totalMarginPerLot": 59125.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62392": {
+    "exchange": "NSE",
+    "spanMargin": 7516.6,
+    "exposureMargin": 49943.21,
+    "totalMarginPerLot": 57459.81,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62382": {
+    "exchange": "NSE",
+    "spanMargin": 6100.9,
+    "exposureMargin": 49949.74,
+    "totalMarginPerLot": 56050.64,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58647": {
+    "exchange": "NSE",
+    "spanMargin": 4772.95,
+    "exposureMargin": 49949.45,
+    "totalMarginPerLot": 54722.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62352": {
+    "exchange": "NSE",
+    "spanMargin": 4185.35,
+    "exposureMargin": 49949.05,
+    "totalMarginPerLot": 54134.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62303": {
+    "exchange": "NSE",
+    "spanMargin": 2776.15,
+    "exposureMargin": 49948.76,
+    "totalMarginPerLot": 52724.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62284": {
+    "exchange": "NSE",
+    "spanMargin": 1938.95,
+    "exposureMargin": 49952.37,
+    "totalMarginPerLot": 51891.32,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62260": {
+    "exchange": "NSE",
+    "spanMargin": 1419.6,
+    "exposureMargin": 49949.64,
+    "totalMarginPerLot": 51369.24,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62255": {
+    "exchange": "NSE",
+    "spanMargin": 987.35,
+    "exposureMargin": 49949.35,
+    "totalMarginPerLot": 50936.7,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62247": {
+    "exchange": "NSE",
+    "spanMargin": 753.35,
+    "exposureMargin": 49948.76,
+    "totalMarginPerLot": 50702.11,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62245": {
+    "exchange": "NSE",
+    "spanMargin": 608.4,
+    "exposureMargin": 49948.66,
+    "totalMarginPerLot": 50557.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62235": {
+    "exchange": "NSE",
+    "spanMargin": 303.55,
+    "exposureMargin": 49948.67,
+    "totalMarginPerLot": 50252.22,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|62226": {
+    "exchange": "NSE",
+    "spanMargin": 140.4,
+    "exposureMargin": 49948.86,
+    "totalMarginPerLot": 50089.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58645": {
+    "exchange": "NSE",
+    "spanMargin": 148.85,
+    "exposureMargin": 49949.54,
+    "totalMarginPerLot": 50098.39,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|55325": {
+    "exchange": "NSE",
+    "spanMargin": 67.6,
+    "exposureMargin": 49949.05,
+    "totalMarginPerLot": 50016.65,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58643": {
+    "exchange": "NSE",
+    "spanMargin": 68.25,
+    "exposureMargin": 49949.25,
+    "totalMarginPerLot": 50017.5,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58641": {
+    "exchange": "NSE",
+    "spanMargin": 65.0,
+    "exposureMargin": 49949.06,
+    "totalMarginPerLot": 50014.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58637": {
+    "exchange": "NSE",
+    "spanMargin": 48.75,
+    "exposureMargin": 49948.28,
+    "totalMarginPerLot": 49997.03,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|58635": {
+    "exchange": "NSE",
+    "spanMargin": 42.25,
+    "exposureMargin": 49948.47,
+    "totalMarginPerLot": 49990.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44227": {
+    "exchange": "NSE",
+    "spanMargin": 63050.65,
+    "exposureMargin": 33314.58,
+    "totalMarginPerLot": 96365.23,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44230": {
+    "exchange": "NSE",
+    "spanMargin": 84030.05,
+    "exposureMargin": 33313.08,
+    "totalMarginPerLot": 117343.13,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44257": {
+    "exchange": "NSE",
+    "spanMargin": 74891.05,
+    "exposureMargin": 33300.67,
+    "totalMarginPerLot": 108191.72,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44265": {
+    "exchange": "NSE",
+    "spanMargin": 72645.3,
+    "exposureMargin": 33299.76,
+    "totalMarginPerLot": 105945.06,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44267": {
+    "exchange": "NSE",
+    "spanMargin": 71533.8,
+    "exposureMargin": 33298.46,
+    "totalMarginPerLot": 104832.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44269": {
+    "exchange": "NSE",
+    "spanMargin": 70378.75,
+    "exposureMargin": 33298.2,
+    "totalMarginPerLot": 103676.95,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44273": {
+    "exchange": "NSE",
+    "spanMargin": 68133.65,
+    "exposureMargin": 33297.88,
+    "totalMarginPerLot": 101431.53,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44275": {
+    "exchange": "NSE",
+    "spanMargin": 67031.9,
+    "exposureMargin": 33297.55,
+    "totalMarginPerLot": 100329.45,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|44277": {
+    "exchange": "NSE",
+    "spanMargin": 65868.4,
+    "exposureMargin": 33296.9,
+    "totalMarginPerLot": 99165.3,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43954": {
+    "exchange": "NSE",
+    "spanMargin": 254.8,
+    "exposureMargin": 33307.1,
+    "totalMarginPerLot": 33561.91,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43952": {
+    "exchange": "NSE",
+    "spanMargin": 239.2,
+    "exposureMargin": 33305.67,
+    "totalMarginPerLot": 33544.87,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43950": {
+    "exchange": "NSE",
+    "spanMargin": 217.75,
+    "exposureMargin": 33304.11,
+    "totalMarginPerLot": 33521.86,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43948": {
+    "exchange": "NSE",
+    "spanMargin": 350.35,
+    "exposureMargin": 33304.7,
+    "totalMarginPerLot": 33655.05,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43942": {
+    "exchange": "NSE",
+    "spanMargin": 243.1,
+    "exposureMargin": 33300.8,
+    "totalMarginPerLot": 33543.9,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|43938": {
+    "exchange": "NSE",
+    "spanMargin": 254.15,
+    "exposureMargin": 33300.28,
+    "totalMarginPerLot": 33554.43,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|48133": {
+    "exchange": "NSE",
+    "spanMargin": 85668.05,
+    "exposureMargin": 33334.21,
+    "totalMarginPerLot": 119002.26,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|48176": {
+    "exchange": "NSE",
+    "spanMargin": 71251.7,
+    "exposureMargin": 33304.7,
+    "totalMarginPerLot": 104556.4,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|48200": {
+    "exchange": "NSE",
+    "spanMargin": 66728.35,
+    "exposureMargin": 33303.14,
+    "totalMarginPerLot": 100031.49,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|47996": {
+    "exchange": "NSE",
+    "spanMargin": 7678.45,
+    "exposureMargin": 33324.53,
+    "totalMarginPerLot": 41002.98,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|47992": {
+    "exchange": "NSE",
+    "spanMargin": 72247.5,
+    "exposureMargin": 33318.09,
+    "totalMarginPerLot": 105565.59,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|47986": {
+    "exchange": "NSE",
+    "spanMargin": 69649.45,
+    "exposureMargin": 33327.52,
+    "totalMarginPerLot": 102976.97,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|47981": {
+    "exchange": "NSE",
+    "spanMargin": 67635.1,
+    "exposureMargin": 33311.0,
+    "totalMarginPerLot": 100946.1,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|47977": {
+    "exchange": "NSE",
+    "spanMargin": 65230.1,
+    "exposureMargin": 33314.26,
+    "totalMarginPerLot": 98544.35,
+    "cached_at_ist": "2026-12-21 10:00 IST"
+  },
+  "NSE_FO|50570": {
+    "exchange": "NSE",
+    "spanMargin": 63044.92,
+    "exposureMargin": 33324.01,
+    "totalMarginPerLot": 96368.92,
+    "cached_at_ist": "2026-12-21 10:00 IST"
   }
 }
