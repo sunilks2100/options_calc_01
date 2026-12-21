@@ -660,39 +660,25 @@ function saveCachedPayload(payload) {
   } catch (_) {}
 }
 
-async function fetchPayloadFromUrl(url, timeoutMs = 8000) {
+async function fetchFreshData() {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+    const res = await fetch("./data.json?t=" + Date.now(), {
+      cache: "no-store",
+      signal: controller.signal
+    });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const payload = await res.json();
-    if (!payload.contracts || payload.contracts.length === 0) throw new Error("Empty");
-    return payload;
+    if (!payload.contracts || payload.contracts.length === 0) {
+      throw new Error("No contracts in data.json");
+    }
+    activeContracts = payload.contracts;
+    lastUpdatedAtIst = payload.updated_at_ist || "";
+    saveCachedPayload(payload);
   } finally {
     clearTimeout(timer);
   }
-}
-
-async function fetchFreshData() {
-  const localUrl = "./data.json?t=" + Date.now();
-  const host = window.location.hostname;
-  let rawUrl = "";
-  if (host.endsWith(".github.io")) {
-    const owner = host.split(".")[0];
-    const repo = window.location.pathname.split("/").filter(Boolean)[0];
-    if (owner && repo) {
-      rawUrl = `${GH_RAW_BASE}/${owner}/${repo}/main/data.json?t=${Date.now()}`;
-    }
-  }
-
-  const requests = [fetchPayloadFromUrl(localUrl, 8000)];
-  if (rawUrl) requests.push(fetchPayloadFromUrl(rawUrl, 8000));
-
-  const fastestPayload = await Promise.any(requests);
-  activeContracts = fastestPayload.contracts;
-  lastUpdatedAtIst = fastestPayload.updated_at_ist || "";
-  saveCachedPayload(fastestPayload);
 }
 
 async function initData() {
