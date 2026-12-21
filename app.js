@@ -787,7 +787,7 @@ document.addEventListener("visibilitychange", () => {
 initData();
 setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
 setInterval(silentBackgroundRefresh, 60000);
-const WORKFLOW_FILE = "update.yml"; // <-- Match your exact .github/workflows/<filename>.yml
+const WORKFLOW_FILE = "update-chain.yaml"; // <-- Match your exact .github/workflows/<filename>.yml
 const GH_PAT_KEY = "gh_actions_trigger_pat_v1";
 
 async function triggerWorkflowRefresh() {
