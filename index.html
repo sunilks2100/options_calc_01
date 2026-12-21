@@ -45,14 +45,14 @@
         <h3>3. Read the Recommendation Card</h3>
         <ul>
           <li><strong>Best Pick:</strong> Highlights the liquid strike that generates the highest total <strong>Max Profit</strong> within your entered margin.</li>
-          <li><strong>Last Liquid OTM:</strong> Displays the deepest liquid OTM strike on the opposite side (PE if Best Pick is CE) for strangles or hedges.</li>
+          <li><strong>Far OTM:</strong> Displays the deepest liquid OTM strike on the opposite side (PE if Best Pick is CE) for strangles or hedges.</li>
         </ul>
       </div>
       <div class="help-section">
         <h3>4. Table Shortcuts & Live Indicators</h3>
         <ul>
           <li><strong>SPAN + ELM Tooltip:</strong> Hover over any margin figure in <em>SPAN + Exposure / Lot</em> to view the exact <strong>SPAN + Exposure</strong> breakdown.</li>
-          <li><strong>Reverse Order & Pagination:</strong> Click <strong>Contract / Strike ▼</strong> to flip table order, and use <strong>Previous / Next</strong> at the bottom (17 rows per page).</li>
+          <li><strong>Sort & Pagination:</strong> Click <strong>Contract / Strike</strong> or <strong>Max Profit (₹)</strong> to sort in increasing or decreasing order, and use <strong>Previous / Next</strong> at the bottom (17 rows per page).</li>
           <li><strong>Upcoming Expiries Strip:</strong> Click any contract pill at the bottom (amber = today/tomorrow, blue = within 7 days) to jump straight to that expiry.</li>
         </ul>
       </div>
@@ -159,7 +159,7 @@
       <thead>
         <tr>
           <th>Exchange</th>
-          <th id="contractHeader" class="sortable-header" title="Click to reverse table order">Contract / Strike ▼</th>
+          <th id="contractHeader" class="sortable-header" title="Click to sort by strike">Contract / Strike</th>
           <th>Expiry Date</th>
           <th>Spot</th>
           <th>OTM %</th>
@@ -169,7 +169,7 @@
           <th>Lot Size</th>
           <th>SPAN + Exposure / Lot</th>
           <th>Sellable Lots</th>
-          <th>Max Profit (₹)</th>
+          <th id="maxProfitHeader" class="sortable-header" title="Click to sort by Max Profit (increasing / decreasing)">Max Profit (₹) ▼</th>
           <th>ROI / Lot</th>
         </tr>
       </thead>
