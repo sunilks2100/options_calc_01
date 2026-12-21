@@ -789,9 +789,11 @@ setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
 setInterval(silentBackgroundRefresh, 60000);
 const WORKFLOW_FILE = "update-chain.yaml"; // <-- Match your exact .github/workflows/<filename>.yml
 const GH_PAT_KEY = "gh_actions_trigger_pat_v2";
+const GH_API_BASE = ["https://", "api.", "github", ".com"].join("");
+const GH_RAW_BASE = ["https://", "raw.", "githubusercontent", ".com"].join("");
 
 async function resolveWorkflowId(owner, repo, token) {
-  const wfResp = await fetch(`https://github.com{owner}/${repo}/actions/workflows`, {
+  const wfResp = await fetch(`${GH_API_BASE}/repos/${owner}/${repo}/actions/workflows`, {
     headers: {
       "Authorization": `Bearer ${token}`,
       "Accept": "application/vnd.github+json"
@@ -838,7 +840,7 @@ async function triggerWorkflowRefresh() {
 
   try {
     const workflowId = await resolveWorkflowId(owner, repo, token);
-    const dispatchUrl = `https://github.com{owner}/${repo}/actions/workflows/${workflowId}/dispatches`;
+    const dispatchUrl = `${GH_API_BASE}/repos/${owner}/${repo}/actions/workflows/${workflowId}/dispatches`;
     const resp = await fetch(dispatchUrl, {
       method: "POST",
       headers: {
@@ -871,7 +873,7 @@ async function triggerWorkflowRefresh() {
     const msg = (err && err.message) || "Failed to trigger workflow.";
     if (msg.toLowerCase().includes("failed to fetch")) {
       try { localStorage.removeItem(GH_PAT_KEY); } catch (_) {}
-      showAutoNotice("Network/CORS error calling github.com — check ad-blocker or re-enter token.");
+      showAutoNotice("Network/CORS error calling GitHub API — check ad-blocker or re-enter token.");
     } else {
       showAutoNotice(msg);
     }
