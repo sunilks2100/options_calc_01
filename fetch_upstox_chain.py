@@ -358,25 +358,11 @@ def fetch_mcx_via_market_quotes(mcx_options):
 
     return rows
 
-def is_plausible_upstox_margin(c, span_val, total_val):
-    if span_val <= 0 or total_val <= 0:
-        return False
-    notional = c["spot"] * c["lotSize"]
-    if notional > 0:
-        if span_val < (notional * 0.045):
-            return False
-        # High-volatility MCX commodities (like NATURALGAS) legitimately require 45%-65% margin;
-        # only reject true multi-lot multiplier glitches (> 150% of single-lot notional).
-        if total_val > (notional * 1.50):
-            return False
-    return True
-
 def attach_upstox_margins(contracts, live_open):
     """
-    100% pure Upstox Margin API values (zero local math).
-    - Never overwrites last_valid_margins.json on weekends/holidays or manual off-hours runs.
-    - Always prefers last trading session's cached margin on weekends/holidays.
-    - Rejects any holiday/weekend margin anomaly (near-zero SPAN or growing far-OTM spike).
+    100% pure Upstox Margin API values — zero local threshold or percentage checks.
+    - Updates last_valid_margins.json whenever the exchange is LIVE and Upstox returns total_margin > 0.
+    - Falls back to last_valid_margins.json during off-hours/weekends/holidays.
     """
     margin_cache = load_margin_cache()
     now_ist_str = get_now_ist().strftime("%Y-%m-%d %H:%M IST")
@@ -413,15 +399,34 @@ def attach_upstox_margins(contracts, live_open):
             m = margin_by_key.get(c["instrument_key"]) or (margins_list[idx] if idx < len(margins_list) else None)
             if m:
                 raw_responses[c["instrument_key"]] = m
-        time.sleep(0.25)
+        time.sleep(0.2)
+
+    # Single-item fallback if any instrument was omitted from a batch
+    for c in contracts_sorted:
+        ikey = c["instrument_key"]
+        if ikey not in raw_responses:
+            try:
+                single_payload = {
+                    "instruments": [{
+                        "instrument_key": ikey,
+                        "quantity": c.get("apiLotQty", c["lotSize"]),
+                        "transaction_type": "SELL",
+                        "product": "D",
+                    }]
+                }
+                r_single = requests.post(MARGIN_API_URL, headers=HEADERS, json=single_payload, timeout=15)
+                if r_single.status_code == 200:
+                    m_list = r_single.json().get("data", {}).get("margins", [])
+                    if m_list:
+                        raw_responses[ikey] = m_list[0]
+                time.sleep(0.12)
+            except Exception:
+                pass
 
     enriched = []
-    prev_total_by_chain = {}
-
     for c in contracts_sorted:
         ikey = c["instrument_key"]
         ex = c["exchange"]
-        chain_key = (ex, c["symbol"], c["expiry"], c["type"])
         is_ex_open = live_open.get(ex, False)
 
         m = raw_responses.get(ikey)
@@ -429,14 +434,7 @@ def attach_upstox_margins(contracts, live_open):
         exp_val = float(m.get("exposure_margin", 0) or 0) if m else 0
         total_val = float(m.get("total_margin", 0) or 0) if m else 0
 
-        plausible_live = is_plausible_upstox_margin(c, span_val, total_val)
-        prev_total = prev_total_by_chain.get(chain_key)
-
-        if plausible_live and prev_total is not None and total_val > (prev_total * 1.005):
-            plausible_live = False
-
-        # 1. ONLY update last_valid_margins.json when the exchange is in a LIVE session
-        if is_ex_open and plausible_live:
+        if is_ex_open and total_val > 0:
             margin_cache[ikey] = {
                 "exchange": ex,
                 "spanMargin": round(span_val, 2),
@@ -444,7 +442,6 @@ def attach_upstox_margins(contracts, live_open):
                 "totalMarginPerLot": round(total_val, 2),
                 "cached_at_ist": now_ist_str,
             }
-            prev_total_by_chain[chain_key] = total_val
             enriched.append({
                 **c,
                 "spanMargin": round(span_val, 2),
@@ -454,23 +451,19 @@ def attach_upstox_margins(contracts, live_open):
                 "marginStatus": "OK",
                 "marginSource": "LIVE",
             })
-        # 2. On weekend/holiday (or manual off-hours run), prefer last trading session's saved Upstox margin
-        elif ikey in margin_cache:
+        elif ikey in margin_cache and margin_cache[ikey].get("totalMarginPerLot", 0) > 0:
             cached = margin_cache[ikey]
             c_total = cached["totalMarginPerLot"]
-            prev_total_by_chain[chain_key] = c_total
             enriched.append({
                 **c,
                 "spanMargin": cached["spanMargin"],
                 "exposureMargin": cached["exposureMargin"],
                 "totalMarginPerLot": c_total,
-                "roiPct": round((c["premiumPerLot"] / c_total) * 100, 2) if c_total > 0 else 0,
+                "roiPct": round((c["premiumPerLot"] / c_total) * 100, 2),
                 "marginStatus": "OK",
                 "marginSource": f"LAST SESSION ({cached.get('cached_at_ist', '')})",
             })
-        # 3. If no prior cache exists yet on a weekend/holiday, accept only if it passes anti-glitch checks
-        elif plausible_live:
-            prev_total_by_chain[chain_key] = total_val
+        elif total_val > 0:
             enriched.append({
                 **c,
                 "spanMargin": round(span_val, 2),
@@ -480,7 +473,6 @@ def attach_upstox_margins(contracts, live_open):
                 "marginStatus": "OK",
                 "marginSource": "OFF-HOURS",
             })
-        # 4. Reject glitched/wrong holiday margin so it never corrupts data.json or Best Pick
         else:
             enriched.append({
                 **c,
@@ -489,11 +481,12 @@ def attach_upstox_margins(contracts, live_open):
                 "totalMarginPerLot": None,
                 "roiPct": 0,
                 "marginStatus": "FAILED",
-                "marginError": "Wrong/glitched holiday margin rejected",
+                "marginError": "No margin returned by Upstox API",
             })
 
     save_margin_cache(margin_cache)
     return enriched
+
 
 if __name__ == "__main__":
     should_update_eq, should_update_com, live_open = check_segment_update_eligibility()
