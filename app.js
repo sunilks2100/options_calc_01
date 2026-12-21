@@ -29,6 +29,13 @@ function formatINR(num) {
   return "₹" + Math.round(num).toLocaleString("en-IN");
 }
 
+function formatLtpChange(c) {
+  if (typeof c.ltpChangePct !== "number" || isNaN(c.ltpChangePct)) return "";
+  const sign = c.ltpChangePct > 0 ? "+" : "";
+  const cls = c.ltpChangePct > 0 ? "pos" : c.ltpChangePct < 0 ? "neg" : "";
+  return ` <span class="ltp-chg ${cls}">(${sign}${c.ltpChangePct.toFixed(2)}%)</span>`;
+}
+
 function contractLabel(c) {
   return `${c.symbol} ${c.strike} ${c.type} ( Current Level: ${c.spot.toLocaleString("en-IN")})`;
 }
@@ -521,7 +528,7 @@ function renderScanner() {
     updateHeaderSpotLevel(best);
     document.getElementById("topPickTitle").textContent = `Best Pick: Sell ${best.sellableLots} Lot(s) of ${contractLabel(best)}`;
     document.getElementById("topPickDesc").innerHTML =
-      `<span class="dash-sep"> - </span>Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)} • ${best.otmPct.toFixed(2)}% OTM.`;
+      `<span class="dash-sep"> - </span>Expiry: ${best.expiry} (${best.expiryType}) • Lot Size: ${best.lotSize} • OI: ${(best.oi || 0).toLocaleString("en-IN")} • Vol: ${best.volume.toLocaleString("en-IN")} • LTP: ₹${best.ltp.toFixed(2)}${formatLtpChange(best)} • ${best.otmPct.toFixed(2)}% OTM.`;
     document.getElementById("topPickStats").innerHTML =
       `<div class="stat-box"><span>Margin / Lot</span><strong>${formatINR(best.totalMarginPerLot)}</strong></div>` +
       `<div class="stat-box"><span>Max Profit (${best.sellableLots} Lots)</span><strong style="color:var(--green)">${formatINR(best.totalMaxProfit)}</strong></div>` +
@@ -535,7 +542,7 @@ function renderScanner() {
         document.getElementById("lastLiquidPeTitle").textContent =
           `${headingPrefix}: Sell ${lastOpp.sellableLots} Lot(s) of ${contractLabel(lastOpp)}`;
         document.getElementById("lastLiquidPeDesc").innerHTML =
-          `<span class="dash-sep"> - </span>Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM.`;
+          `<span class="dash-sep"> - </span>Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)}${formatLtpChange(lastOpp)} • ${lastOpp.otmPct.toFixed(2)}% OTM.`;
         document.getElementById("lastLiquidPeStats").innerHTML =
           `<div class="stat-box"><strong>${formatINR(lastOpp.totalMarginPerLot)}</strong></div>` +
           `<div class="stat-box"><strong style="color:var(--accent)">${formatINR(lastOpp.maxProfit)}</strong></div>` +
@@ -543,7 +550,7 @@ function renderScanner() {
       } else {
         document.getElementById("lastLiquidPeTitle").textContent = `${headingPrefix}: ${contractLabel(lastOpp)}`;
         document.getElementById("lastLiquidPeDesc").innerHTML =
-          `<span class="dash-sep"> - </span>Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
+          `<span class="dash-sep"> - </span>Expiry: ${lastOpp.expiry} (${lastOpp.expiryType}) • Lot Size: ${lastOpp.lotSize} • OI: ${(lastOpp.oi || 0).toLocaleString("en-IN")} • Vol: ${lastOpp.volume.toLocaleString("en-IN")} • LTP: ₹${lastOpp.ltp.toFixed(2)}${formatLtpChange(lastOpp)} • ${lastOpp.otmPct.toFixed(2)}% OTM (Margin N/A off-hours).`;
         document.getElementById("lastLiquidPeStats").innerHTML =
           `<div class="stat-box"><strong>--</strong></div>` +
           `<div class="stat-box"><strong>--</strong></div>` +
@@ -562,11 +569,11 @@ function renderScanner() {
   tbody.innerHTML = pageSlice
     .map(row => {
       if (row.isFailed) {
-        return `<tr class="row-failed"><td>${row.exchange}</td><td>${row.symbol} ${row.strike} <span class="${row.type === "CE" ? "pill-ce" : "pill-pe"}">${row.type}</span></td><td>${row.expiry} <span class="tag-exp ${row.expiryType === "MONTHLY" ? "tag-monthly" : ""}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td>${row.lotSize}</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td></tr>`;
+        return `<tr class="row-failed"><td>${row.exchange}</td><td>${row.symbol} ${row.strike} <span class="${row.type === "CE" ? "pill-ce" : "pill-pe"}">${row.type}</span></td><td>${row.expiry} <span class="tag-exp ${row.expiryType === "MONTHLY" ? "tag-monthly" : ""}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}${formatLtpChange(row)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td>${row.lotSize}</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td><td class="na-cell">N/A</td></tr>`;
       }
       const src = row.marginSource || "LIVE";
       const breakdownTooltip = `SPAN ${formatINR(row.spanMargin || 0)} + ELM ${formatINR(row.exposureMargin || 0)}`;
-      return `<tr><td>${row.exchange}</td><td>${row.symbol} ${row.strike} <span class="${row.type === "CE" ? "pill-ce" : "pill-pe"}">${row.type}</span></td><td>${row.expiry} <span class="tag-exp ${row.expiryType === "MONTHLY" ? "tag-monthly" : ""}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td>${row.lotSize}</td><td title="${breakdownTooltip}"><span class="margin-hover">${formatINR(row.totalMarginPerLot)}</span> <span class="tag-src ${src !== "LIVE" ? "cached" : ""}">${src}</span></td><td>${row.sellableLots}</td><td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td><td>${row.roiPct.toFixed(2)}%</td></tr>`;
+      return `<tr><td>${row.exchange}</td><td>${row.symbol} ${row.strike} <span class="${row.type === "CE" ? "pill-ce" : "pill-pe"}">${row.type}</span></td><td>${row.expiry} <span class="tag-exp ${row.expiryType === "MONTHLY" ? "tag-monthly" : ""}">${row.expiryType}</span></td><td>${row.spot.toLocaleString("en-IN")}</td><td>${row.otmPct.toFixed(2)}%</td><td>₹${row.ltp.toFixed(2)}${formatLtpChange(row)}</td><td>${typeof row.oi === "number" ? row.oi.toLocaleString("en-IN") : "N/A"}</td><td>${row.volume.toLocaleString("en-IN")}</td><td>${row.lotSize}</td><td title="${breakdownTooltip}"><span class="margin-hover">${formatINR(row.totalMarginPerLot)}</span> <span class="tag-src ${src !== "LIVE" ? "cached" : ""}">${src}</span></td><td>${row.sellableLots}</td><td class="highlight-profit">${formatINR(row.totalMaxProfit)}</td><td>${row.roiPct.toFixed(2)}%</td></tr>`;
     })
     .join("");
 }
