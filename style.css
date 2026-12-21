@@ -194,6 +194,8 @@ tr.row-failed { background: #fffdf5; }
   .stats-grid { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: left; padding-top: 5px; border-top: 1px dashed #cbd5e1; }
   .secondary-pick .stats-grid { border-top: none; padding-top: 2px; }
   .pagination-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+  .pagination-controls { width: 100%; justify-content: space-between; }
+  .page-btn { min-width: 0; flex: 1; padding: 6px 12px; }
 }
 
 @media (max-width: 600px) {
