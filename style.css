@@ -122,9 +122,40 @@ tr.row-failed { background: #fffdf5; }
 .pagination-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 4px 10px; background: var(--header-bg); border-top: 1px solid var(--border); font-size: 0.74rem; line-height: 1.1; color: var(--muted); }
 .pagination-controls { grid-column: 2; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
 .page-range-right { grid-column: 3; text-align: right; white-space: nowrap; }
-.page-btn { padding: 2px 10px; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 0.73rem; line-height: 1.15; font-weight: 600; cursor: pointer; }
-.page-btn:hover:not(:disabled) { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.page-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f1f5f9; }
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 132px;
+  padding: 5px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #18c2d8 0%, #3d72b4 55%, #4a55a2 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+  transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.page-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.page-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
 .upcoming-expiries-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 4px 10px; background: #f1f5f9; border-top: 1px solid var(--border); font-size: 0.73rem; line-height: 1.15; }
 .upcoming-expiries-content { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; opacity: 1; transition: opacity 0.65s ease-in-out; }
