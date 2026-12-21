@@ -645,7 +645,7 @@ async function fetchFreshData() {
     const owner = host.split(".")[0];
     const repo = window.location.pathname.split("/").filter(Boolean)[0];
     if (owner && repo) {
-      urls.unshift(`https://githubusercontent.com{owner}/${repo}/main/data.json?t=${Date.now()}`);
+      urls.unshift(`${GH_RAW_BASE}/${owner}/${repo}/main/data.json?t=${Date.now()}`);
     }
   }
 
@@ -663,6 +663,7 @@ async function fetchFreshData() {
   }
   throw new Error("No contracts available");
 }
+
 
 async function silentBackgroundRefresh() {
   try {
