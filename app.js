@@ -664,7 +664,6 @@ async function fetchFreshData() {
   throw new Error("No contracts available");
 }
 
-
 async function silentBackgroundRefresh() {
   try {
     const savedSym = document.getElementById("symbolFilter").value;
