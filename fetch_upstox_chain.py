@@ -221,7 +221,7 @@ def load_upstox_instruments():
                         "strike": float(item.get("strike_price", 0) or 0),
                         "type": itype,
                         "lotSize": true_lot_mult,
-                        "apiLotQty": lot if lot > 0 else 1,
+                        "apiLotQty": 1,
                     })
 
     return lot_map, expiries_by_sym, mcx_options
@@ -368,7 +368,9 @@ def fetch_mcx_via_market_quotes(mcx_options):
 
 def attach_upstox_margins(contracts, live_open):
     """
-    100% pure Upstox Margin API values — zero local threshold or percentage checks.
+    100% pure Upstox Margin API values:
+    - Sends quantity=1 for MCX (Upstox Margin API expects lot count for MCX_FO, not mmBtu/barrel units)
+      and apiLotQty (lotSize) for NSE/BSE.
     - Updates last_valid_margins.json whenever the exchange is LIVE and Upstox returns total_margin > 0.
     - Falls back to last_valid_margins.json during off-hours/weekends/holidays.
     """
@@ -384,15 +386,15 @@ def attach_upstox_margins(contracts, live_open):
     batch_size = 20
     for i in range(0, len(contracts_sorted), batch_size):
         batch = contracts_sorted[i : i + batch_size]
-        instruments_payload = [
-            {
+        instruments_payload = []
+        for c in batch:
+            qty = 1 if c["exchange"] == "MCX" else c.get("apiLotQty", c["lotSize"])
+            instruments_payload.append({
                 "instrument_key": c["instrument_key"],
-                "quantity": c.get("apiLotQty", c["lotSize"]),
+                "quantity": qty,
                 "transaction_type": "SELL",
                 "product": "D",
-            }
-            for c in batch
-        ]
+            })
 
         try:
             resp = requests.post(MARGIN_API_URL, headers=HEADERS, json={"instruments": instruments_payload}, timeout=20)
@@ -414,10 +416,11 @@ def attach_upstox_margins(contracts, live_open):
         ikey = c["instrument_key"]
         if ikey not in raw_responses:
             try:
+                qty = 1 if c["exchange"] == "MCX" else c.get("apiLotQty", c["lotSize"])
                 single_payload = {
                     "instruments": [{
                         "instrument_key": ikey,
-                        "quantity": c.get("apiLotQty", c["lotSize"]),
+                        "quantity": qty,
                         "transaction_type": "SELL",
                         "product": "D",
                     }]
@@ -494,6 +497,7 @@ def attach_upstox_margins(contracts, live_open):
 
     save_margin_cache(margin_cache)
     return enriched
+
 
 
 if __name__ == "__main__":
