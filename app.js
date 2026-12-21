@@ -788,7 +788,29 @@ initData();
 setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
 setInterval(silentBackgroundRefresh, 60000);
 const WORKFLOW_FILE = "update-chain.yaml"; // <-- Match your exact .github/workflows/<filename>.yml
-const GH_PAT_KEY = "gh_actions_trigger_pat_v1";
+const GH_PAT_KEY = "gh_actions_trigger_pat_v2";
+
+async function resolveWorkflowId(owner, repo, token) {
+  const wfResp = await fetch(`https://github.com{owner}/${repo}/actions/workflows`, {
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json"
+    }
+  });
+  if (wfResp.status === 401 || wfResp.status === 403) {
+    try { localStorage.removeItem(GH_PAT_KEY); } catch (_) {}
+    throw new Error("Invalid or expired GitHub token. Click Refresh Data again to re-enter.");
+  }
+  if (!wfResp.ok) {
+    throw new Error(`Could not list workflows (HTTP ${wfResp.status}).`);
+  }
+  const data = await wfResp.json();
+  const activeWf = (data.workflows || []).find(w => w.state === "active");
+  if (!activeWf) {
+    throw new Error("No active GitHub Actions workflow found in this repository.");
+  }
+  return activeWf.id;
+}
 
 async function triggerWorkflowRefresh() {
   const btn = document.getElementById("manualRefreshBtn");
@@ -802,10 +824,11 @@ async function triggerWorkflowRefresh() {
   }
 
   let token = "";
-  try { token = localStorage.getItem(GH_PAT_KEY) || ""; } catch (_) {}
+  try { token = (localStorage.getItem(GH_PAT_KEY) || "").replace(/\s+/g, ""); } catch (_) {}
   if (!token) {
-    token = (window.prompt("Enter your Fine-Grained GitHub Token (Actions: Read & Write for this repo only):") || "").trim();
-    if (!token) return;
+    const entered = window.prompt("Enter your Fine-Grained GitHub Token (Actions: Read & Write for this repo only):");
+    if (!entered) return;
+    token = entered.replace(/\s+/g, "");
     try { localStorage.setItem(GH_PAT_KEY, token); } catch (_) {}
   }
 
@@ -814,7 +837,8 @@ async function triggerWorkflowRefresh() {
   btn.textContent = "⏳ Triggering...";
 
   try {
-    const dispatchUrl = `https://github.com{owner}/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
+    const workflowId = await resolveWorkflowId(owner, repo, token);
+    const dispatchUrl = `https://github.com{owner}/${repo}/actions/workflows/${workflowId}/dispatches`;
     const resp = await fetch(dispatchUrl, {
       method: "POST",
       headers: {
@@ -827,13 +851,12 @@ async function triggerWorkflowRefresh() {
 
     if (resp.status === 401 || resp.status === 403) {
       try { localStorage.removeItem(GH_PAT_KEY); } catch (_) {}
-      throw new Error("Invalid or expired GitHub token. Click Refresh Data again to re-enter.");
+      throw new Error("Token rejected (401/403). Click Refresh Data again to re-enter.");
     }
     if (!resp.ok) {
-      throw new Error(`GitHub API error (${resp.status}). Verify WORKFLOW_FILE name in app.js.`);
+      throw new Error(`GitHub dispatch error (HTTP ${resp.status}).`);
     }
 
-    // Poll every 5 seconds (up to 60 seconds) until data.json has a newer updated_at_ist timestamp
     for (let attempt = 1; attempt <= 12; attempt++) {
       btn.textContent = `⏳ Updating (${attempt * 5}s)...`;
       await new Promise(r => setTimeout(r, 5000));
@@ -845,7 +868,13 @@ async function triggerWorkflowRefresh() {
     }
     showAutoNotice("Workflow triggered — data will appear shortly.");
   } catch (err) {
-    showAutoNotice(err.message || "Failed to trigger workflow.");
+    const msg = (err && err.message) || "Failed to trigger workflow.";
+    if (msg.toLowerCase().includes("failed to fetch")) {
+      try { localStorage.removeItem(GH_PAT_KEY); } catch (_) {}
+      showAutoNotice("Network/CORS error calling github.com — check ad-blocker or re-enter token.");
+    } else {
+      showAutoNotice(msg);
+    }
   } finally {
     btn.disabled = false;
     btn.textContent = "↻ Refresh Data";
@@ -853,4 +882,3 @@ async function triggerWorkflowRefresh() {
 }
 
 document.getElementById("manualRefreshBtn").addEventListener("click", triggerWorkflowRefresh);
-
