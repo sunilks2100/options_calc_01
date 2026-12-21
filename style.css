@@ -130,20 +130,22 @@ tr.row-failed { background: #fffdf5; }
   min-width: 396px;
   padding: 6px 28px;
   border-radius: 999px;
-  border: none;
-  background: linear-gradient(90deg, #18c2d8 0%, #3d72b4 55%, #4a55a2 100%);
-  color: #ffffff;
+  border: 1px solid #7dd3fc;
+  background: #e0f2fe;
+  color: #0369a1;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
-  transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 1px 3px rgba(3, 105, 161, 0.12);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
 
 .page-btn:hover:not(:disabled) {
-  filter: brightness(1.07);
+  background: #bae6fd;
+  border-color: #38bdf8;
+  color: #0c4a6e;
   transform: translateY(-1px);
 }
 
@@ -152,7 +154,7 @@ tr.row-failed { background: #fffdf5; }
 }
 
 .page-btn:disabled {
-  opacity: 0.38;
+  opacity: 0.42;
   cursor: not-allowed;
   box-shadow: none;
 }
