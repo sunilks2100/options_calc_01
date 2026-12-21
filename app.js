@@ -639,13 +639,31 @@ function renderScanner() {
 }
 
 async function fetchFreshData() {
-  const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
-  if (!res.ok) throw new Error("data.json not available");
-  const payload = await res.json();
-  if (!payload.contracts || payload.contracts.length === 0) throw new Error("No contracts in data.json");
-  activeContracts = payload.contracts;
-  lastUpdatedAtIst = payload.updated_at_ist || "";
+  let urls = ["./data.json?t=" + Date.now()];
+  const host = window.location.hostname;
+  if (host.endsWith(".github.io")) {
+    const owner = host.split(".")[0];
+    const repo = window.location.pathname.split("/").filter(Boolean)[0];
+    if (owner && repo) {
+      urls.unshift(`https://githubusercontent.com{owner}/${repo}/main/data.json?t=${Date.now()}`);
+    }
+  }
+
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const payload = await res.json();
+      if (payload.contracts && payload.contracts.length > 0) {
+        activeContracts = payload.contracts;
+        lastUpdatedAtIst = payload.updated_at_ist || "";
+        return;
+      }
+    } catch (_) {}
+  }
+  throw new Error("No contracts available");
 }
+
 
 async function silentBackgroundRefresh() {
   try {
