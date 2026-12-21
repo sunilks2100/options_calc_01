@@ -787,3 +787,70 @@ document.addEventListener("visibilitychange", () => {
 initData();
 setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
 setInterval(silentBackgroundRefresh, 60000);
+const WORKFLOW_FILE = "update.yml"; // <-- Match your exact .github/workflows/<filename>.yml
+const GH_PAT_KEY = "gh_actions_trigger_pat_v1";
+
+async function triggerWorkflowRefresh() {
+  const btn = document.getElementById("manualRefreshBtn");
+  const host = window.location.hostname;
+  const owner = host.endsWith(".github.io") ? host.split(".")[0] : "";
+  const repo = host.endsWith(".github.io") ? window.location.pathname.split("/").filter(Boolean)[0] : "";
+
+  if (!owner || !repo) {
+    showAutoNotice("Manual workflow trigger works when hosted on GitHub Pages (*.github.io).");
+    return;
+  }
+
+  let token = "";
+  try { token = localStorage.getItem(GH_PAT_KEY) || ""; } catch (_) {}
+  if (!token) {
+    token = (window.prompt("Enter your Fine-Grained GitHub Token (Actions: Read & Write for this repo only):") || "").trim();
+    if (!token) return;
+    try { localStorage.setItem(GH_PAT_KEY, token); } catch (_) {}
+  }
+
+  const previousTimestamp = lastUpdatedAtIst;
+  btn.disabled = true;
+  btn.textContent = "⏳ Triggering...";
+
+  try {
+    const dispatchUrl = `https://github.com{owner}/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
+    const resp = await fetch(dispatchUrl, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ref: "main" })
+    });
+
+    if (resp.status === 401 || resp.status === 403) {
+      try { localStorage.removeItem(GH_PAT_KEY); } catch (_) {}
+      throw new Error("Invalid or expired GitHub token. Click Refresh Data again to re-enter.");
+    }
+    if (!resp.ok) {
+      throw new Error(`GitHub API error (${resp.status}). Verify WORKFLOW_FILE name in app.js.`);
+    }
+
+    // Poll every 5 seconds (up to 60 seconds) until data.json has a newer updated_at_ist timestamp
+    for (let attempt = 1; attempt <= 12; attempt++) {
+      btn.textContent = `⏳ Updating (${attempt * 5}s)...`;
+      await new Promise(r => setTimeout(r, 5000));
+      await silentBackgroundRefresh();
+      if (lastUpdatedAtIst && lastUpdatedAtIst !== previousTimestamp) {
+        showAutoNotice(`Live data refreshed (${lastUpdatedAtIst})!`);
+        return;
+      }
+    }
+    showAutoNotice("Workflow triggered — data will appear shortly.");
+  } catch (err) {
+    showAutoNotice(err.message || "Failed to trigger workflow.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "↻ Refresh Data";
+  }
+}
+
+document.getElementById("manualRefreshBtn").addEventListener("click", triggerWorkflowRefresh);
+
