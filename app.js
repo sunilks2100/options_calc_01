@@ -114,6 +114,28 @@ function getDaysUntilExpiry(expiryStr) {
   return Math.round((new Date(expiryStr + "T00:00:00") - today) / (1000 * 60 * 60 * 24));
 }
 
+function getWeeklySymbolSet() {
+  const set = new Set();
+  for (const c of activeContracts) {
+    if (isWithinOneMonth(c.expiry) && hasValidLiquidity(c) && (c.expiryType || "MONTHLY") === "WEEKLY") {
+      set.add(`${c.exchange}|${c.symbol}`);
+    }
+  }
+  return set;
+}
+
+function matchesExpiryTypeFilter(c, selectedExpType, weeklySymbols) {
+  const cType = c.expiryType || "MONTHLY";
+  if (selectedExpType === "MONTHLY") {
+    return cType === "MONTHLY";
+  }
+  // When WEEKLY is selected: include both WEEKLY and month-end MONTHLY expiries
+  // for underlyings that trade weekly contracts (e.g., NIFTY, SENSEX).
+  if (cType === "WEEKLY") return true;
+  const symSet = weeklySymbols || getWeeklySymbolSet();
+  return symSet.has(`${c.exchange}|${c.symbol}`);
+}
+
 function renderUpcomingExpiriesHtml() {
   const titleButtonHtml = `<span class="ticker-title-btn">Upcoming Expiries</span>`;
   if (!activeContracts || activeContracts.length === 0) {
@@ -294,6 +316,7 @@ function populateExpiryDateDropdown(preserveSelection) {
   const selectedExpType = document.getElementById("expiryTypeFilter").value;
   const dateSelect = document.getElementById("expiryDateFilter");
   const prevVal = dateSelect.value;
+  const weeklySymbols = getWeeklySymbolSet();
   const dates = [
     ...new Set(
       activeContracts
@@ -303,7 +326,7 @@ function populateExpiryDateDropdown(preserveSelection) {
             hasValidLiquidity(c) &&
             allowedEx.has(c.exchange) &&
             (selectedSym === "ALL" || c.symbol === selectedSym) &&
-            (c.expiryType || "MONTHLY") === selectedExpType
+            matchesExpiryTypeFilter(c, selectedExpType, weeklySymbols)
         )
         .map(c => c.expiry)
     )
@@ -351,6 +374,7 @@ function syncDependentFilters(changedControlId) {
     expSelect.value = "WEEKLY";
   }
   const selectedExp = expSelect.value;
+  const weeklySymbols = getWeeklySymbolSet();
   const matchingScope = activeContracts.filter(
     c =>
       isWithinOneMonth(c.expiry) &&
@@ -358,7 +382,7 @@ function syncDependentFilters(changedControlId) {
       allowedEx.has(c.exchange) &&
       (selectedSym === "ALL" || c.symbol === selectedSym)
   );
-  if (matchingScope.length > 0 && !matchingScope.some(c => (c.expiryType || "MONTHLY") === selectedExp)) {
+  if (matchingScope.length > 0 && !matchingScope.some(c => matchesExpiryTypeFilter(c, selectedExp, weeklySymbols))) {
     const hasMonthly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "MONTHLY");
     const hasWeekly = matchingScope.some(c => (c.expiryType || "MONTHLY") === "WEEKLY");
     const targetLabel = selectedSym !== "ALL" ? selectedSym : "selected exchange";
@@ -463,13 +487,14 @@ function renderScanner() {
   const typeFilter = document.getElementById("optionTypeFilter").value;
   const minVol = parseInt(document.getElementById("minVolumeInput").value, 10) || 0;
   const minOtm = Math.max(5.0, parseFloat(document.getElementById("minOtmInput").value) || 5.0);
+  const weeklySymbols = getWeeklySymbolSet();
 
   const validEvaluated = [];
   const failedCandidates = [];
   for (const c of activeContracts) {
     if (!isWithinOneMonth(c.expiry) || !hasValidLiquidity(c) || !allowedEx.has(c.exchange)) continue;
     if (symFilter !== "ALL" && c.symbol !== symFilter) continue;
-    if ((c.expiryType || "MONTHLY") !== expTypeFilter) continue;
+    if (!matchesExpiryTypeFilter(c, expTypeFilter, weeklySymbols)) continue;
     if (expDateFilter && expDateFilter !== "NONE" && c.expiry !== expDateFilter) continue;
     if (typeFilter !== "BOTH" && c.type !== typeFilter) continue;
     if (c.volume < minVol || c.otmPct < minOtm) continue;
@@ -500,7 +525,6 @@ function renderScanner() {
     });
   }
 
-  // Keep Best Pick ranked strictly by highest Max Profit descending
   const bestRanked = [...validEvaluated].sort((a, b) => b.totalMaxProfit - a.totalMaxProfit || b.roiPct - a.roiPct);
   failedCandidates.sort((a, b) => b.premiumPerLot - a.premiumPerLot);
 
@@ -579,7 +603,6 @@ function renderScanner() {
     }
   }
 
-  // Sort table rows by active sortField & sortDir (keep N/A margin rows at the bottom)
   const sortedValid = [...validEvaluated].sort((a, b) => {
     if (sortField === "strike") {
       const diff = a.strike - b.strike || a.symbol.localeCompare(b.symbol);
