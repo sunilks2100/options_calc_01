@@ -3,13 +3,18 @@ name: Auto-Update OTM Option Scanner (Upstox)
 on:
   workflow_dispatch:
   schedule:
-    # Every 5 mins from 8:45 AM IST (03:15 UTC) to 11:55 PM IST (18:25 UTC), Mon-Fri
-    - cron: "15-55/5 3 * * 1-5"
-    - cron: "*/5 4-17 * * 1-5"
-    - cron: "0-25/5 18 * * 1-5"
+    # Every 5 mins (offset by 2 mins to avoid :00/:05 queue spikes)
+    # From 8:47 AM IST (03:17 UTC) to 11:57 PM IST (18:27 UTC), Mon-Fri
+    - cron: "17-57/5 3 * * 1-5"
+    - cron: "2-57/5 4-17 * * 1-5"
+    - cron: "2-27/5 18 * * 1-5"
 
 permissions:
   contents: write
+
+concurrency:
+  group: upstox-data-updater
+  cancel-in-progress: false
 
 jobs:
   build-data:
@@ -37,5 +42,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
           git add data.json last_valid_margins.json
-          git diff --staged --quiet || git commit -m "chore: update Upstox option chain & margins"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update Upstox option chain & margins"
+            git pull --rebase origin main || true
+            git push
+          fi
