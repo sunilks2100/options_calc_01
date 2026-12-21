@@ -638,33 +638,89 @@ function renderScanner() {
     .join("");
 }
 
+const DATA_CACHE_KEY = "scannerLastPayload_v1";
+
+function loadCachedPayload() {
+  try {
+    const raw = localStorage.getItem(DATA_CACHE_KEY);
+    if (!raw) return false;
+    const payload = JSON.parse(raw);
+    if (payload.contracts && payload.contracts.length > 0) {
+      activeContracts = payload.contracts;
+      lastUpdatedAtIst = payload.updated_at_ist || "";
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
+function saveCachedPayload(payload) {
+  try {
+    localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(payload));
+  } catch (_) {}
+}
+
+async function fetchPayloadFromUrl(url, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const payload = await res.json();
+    if (!payload.contracts || payload.contracts.length === 0) throw new Error("Empty");
+    return payload;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchFreshData() {
-  let urls = ["./data.json?t=" + Date.now()];
+  const localUrl = "./data.json?t=" + Date.now();
   const host = window.location.hostname;
+  let rawUrl = "";
   if (host.endsWith(".github.io")) {
     const owner = host.split(".")[0];
     const repo = window.location.pathname.split("/").filter(Boolean)[0];
     if (owner && repo) {
-      urls.unshift(`${GH_RAW_BASE}/${owner}/${repo}/main/data.json?t=${Date.now()}`);
+      rawUrl = `${GH_RAW_BASE}/${owner}/${repo}/main/data.json?t=${Date.now()}`;
     }
   }
 
-  for (const url of urls) {
-    try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) continue;
-      const payload = await res.json();
-      if (payload.contracts && payload.contracts.length > 0) {
-        activeContracts = payload.contracts;
-        lastUpdatedAtIst = payload.updated_at_ist || "";
-        return;
-      }
-    } catch (_) {}
-  }
-  throw new Error("No contracts available");
+  const requests = [fetchPayloadFromUrl(localUrl, 8000)];
+  if (rawUrl) requests.push(fetchPayloadFromUrl(rawUrl, 8000));
+
+  const fastestPayload = await Promise.any(requests);
+  activeContracts = fastestPayload.contracts;
+  lastUpdatedAtIst = fastestPayload.updated_at_ist || "";
+  saveCachedPayload(fastestPayload);
 }
 
+async function initData() {
+  const hadCache = loadCachedPayload();
+  if (!restoreFilterState()) {
+    syncDependentFilters("init");
+  }
+  if (hadCache) {
+    renderScanner();
+    refreshUpcomingExpiriesTicker(false);
+  }
 
+  try {
+    await fetchFreshData();
+    if (!restoreFilterState()) {
+      syncDependentFilters("init");
+    }
+    renderScanner();
+    refreshUpcomingExpiriesTicker(false);
+  } catch (_) {
+    if (!hadCache) {
+      activeContracts = [];
+      lastUpdatedAtIst = "";
+      renderScanner();
+      refreshUpcomingExpiriesTicker(false);
+    }
+  }
+}
 async function silentBackgroundRefresh() {
   try {
     const savedSym = document.getElementById("symbolFilter").value;
@@ -680,20 +736,6 @@ async function silentBackgroundRefresh() {
     }
     renderScanner();
   } catch (_) {}
-}
-
-async function initData() {
-  try {
-    await fetchFreshData();
-  } catch (_) {
-    activeContracts = [];
-    lastUpdatedAtIst = "";
-  }
-  if (!restoreFilterState()) {
-    syncDependentFilters("init");
-  }
-  renderScanner();
-  refreshUpcomingExpiriesTicker(false);
 }
 
 document.querySelectorAll(".step-btn").forEach(btn => {
