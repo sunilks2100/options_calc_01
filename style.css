@@ -84,6 +84,9 @@ tr.row-failed { background: #fffdf5; }
 
 .pill-ce { color: #dc2626; font-weight: 600; }
 .pill-pe { color: #059669; font-weight: 600; }
+.ltp-chg { font-size: 0.72rem; font-weight: 600; margin-left: 3px; }
+.ltp-chg.pos { color: #059669; }
+.ltp-chg.neg { color: #dc2626; }
 .tag-exp { display: inline-block; font-size: 0.64rem; padding: 1px 5px; border-radius: 4px; font-weight: 600; margin-left: 4px; background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
 .tag-monthly { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
 .tag-src { display: inline-block; font-size: 0.6rem; padding: 1px 5px; border-radius: 3px; font-weight: 700; margin-left: 4px; background: #dcfce7; color: #166534; vertical-align: middle; }
