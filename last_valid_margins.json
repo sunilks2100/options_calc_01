@@ -100,16 +100,16 @@
   "MCX_FO|567592": {
     "exchange": "MCX",
     "spanMargin": 1001636.0,
-    "exposureMargin": 155445.0,
-    "totalMarginPerLot": 1157081.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155578.75,
+    "totalMarginPerLot": 1157214.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|567590": {
     "exchange": "MCX",
     "spanMargin": 1000986.0,
-    "exposureMargin": 155415.0,
-    "totalMarginPerLot": 1156401.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155552.5,
+    "totalMarginPerLot": 1156538.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|567588": {
     "exchange": "MCX",
@@ -121,9 +121,9 @@
   "MCX_FO|567586": {
     "exchange": "MCX",
     "spanMargin": 997986.0,
-    "exposureMargin": 155394.38,
-    "totalMarginPerLot": 1153380.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155536.88,
+    "totalMarginPerLot": 1153522.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|566352": {
     "exchange": "MCX",
@@ -135,30 +135,30 @@
   "MCX_FO|566346": {
     "exchange": "MCX",
     "spanMargin": 994986.0,
-    "exposureMargin": 155347.5,
-    "totalMarginPerLot": 1150333.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155506.25,
+    "totalMarginPerLot": 1150492.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|559998": {
     "exchange": "MCX",
     "spanMargin": 993636.0,
-    "exposureMargin": 155332.5,
-    "totalMarginPerLot": 1148968.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155493.75,
+    "totalMarginPerLot": 1149129.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|559988": {
     "exchange": "MCX",
     "spanMargin": 993236.0,
-    "exposureMargin": 155324.37,
-    "totalMarginPerLot": 1148560.37,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155485.0,
+    "totalMarginPerLot": 1148721.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|559978": {
     "exchange": "MCX",
-    "spanMargin": 999346.0,
-    "exposureMargin": 154940.63,
-    "totalMarginPerLot": 1154286.63,
-    "cached_at_ist": "2026-12-22 23:17 IST"
+    "spanMargin": 993336.0,
+    "exposureMargin": 155491.25,
+    "totalMarginPerLot": 1148827.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|580102": {
     "exchange": "MCX",
@@ -170,135 +170,135 @@
   "MCX_FO|592056": {
     "exchange": "MCX",
     "spanMargin": 1000836.0,
-    "exposureMargin": 155395.63,
-    "totalMarginPerLot": 1156231.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155556.25,
+    "totalMarginPerLot": 1156392.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593014": {
     "exchange": "MCX",
     "spanMargin": 996486.0,
-    "exposureMargin": 155356.88,
-    "totalMarginPerLot": 1151842.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155520.63,
+    "totalMarginPerLot": 1152006.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|594049": {
     "exchange": "MCX",
     "spanMargin": 995036.0,
-    "exposureMargin": 155340.0,
-    "totalMarginPerLot": 1150376.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155501.88,
+    "totalMarginPerLot": 1150537.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|594752": {
     "exchange": "MCX",
     "spanMargin": 993986.0,
-    "exposureMargin": 155328.13,
-    "totalMarginPerLot": 1149314.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155493.75,
+    "totalMarginPerLot": 1149479.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590770": {
     "exchange": "MCX",
-    "spanMargin": 93275.0,
-    "exposureMargin": 9293.69,
-    "totalMarginPerLot": 102568.69,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 85810.55,
+    "exposureMargin": 9341.06,
+    "totalMarginPerLot": 95151.61,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590769": {
     "exchange": "MCX",
     "spanMargin": 91695.0,
-    "exposureMargin": 9292.66,
-    "totalMarginPerLot": 100987.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9337.41,
+    "totalMarginPerLot": 101032.41,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590513": {
     "exchange": "MCX",
     "spanMargin": 90135.0,
-    "exposureMargin": 9291.75,
-    "totalMarginPerLot": 99426.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9336.41,
+    "totalMarginPerLot": 99471.41,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589939": {
     "exchange": "MCX",
     "spanMargin": 88572.5,
-    "exposureMargin": 9290.94,
-    "totalMarginPerLot": 97863.44,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9335.56,
+    "totalMarginPerLot": 97908.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589938": {
     "exchange": "MCX",
     "spanMargin": 87020.0,
-    "exposureMargin": 9290.13,
-    "totalMarginPerLot": 96310.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.63,
+    "totalMarginPerLot": 96354.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589937": {
     "exchange": "MCX",
     "spanMargin": 85480.0,
-    "exposureMargin": 9289.78,
-    "totalMarginPerLot": 94769.78,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.31,
+    "totalMarginPerLot": 94814.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589936": {
     "exchange": "MCX",
     "spanMargin": 83955.0,
-    "exposureMargin": 9289.53,
-    "totalMarginPerLot": 93244.53,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.88,
+    "totalMarginPerLot": 93288.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589562": {
     "exchange": "MCX",
     "spanMargin": 82435.0,
-    "exposureMargin": 9289.25,
-    "totalMarginPerLot": 91724.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.53,
+    "totalMarginPerLot": 91768.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589556": {
     "exchange": "MCX",
     "spanMargin": 85243.05,
-    "exposureMargin": 9288.22,
-    "totalMarginPerLot": 94531.27,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.72,
+    "totalMarginPerLot": 94575.77,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589555": {
     "exchange": "MCX",
     "spanMargin": 85235.55,
-    "exposureMargin": 9288.25,
-    "totalMarginPerLot": 94523.8,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.69,
+    "totalMarginPerLot": 94568.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589554": {
     "exchange": "MCX",
     "spanMargin": 85230.55,
-    "exposureMargin": 9288.09,
-    "totalMarginPerLot": 94518.64,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.59,
+    "totalMarginPerLot": 94563.14,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587918": {
     "exchange": "MCX",
     "spanMargin": 85225.55,
-    "exposureMargin": 9288.03,
-    "totalMarginPerLot": 94513.58,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.59,
+    "totalMarginPerLot": 94558.14,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587917": {
     "exchange": "MCX",
     "spanMargin": 85218.05,
-    "exposureMargin": 9288.06,
-    "totalMarginPerLot": 94506.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.63,
+    "totalMarginPerLot": 94550.68,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587916": {
     "exchange": "MCX",
     "spanMargin": 85213.05,
-    "exposureMargin": 9288.13,
-    "totalMarginPerLot": 94501.18,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.63,
+    "totalMarginPerLot": 94545.68,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587915": {
     "exchange": "MCX",
     "spanMargin": 85205.55,
-    "exposureMargin": 9288.0,
-    "totalMarginPerLot": 94493.55,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.63,
+    "totalMarginPerLot": 94538.18,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592248": {
     "exchange": "MCX",
@@ -331,142 +331,142 @@
   "MCX_FO|592674": {
     "exchange": "MCX",
     "spanMargin": 89018.05,
-    "exposureMargin": 9311.13,
-    "totalMarginPerLot": 98329.18,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9355.69,
+    "totalMarginPerLot": 98373.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592675": {
     "exchange": "MCX",
     "spanMargin": 88375.55,
-    "exposureMargin": 9306.09,
-    "totalMarginPerLot": 97681.64,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9350.78,
+    "totalMarginPerLot": 97726.33,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592676": {
     "exchange": "MCX",
     "spanMargin": 87700.55,
-    "exposureMargin": 9302.06,
-    "totalMarginPerLot": 97002.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9346.81,
+    "totalMarginPerLot": 97047.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592677": {
     "exchange": "MCX",
     "spanMargin": 87230.55,
-    "exposureMargin": 9298.44,
-    "totalMarginPerLot": 96528.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9344.06,
+    "totalMarginPerLot": 96574.61,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592678": {
     "exchange": "MCX",
     "spanMargin": 86805.55,
-    "exposureMargin": 9296.19,
-    "totalMarginPerLot": 96101.74,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9341.91,
+    "totalMarginPerLot": 96147.46,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592679": {
     "exchange": "MCX",
     "spanMargin": 86505.55,
-    "exposureMargin": 9294.69,
-    "totalMarginPerLot": 95800.24,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9340.03,
+    "totalMarginPerLot": 95845.58,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593474": {
     "exchange": "MCX",
     "spanMargin": 86263.05,
-    "exposureMargin": 9293.34,
-    "totalMarginPerLot": 95556.39,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9339.09,
+    "totalMarginPerLot": 95602.14,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593475": {
     "exchange": "MCX",
-    "spanMargin": 92460.0,
-    "exposureMargin": 9292.66,
-    "totalMarginPerLot": 101752.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 86045.55,
+    "exposureMargin": 9338.19,
+    "totalMarginPerLot": 95383.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593476": {
     "exchange": "MCX",
     "spanMargin": 90860.0,
-    "exposureMargin": 9291.69,
-    "totalMarginPerLot": 100151.69,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9335.5,
+    "totalMarginPerLot": 100195.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593477": {
     "exchange": "MCX",
     "spanMargin": 89270.0,
-    "exposureMargin": 9291.13,
-    "totalMarginPerLot": 98561.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.84,
+    "totalMarginPerLot": 98604.84,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593478": {
     "exchange": "MCX",
     "spanMargin": 87667.5,
-    "exposureMargin": 9290.53,
-    "totalMarginPerLot": 96958.03,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.34,
+    "totalMarginPerLot": 97001.84,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593479": {
     "exchange": "MCX",
     "spanMargin": 86135.0,
-    "exposureMargin": 9290.19,
-    "totalMarginPerLot": 95425.19,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.19,
+    "totalMarginPerLot": 95469.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593481": {
     "exchange": "MCX",
     "spanMargin": 83015.0,
-    "exposureMargin": 9289.16,
-    "totalMarginPerLot": 92304.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.22,
+    "totalMarginPerLot": 92348.22,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|594199": {
     "exchange": "MCX",
     "spanMargin": 78470.0,
-    "exposureMargin": 9288.66,
-    "totalMarginPerLot": 87758.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.25,
+    "totalMarginPerLot": 87803.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595248": {
     "exchange": "MCX",
-    "spanMargin": 77011.9,
-    "exposureMargin": 9288.31,
-    "totalMarginPerLot": 86300.21,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 83426.35,
+    "exposureMargin": 9332.88,
+    "totalMarginPerLot": 92759.22,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595253": {
     "exchange": "MCX",
     "spanMargin": 85213.05,
-    "exposureMargin": 9288.06,
-    "totalMarginPerLot": 94501.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.69,
+    "totalMarginPerLot": 94545.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595254": {
     "exchange": "MCX",
     "spanMargin": 85205.55,
-    "exposureMargin": 9288.06,
-    "totalMarginPerLot": 94493.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.72,
+    "totalMarginPerLot": 94538.27,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595704": {
     "exchange": "MCX",
     "spanMargin": 85205.55,
-    "exposureMargin": 9287.91,
-    "totalMarginPerLot": 94493.46,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.59,
+    "totalMarginPerLot": 94538.14,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|596082": {
     "exchange": "MCX",
     "spanMargin": 85168.05,
-    "exposureMargin": 9287.66,
-    "totalMarginPerLot": 94455.71,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.41,
+    "totalMarginPerLot": 94500.46,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|596084": {
     "exchange": "MCX",
     "spanMargin": 85170.55,
-    "exposureMargin": 9287.44,
-    "totalMarginPerLot": 94457.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.38,
+    "totalMarginPerLot": 94502.92,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "NSE_FO|60023": {
     "exchange": "NSE",
@@ -1219,416 +1219,416 @@
   },
   "MCX_FO|588679": {
     "exchange": "MCX",
-    "spanMargin": 241060.0,
-    "exposureMargin": 9643.75,
-    "totalMarginPerLot": 250703.75,
-    "cached_at_ist": "2026-12-22 10:07 IST"
+    "spanMargin": 262270.0,
+    "exposureMargin": 9630.63,
+    "totalMarginPerLot": 271900.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588678": {
     "exchange": "MCX",
     "spanMargin": 260270.0,
-    "exposureMargin": 9664.38,
-    "totalMarginPerLot": 269934.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9612.63,
+    "totalMarginPerLot": 269882.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588677": {
     "exchange": "MCX",
     "spanMargin": 258460.0,
-    "exposureMargin": 9650.0,
-    "totalMarginPerLot": 268110.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9598.25,
+    "totalMarginPerLot": 268058.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588676": {
     "exchange": "MCX",
     "spanMargin": 256660.0,
-    "exposureMargin": 9634.88,
-    "totalMarginPerLot": 266294.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9584.88,
+    "totalMarginPerLot": 266244.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588675": {
     "exchange": "MCX",
     "spanMargin": 255040.0,
-    "exposureMargin": 9624.63,
-    "totalMarginPerLot": 264664.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9574.5,
+    "totalMarginPerLot": 264614.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588674": {
     "exchange": "MCX",
     "spanMargin": 253480.0,
-    "exposureMargin": 9611.88,
-    "totalMarginPerLot": 263091.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9563.13,
+    "totalMarginPerLot": 263043.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588673": {
     "exchange": "MCX",
     "spanMargin": 252030.0,
-    "exposureMargin": 9600.38,
-    "totalMarginPerLot": 261630.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9555.13,
+    "totalMarginPerLot": 261585.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588672": {
     "exchange": "MCX",
     "spanMargin": 250660.0,
-    "exposureMargin": 9590.0,
-    "totalMarginPerLot": 260250.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9545.63,
+    "totalMarginPerLot": 260205.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588671": {
     "exchange": "MCX",
     "spanMargin": 249560.0,
-    "exposureMargin": 9582.38,
-    "totalMarginPerLot": 259142.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9538.88,
+    "totalMarginPerLot": 259098.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588670": {
     "exchange": "MCX",
     "spanMargin": 248490.0,
-    "exposureMargin": 9574.38,
-    "totalMarginPerLot": 258064.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9531.75,
+    "totalMarginPerLot": 258021.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588668": {
     "exchange": "MCX",
     "spanMargin": 246480.0,
-    "exposureMargin": 9560.5,
-    "totalMarginPerLot": 256040.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9519.25,
+    "totalMarginPerLot": 255999.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588666": {
     "exchange": "MCX",
     "spanMargin": 244860.0,
-    "exposureMargin": 9550.5,
-    "totalMarginPerLot": 254410.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9509.63,
+    "totalMarginPerLot": 254369.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588664": {
     "exchange": "MCX",
     "spanMargin": 243510.0,
-    "exposureMargin": 9540.38,
-    "totalMarginPerLot": 253050.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9502.13,
+    "totalMarginPerLot": 253012.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588658": {
     "exchange": "MCX",
     "spanMargin": 240550.0,
-    "exposureMargin": 9517.5,
-    "totalMarginPerLot": 250067.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9483.75,
+    "totalMarginPerLot": 250033.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588737": {
     "exchange": "MCX",
     "spanMargin": 238430.0,
-    "exposureMargin": 9499.38,
-    "totalMarginPerLot": 247929.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9470.75,
+    "totalMarginPerLot": 247900.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588847": {
     "exchange": "MCX",
     "spanMargin": 243930.0,
-    "exposureMargin": 9637.88,
-    "totalMarginPerLot": 253567.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9609.13,
+    "totalMarginPerLot": 253539.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588848": {
     "exchange": "MCX",
     "spanMargin": 243070.0,
-    "exposureMargin": 9621.75,
-    "totalMarginPerLot": 252691.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9592.63,
+    "totalMarginPerLot": 252662.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588849": {
     "exchange": "MCX",
     "spanMargin": 242340.0,
-    "exposureMargin": 9608.13,
-    "totalMarginPerLot": 251948.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9577.0,
+    "totalMarginPerLot": 251917.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588850": {
     "exchange": "MCX",
     "spanMargin": 241680.0,
-    "exposureMargin": 9593.75,
-    "totalMarginPerLot": 251273.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9565.25,
+    "totalMarginPerLot": 251245.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588851": {
     "exchange": "MCX",
     "spanMargin": 240990.0,
-    "exposureMargin": 9580.38,
-    "totalMarginPerLot": 250570.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9552.38,
+    "totalMarginPerLot": 250542.38,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588852": {
     "exchange": "MCX",
     "spanMargin": 240550.0,
-    "exposureMargin": 9569.63,
-    "totalMarginPerLot": 250119.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9541.63,
+    "totalMarginPerLot": 250091.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588853": {
     "exchange": "MCX",
     "spanMargin": 240140.0,
-    "exposureMargin": 9560.75,
-    "totalMarginPerLot": 249700.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9530.5,
+    "totalMarginPerLot": 249670.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588854": {
     "exchange": "MCX",
     "spanMargin": 239620.0,
-    "exposureMargin": 9550.63,
-    "totalMarginPerLot": 249170.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9522.88,
+    "totalMarginPerLot": 249142.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588855": {
     "exchange": "MCX",
     "spanMargin": 239420.0,
-    "exposureMargin": 9542.63,
-    "totalMarginPerLot": 248962.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9515.5,
+    "totalMarginPerLot": 248935.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588856": {
     "exchange": "MCX",
     "spanMargin": 239120.0,
-    "exposureMargin": 9535.13,
-    "totalMarginPerLot": 248655.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9508.25,
+    "totalMarginPerLot": 248628.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588858": {
     "exchange": "MCX",
     "spanMargin": 238590.0,
-    "exposureMargin": 9523.75,
-    "totalMarginPerLot": 248113.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9497.63,
+    "totalMarginPerLot": 248087.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588860": {
     "exchange": "MCX",
     "spanMargin": 237980.0,
-    "exposureMargin": 9514.0,
-    "totalMarginPerLot": 247494.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9488.0,
+    "totalMarginPerLot": 247468.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588861": {
     "exchange": "MCX",
     "spanMargin": 237740.0,
-    "exposureMargin": 9511.5,
-    "totalMarginPerLot": 247251.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9482.63,
+    "totalMarginPerLot": 247222.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588862": {
     "exchange": "MCX",
     "spanMargin": 237650.0,
-    "exposureMargin": 9509.0,
-    "totalMarginPerLot": 247159.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9483.0,
+    "totalMarginPerLot": 247133.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588870": {
     "exchange": "MCX",
     "spanMargin": 237020.0,
-    "exposureMargin": 9494.5,
-    "totalMarginPerLot": 246514.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9469.63,
+    "totalMarginPerLot": 246489.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588880": {
     "exchange": "MCX",
     "spanMargin": 236490.0,
-    "exposureMargin": 9486.38,
-    "totalMarginPerLot": 245976.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9461.75,
+    "totalMarginPerLot": 245951.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591703": {
     "exchange": "MCX",
     "spanMargin": 236330.0,
-    "exposureMargin": 9484.75,
-    "totalMarginPerLot": 245814.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9460.0,
+    "totalMarginPerLot": 245790.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588982": {
     "exchange": "MCX",
-    "spanMargin": 24160.0,
-    "exposureMargin": 965.48,
-    "totalMarginPerLot": 25125.48,
-    "cached_at_ist": "2026-12-22 10:07 IST"
+    "spanMargin": 26292.5,
+    "exposureMargin": 963.85,
+    "totalMarginPerLot": 27256.35,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588981": {
     "exchange": "MCX",
     "spanMargin": 26071.5,
-    "exposureMargin": 966.95,
-    "totalMarginPerLot": 27038.45,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 962.24,
+    "totalMarginPerLot": 27033.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588980": {
     "exchange": "MCX",
     "spanMargin": 25882.0,
-    "exposureMargin": 965.41,
-    "totalMarginPerLot": 26847.41,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 960.84,
+    "totalMarginPerLot": 26842.84,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588979": {
     "exchange": "MCX",
     "spanMargin": 25711.5,
-    "exposureMargin": 963.91,
-    "totalMarginPerLot": 26675.41,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 959.33,
+    "totalMarginPerLot": 26670.83,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588978": {
     "exchange": "MCX",
     "spanMargin": 25545.0,
-    "exposureMargin": 962.81,
-    "totalMarginPerLot": 26507.81,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 958.26,
+    "totalMarginPerLot": 26503.26,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588977": {
     "exchange": "MCX",
     "spanMargin": 25376.5,
-    "exposureMargin": 961.29,
-    "totalMarginPerLot": 26337.79,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 957.19,
+    "totalMarginPerLot": 26333.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588976": {
     "exchange": "MCX",
     "spanMargin": 25243.0,
-    "exposureMargin": 960.43,
-    "totalMarginPerLot": 26203.43,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 956.15,
+    "totalMarginPerLot": 26199.15,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588975": {
     "exchange": "MCX",
     "spanMargin": 25097.0,
-    "exposureMargin": 959.27,
-    "totalMarginPerLot": 26056.27,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 955.19,
+    "totalMarginPerLot": 26052.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588974": {
     "exchange": "MCX",
     "spanMargin": 24991.5,
-    "exposureMargin": 958.49,
-    "totalMarginPerLot": 25949.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 954.49,
+    "totalMarginPerLot": 25945.99,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588973": {
     "exchange": "MCX",
     "spanMargin": 24881.0,
-    "exposureMargin": 957.68,
-    "totalMarginPerLot": 25838.68,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 953.69,
+    "totalMarginPerLot": 25834.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588971": {
     "exchange": "MCX",
     "spanMargin": 24683.5,
-    "exposureMargin": 956.23,
-    "totalMarginPerLot": 25639.73,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 952.47,
+    "totalMarginPerLot": 25635.97,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588966": {
     "exchange": "MCX",
     "spanMargin": 24309.5,
-    "exposureMargin": 953.69,
-    "totalMarginPerLot": 25263.19,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 950.41,
+    "totalMarginPerLot": 25259.91,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588961": {
     "exchange": "MCX",
     "spanMargin": 24079.5,
-    "exposureMargin": 951.99,
-    "totalMarginPerLot": 25031.49,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 948.96,
+    "totalMarginPerLot": 25028.46,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589041": {
     "exchange": "MCX",
     "spanMargin": 23846.5,
-    "exposureMargin": 950.26,
-    "totalMarginPerLot": 24796.76,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 947.66,
+    "totalMarginPerLot": 24794.16,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589150": {
     "exchange": "MCX",
     "spanMargin": 24422.5,
-    "exposureMargin": 964.54,
-    "totalMarginPerLot": 25387.04,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 961.82,
+    "totalMarginPerLot": 25384.32,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589151": {
     "exchange": "MCX",
     "spanMargin": 24335.5,
-    "exposureMargin": 962.84,
-    "totalMarginPerLot": 25298.34,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 960.18,
+    "totalMarginPerLot": 25295.68,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589152": {
     "exchange": "MCX",
     "spanMargin": 24248.5,
-    "exposureMargin": 961.36,
-    "totalMarginPerLot": 25209.86,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 958.68,
+    "totalMarginPerLot": 25207.18,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589153": {
     "exchange": "MCX",
     "spanMargin": 24192.0,
-    "exposureMargin": 959.89,
-    "totalMarginPerLot": 25151.89,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 957.25,
+    "totalMarginPerLot": 25149.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589154": {
     "exchange": "MCX",
     "spanMargin": 24132.5,
-    "exposureMargin": 958.61,
-    "totalMarginPerLot": 25091.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 956.04,
+    "totalMarginPerLot": 25088.54,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589155": {
     "exchange": "MCX",
     "spanMargin": 24066.5,
-    "exposureMargin": 957.27,
-    "totalMarginPerLot": 25023.78,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 954.85,
+    "totalMarginPerLot": 25021.35,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589156": {
     "exchange": "MCX",
     "spanMargin": 24034.0,
-    "exposureMargin": 956.35,
-    "totalMarginPerLot": 24990.35,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 953.88,
+    "totalMarginPerLot": 24987.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589157": {
     "exchange": "MCX",
     "spanMargin": 23980.0,
-    "exposureMargin": 955.41,
-    "totalMarginPerLot": 24935.41,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 953.01,
+    "totalMarginPerLot": 24933.01,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589158": {
     "exchange": "MCX",
     "spanMargin": 23952.5,
-    "exposureMargin": 954.59,
-    "totalMarginPerLot": 24907.09,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 952.25,
+    "totalMarginPerLot": 24904.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589159": {
     "exchange": "MCX",
     "spanMargin": 23911.5,
-    "exposureMargin": 953.85,
-    "totalMarginPerLot": 24865.35,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 951.53,
+    "totalMarginPerLot": 24863.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589160": {
     "exchange": "MCX",
     "spanMargin": 23891.5,
-    "exposureMargin": 953.26,
-    "totalMarginPerLot": 24844.76,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 950.98,
+    "totalMarginPerLot": 24842.48,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589161": {
     "exchange": "MCX",
     "spanMargin": 23868.5,
-    "exposureMargin": 952.7,
-    "totalMarginPerLot": 24821.2,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 950.42,
+    "totalMarginPerLot": 24818.93,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589163": {
     "exchange": "MCX",
     "spanMargin": 23816.5,
-    "exposureMargin": 951.79,
-    "totalMarginPerLot": 24768.29,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 949.53,
+    "totalMarginPerLot": 24766.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589164": {
     "exchange": "MCX",
@@ -1640,219 +1640,219 @@
   "MCX_FO|589173": {
     "exchange": "MCX",
     "spanMargin": 23705.0,
-    "exposureMargin": 949.7,
-    "totalMarginPerLot": 24654.7,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 947.56,
+    "totalMarginPerLot": 24652.56,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589183": {
     "exchange": "MCX",
     "spanMargin": 23652.5,
-    "exposureMargin": 948.94,
-    "totalMarginPerLot": 24601.44,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.71,
+    "totalMarginPerLot": 24599.21,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591728": {
     "exchange": "MCX",
     "spanMargin": 23635.0,
-    "exposureMargin": 948.68,
-    "totalMarginPerLot": 24583.68,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.49,
+    "totalMarginPerLot": 24581.49,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592015": {
     "exchange": "MCX",
     "spanMargin": 23616.0,
-    "exposureMargin": 948.38,
-    "totalMarginPerLot": 24564.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.22,
+    "totalMarginPerLot": 24562.23,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|596796": {
     "exchange": "MCX",
     "spanMargin": 23610.5,
-    "exposureMargin": 948.44,
-    "totalMarginPerLot": 24558.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.19,
+    "totalMarginPerLot": 24556.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|566350": {
     "exchange": "MCX",
     "spanMargin": 995186.0,
-    "exposureMargin": 155353.13,
-    "totalMarginPerLot": 1150539.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155506.25,
+    "totalMarginPerLot": 1150692.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587366": {
     "exchange": "MCX",
     "spanMargin": 99210.8,
-    "exposureMargin": 15449.13,
-    "totalMarginPerLot": 114659.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15453.5,
+    "totalMarginPerLot": 114664.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587365": {
     "exchange": "MCX",
     "spanMargin": 99155.8,
-    "exposureMargin": 15448.5,
-    "totalMarginPerLot": 114604.3,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15453.0,
+    "totalMarginPerLot": 114608.8,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587364": {
     "exchange": "MCX",
     "spanMargin": 99095.8,
-    "exposureMargin": 15447.75,
-    "totalMarginPerLot": 114543.55,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15452.19,
+    "totalMarginPerLot": 114547.99,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587363": {
     "exchange": "MCX",
     "spanMargin": 99045.8,
-    "exposureMargin": 15447.25,
-    "totalMarginPerLot": 114493.05,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15451.88,
+    "totalMarginPerLot": 114497.67,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587362": {
     "exchange": "MCX",
     "spanMargin": 98995.8,
-    "exposureMargin": 15446.31,
-    "totalMarginPerLot": 114442.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15451.38,
+    "totalMarginPerLot": 114447.18,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587361": {
     "exchange": "MCX",
     "spanMargin": 98985.8,
-    "exposureMargin": 15446.0,
-    "totalMarginPerLot": 114431.8,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15451.25,
+    "totalMarginPerLot": 114437.05,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587360": {
     "exchange": "MCX",
     "spanMargin": 98940.8,
-    "exposureMargin": 15445.38,
-    "totalMarginPerLot": 114386.18,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15450.56,
+    "totalMarginPerLot": 114391.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587359": {
     "exchange": "MCX",
     "spanMargin": 98925.8,
-    "exposureMargin": 15445.31,
-    "totalMarginPerLot": 114371.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15450.44,
+    "totalMarginPerLot": 114376.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587358": {
     "exchange": "MCX",
     "spanMargin": 98885.8,
-    "exposureMargin": 15444.88,
-    "totalMarginPerLot": 114330.68,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15450.13,
+    "totalMarginPerLot": 114335.93,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587357": {
     "exchange": "MCX",
     "spanMargin": 98855.8,
-    "exposureMargin": 15444.63,
-    "totalMarginPerLot": 114300.43,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.81,
+    "totalMarginPerLot": 114305.61,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587356": {
     "exchange": "MCX",
     "spanMargin": 98830.8,
-    "exposureMargin": 15444.31,
-    "totalMarginPerLot": 114275.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.56,
+    "totalMarginPerLot": 114280.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587355": {
     "exchange": "MCX",
     "spanMargin": 98800.8,
-    "exposureMargin": 15443.94,
-    "totalMarginPerLot": 114244.74,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.44,
+    "totalMarginPerLot": 114250.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587354": {
     "exchange": "MCX",
     "spanMargin": 98780.8,
-    "exposureMargin": 15443.63,
-    "totalMarginPerLot": 114224.43,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.13,
+    "totalMarginPerLot": 114229.92,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587353": {
     "exchange": "MCX",
     "spanMargin": 98780.8,
-    "exposureMargin": 15444.44,
-    "totalMarginPerLot": 114225.24,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.13,
+    "totalMarginPerLot": 114229.93,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587352": {
     "exchange": "MCX",
     "spanMargin": 98755.8,
-    "exposureMargin": 15443.38,
-    "totalMarginPerLot": 114199.18,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.0,
+    "totalMarginPerLot": 114204.8,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587350": {
     "exchange": "MCX",
     "spanMargin": 98745.8,
-    "exposureMargin": 15442.88,
-    "totalMarginPerLot": 114188.68,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.88,
+    "totalMarginPerLot": 114194.68,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587349": {
     "exchange": "MCX",
     "spanMargin": 98730.8,
-    "exposureMargin": 15407.69,
-    "totalMarginPerLot": 114138.49,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 15448.5,
+    "totalMarginPerLot": 114179.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587348": {
     "exchange": "MCX",
     "spanMargin": 98755.8,
-    "exposureMargin": 15443.06,
-    "totalMarginPerLot": 114198.86,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.81,
+    "totalMarginPerLot": 114204.61,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587346": {
     "exchange": "MCX",
     "spanMargin": 98750.8,
-    "exposureMargin": 15443.0,
-    "totalMarginPerLot": 114193.8,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.69,
+    "totalMarginPerLot": 114199.49,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587345": {
     "exchange": "MCX",
     "spanMargin": 98745.8,
-    "exposureMargin": 15442.06,
-    "totalMarginPerLot": 114187.86,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.44,
+    "totalMarginPerLot": 114194.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587344": {
     "exchange": "MCX",
     "spanMargin": 98750.8,
-    "exposureMargin": 15442.13,
-    "totalMarginPerLot": 114192.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.5,
+    "totalMarginPerLot": 114199.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587342": {
     "exchange": "MCX",
     "spanMargin": 98745.8,
-    "exposureMargin": 15443.44,
-    "totalMarginPerLot": 114189.24,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.56,
+    "totalMarginPerLot": 114194.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587340": {
     "exchange": "MCX",
     "spanMargin": 98735.8,
-    "exposureMargin": 15441.88,
-    "totalMarginPerLot": 114177.67,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.38,
+    "totalMarginPerLot": 114184.18,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587338": {
     "exchange": "MCX",
     "spanMargin": 98740.8,
-    "exposureMargin": 15441.63,
-    "totalMarginPerLot": 114182.42,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.06,
+    "totalMarginPerLot": 114188.86,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587336": {
     "exchange": "MCX",
     "spanMargin": 98750.8,
-    "exposureMargin": 15442.25,
-    "totalMarginPerLot": 114193.05,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.44,
+    "totalMarginPerLot": 114199.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587334": {
     "exchange": "MCX",
@@ -1864,37 +1864,37 @@
   "MCX_FO|587332": {
     "exchange": "MCX",
     "spanMargin": 98735.8,
-    "exposureMargin": 15442.13,
-    "totalMarginPerLot": 114177.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.44,
+    "totalMarginPerLot": 114184.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587328": {
     "exchange": "MCX",
     "spanMargin": 98725.8,
-    "exposureMargin": 15441.75,
-    "totalMarginPerLot": 114167.55,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15447.88,
+    "totalMarginPerLot": 114173.68,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587386": {
     "exchange": "MCX",
     "spanMargin": 98690.8,
-    "exposureMargin": 15441.44,
-    "totalMarginPerLot": 114132.24,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15447.56,
+    "totalMarginPerLot": 114138.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587396": {
     "exchange": "MCX",
     "spanMargin": 98650.8,
-    "exposureMargin": 15441.19,
-    "totalMarginPerLot": 114091.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15447.63,
+    "totalMarginPerLot": 114098.43,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587406": {
     "exchange": "MCX",
     "spanMargin": 98620.8,
-    "exposureMargin": 15440.69,
-    "totalMarginPerLot": 114061.49,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15447.25,
+    "totalMarginPerLot": 114068.05,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591087": {
     "exchange": "MCX",
@@ -1913,205 +1913,205 @@
   "MCX_FO|591089": {
     "exchange": "MCX",
     "spanMargin": 99860.8,
-    "exposureMargin": 15449.94,
-    "totalMarginPerLot": 115310.74,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15455.13,
+    "totalMarginPerLot": 115315.93,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591090": {
     "exchange": "MCX",
     "spanMargin": 99570.8,
-    "exposureMargin": 15448.44,
-    "totalMarginPerLot": 115019.24,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15454.19,
+    "totalMarginPerLot": 115024.99,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591091": {
     "exchange": "MCX",
     "spanMargin": 99405.8,
-    "exposureMargin": 15447.25,
-    "totalMarginPerLot": 114853.05,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15453.31,
+    "totalMarginPerLot": 114859.11,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591092": {
     "exchange": "MCX",
     "spanMargin": 99255.8,
-    "exposureMargin": 15446.25,
-    "totalMarginPerLot": 114702.05,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15452.19,
+    "totalMarginPerLot": 114707.99,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591093": {
     "exchange": "MCX",
     "spanMargin": 99180.8,
-    "exposureMargin": 15445.69,
-    "totalMarginPerLot": 114626.49,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15451.63,
+    "totalMarginPerLot": 114632.43,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592086": {
     "exchange": "MCX",
     "spanMargin": 99085.8,
-    "exposureMargin": 15445.13,
-    "totalMarginPerLot": 114530.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15450.94,
+    "totalMarginPerLot": 114536.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592087": {
     "exchange": "MCX",
     "spanMargin": 98975.8,
-    "exposureMargin": 15444.13,
-    "totalMarginPerLot": 114419.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15450.06,
+    "totalMarginPerLot": 114425.86,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592089": {
     "exchange": "MCX",
     "spanMargin": 98845.8,
-    "exposureMargin": 15443.19,
-    "totalMarginPerLot": 114288.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.5,
+    "totalMarginPerLot": 114295.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592390": {
     "exchange": "MCX",
     "spanMargin": 98830.8,
-    "exposureMargin": 15443.63,
-    "totalMarginPerLot": 114274.43,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.38,
+    "totalMarginPerLot": 114280.18,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592391": {
     "exchange": "MCX",
     "spanMargin": 98790.8,
-    "exposureMargin": 15442.69,
-    "totalMarginPerLot": 114233.49,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.94,
+    "totalMarginPerLot": 114239.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592393": {
     "exchange": "MCX",
     "spanMargin": 98820.8,
-    "exposureMargin": 15442.81,
-    "totalMarginPerLot": 114263.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.06,
+    "totalMarginPerLot": 114269.86,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593149": {
     "exchange": "MCX",
     "spanMargin": 98830.8,
-    "exposureMargin": 15442.94,
-    "totalMarginPerLot": 114273.74,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.13,
+    "totalMarginPerLot": 114279.93,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593151": {
     "exchange": "MCX",
     "spanMargin": 98825.8,
-    "exposureMargin": 15442.75,
-    "totalMarginPerLot": 114268.55,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.0,
+    "totalMarginPerLot": 114274.8,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593153": {
     "exchange": "MCX",
     "spanMargin": 98525.8,
-    "exposureMargin": 15458.56,
-    "totalMarginPerLot": 113984.36,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15464.94,
+    "totalMarginPerLot": 113990.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593155": {
     "exchange": "MCX",
     "spanMargin": 98810.8,
-    "exposureMargin": 15442.56,
-    "totalMarginPerLot": 114253.36,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.81,
+    "totalMarginPerLot": 114259.61,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|594119": {
     "exchange": "MCX",
     "spanMargin": 98780.8,
-    "exposureMargin": 15442.44,
-    "totalMarginPerLot": 114223.24,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.5,
+    "totalMarginPerLot": 114229.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|594927": {
     "exchange": "MCX",
     "spanMargin": 98740.8,
-    "exposureMargin": 15441.94,
-    "totalMarginPerLot": 114182.74,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15448.5,
+    "totalMarginPerLot": 114189.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586760": {
     "exchange": "MCX",
     "spanMargin": 15412.5,
-    "exposureMargin": 1023.28,
-    "totalMarginPerLot": 16435.78,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 16432.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586759": {
     "exchange": "MCX",
     "spanMargin": 14750.0,
-    "exposureMargin": 1023.13,
-    "totalMarginPerLot": 15773.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 15769.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586758": {
     "exchange": "MCX",
     "spanMargin": 14400.0,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 15422.97,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 15419.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586757": {
     "exchange": "MCX",
     "spanMargin": 14087.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 15110.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 15107.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586756": {
     "exchange": "MCX",
     "spanMargin": 13550.0,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 14572.97,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 14569.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586755": {
     "exchange": "MCX",
     "spanMargin": 13287.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 14310.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 14307.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586795": {
     "exchange": "MCX",
     "spanMargin": 12775.0,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 13797.97,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 13794.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586796": {
     "exchange": "MCX",
     "spanMargin": 12512.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 13535.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 13532.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586797": {
     "exchange": "MCX",
     "spanMargin": 12012.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 13035.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 13032.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586583": {
     "exchange": "MCX",
     "spanMargin": 11762.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 12785.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 12782.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586798": {
     "exchange": "MCX",
     "spanMargin": 11262.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 12285.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 12282.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586799": {
     "exchange": "MCX",
     "spanMargin": 11012.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 12035.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 12032.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586800": {
     "exchange": "MCX",
@@ -2123,198 +2123,198 @@
   "MCX_FO|586801": {
     "exchange": "MCX",
     "spanMargin": 10262.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11285.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11282.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586802": {
     "exchange": "MCX",
     "spanMargin": 9762.5,
-    "exposureMargin": 1028.59,
-    "totalMarginPerLot": 10791.09,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 10782.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586803": {
     "exchange": "MCX",
-    "spanMargin": 10672.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11695.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 9512.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 10532.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586804": {
     "exchange": "MCX",
-    "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 9012.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 10032.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586805": {
     "exchange": "MCX",
-    "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 8762.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 9782.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586806": {
     "exchange": "MCX",
-    "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 8532.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 9552.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586807": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586808": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1028.59,
-    "totalMarginPerLot": 11831.09,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586809": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586811": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586813": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586815": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586819": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586829": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586848": {
     "exchange": "MCX",
     "spanMargin": 10827.5,
-    "exposureMargin": 1022.81,
-    "totalMarginPerLot": 11850.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11847.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586849": {
     "exchange": "MCX",
     "spanMargin": 10815.0,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11837.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11834.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586850": {
     "exchange": "MCX",
     "spanMargin": 10815.0,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11837.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11834.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586851": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586852": {
     "exchange": "MCX",
-    "spanMargin": 12512.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 13535.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586853": {
     "exchange": "MCX",
-    "spanMargin": 12262.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 13285.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586854": {
     "exchange": "MCX",
-    "spanMargin": 11762.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 12785.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586855": {
     "exchange": "MCX",
-    "spanMargin": 11512.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 12535.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586857": {
     "exchange": "MCX",
-    "spanMargin": 10762.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 11785.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586858": {
     "exchange": "MCX",
-    "spanMargin": 10262.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 11285.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586859": {
     "exchange": "MCX",
-    "spanMargin": 10012.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 11035.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586861": {
     "exchange": "MCX",
-    "spanMargin": 9262.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 10285.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586863": {
     "exchange": "MCX",
-    "spanMargin": 8662.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 9685.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586869": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1028.59,
-    "totalMarginPerLot": 11831.09,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590358": {
     "exchange": "MCX",
@@ -2326,177 +2326,177 @@
   "MCX_FO|590362": {
     "exchange": "MCX",
     "spanMargin": 15240.0,
-    "exposureMargin": 984.22,
-    "totalMarginPerLot": 16224.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 975.31,
+    "totalMarginPerLot": 16215.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590364": {
     "exchange": "MCX",
     "spanMargin": 14677.5,
-    "exposureMargin": 977.81,
-    "totalMarginPerLot": 15655.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 968.75,
+    "totalMarginPerLot": 15646.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590366": {
     "exchange": "MCX",
     "spanMargin": 14177.5,
-    "exposureMargin": 971.56,
-    "totalMarginPerLot": 15149.06,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 962.97,
+    "totalMarginPerLot": 15140.47,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590368": {
     "exchange": "MCX",
     "spanMargin": 13752.5,
-    "exposureMargin": 966.25,
-    "totalMarginPerLot": 14718.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 957.81,
+    "totalMarginPerLot": 14710.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590372": {
     "exchange": "MCX",
     "spanMargin": 13127.5,
-    "exposureMargin": 958.13,
-    "totalMarginPerLot": 14085.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 949.84,
+    "totalMarginPerLot": 14077.34,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590374": {
     "exchange": "MCX",
     "spanMargin": 12890.0,
-    "exposureMargin": 955.31,
-    "totalMarginPerLot": 13845.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 947.03,
+    "totalMarginPerLot": 13837.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590376": {
     "exchange": "MCX",
     "spanMargin": 12690.0,
-    "exposureMargin": 952.66,
-    "totalMarginPerLot": 13642.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 944.69,
+    "totalMarginPerLot": 13634.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590386": {
     "exchange": "MCX",
     "spanMargin": 11865.0,
-    "exposureMargin": 942.97,
-    "totalMarginPerLot": 12807.97,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 935.0,
+    "totalMarginPerLot": 12800.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590405": {
     "exchange": "MCX",
     "spanMargin": 13902.5,
-    "exposureMargin": 967.66,
-    "totalMarginPerLot": 14870.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 963.28,
+    "totalMarginPerLot": 14865.78,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590407": {
     "exchange": "MCX",
     "spanMargin": 12927.5,
-    "exposureMargin": 955.47,
-    "totalMarginPerLot": 13882.97,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 949.84,
+    "totalMarginPerLot": 13877.34,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590409": {
     "exchange": "MCX",
     "spanMargin": 12165.0,
-    "exposureMargin": 945.94,
-    "totalMarginPerLot": 13110.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 940.47,
+    "totalMarginPerLot": 13105.47,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586592": {
     "exchange": "MCX",
-    "spanMargin": 56012.5,
-    "exposureMargin": 5114.06,
-    "totalMarginPerLot": 61126.56,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 71063.11,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 76162.33,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586591": {
     "exchange": "MCX",
-    "spanMargin": 64988.01,
-    "exposureMargin": 5112.5,
-    "totalMarginPerLot": 70100.51,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 75096.76,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 80195.98,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586590": {
     "exchange": "MCX",
-    "spanMargin": 72509.21,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 77620.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 72096.76,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 77195.98,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586589": {
     "exchange": "MCX",
-    "spanMargin": 65701.78,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 70813.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 69537.58,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 74636.8,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586588": {
     "exchange": "MCX",
-    "spanMargin": 64289.26,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 69400.98,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 67092.36,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 72191.58,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586587": {
     "exchange": "MCX",
-    "spanMargin": 63763.14,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 68874.86,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 65929.3,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 71028.52,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586627": {
     "exchange": "MCX",
-    "spanMargin": 61890.23,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 67001.95,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 63497.84,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 68597.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586628": {
     "exchange": "MCX",
-    "spanMargin": 58166.17,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 63277.89,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 61777.7,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 66876.92,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586629": {
     "exchange": "MCX",
-    "spanMargin": 56002.12,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 61113.84,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 59290.92,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 64390.14,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586581": {
     "exchange": "MCX",
-    "spanMargin": 55022.61,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 60134.33,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 58092.32,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 63191.54,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586630": {
     "exchange": "MCX",
-    "spanMargin": 52878.02,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 57989.74,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 55659.85,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 60759.07,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586631": {
     "exchange": "MCX",
-    "spanMargin": 55062.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 60174.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 54454.52,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59553.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586632": {
     "exchange": "MCX",
-    "spanMargin": 52962.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 58074.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 51770.09,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 56869.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586633": {
     "exchange": "MCX",
-    "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 50538.95,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 55638.17,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586634": {
     "exchange": "MCX",
@@ -2507,10 +2507,10 @@
   },
   "MCX_FO|586635": {
     "exchange": "MCX",
-    "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 46845.55,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 51944.77,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586636": {
     "exchange": "MCX",
@@ -2521,17 +2521,17 @@
   },
   "MCX_FO|586637": {
     "exchange": "MCX",
-    "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 43152.16,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 48251.37,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586638": {
     "exchange": "MCX",
-    "spanMargin": 54012.5,
-    "exposureMargin": 5142.97,
-    "totalMarginPerLot": 59155.47,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "spanMargin": 40689.89,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 45789.11,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586639": {
     "exchange": "MCX",
@@ -2543,9 +2543,9 @@
   "MCX_FO|586641": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586643": {
     "exchange": "MCX",
@@ -2578,9 +2578,9 @@
   "MCX_FO|586647": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586649": {
     "exchange": "MCX",
@@ -2592,9 +2592,9 @@
   "MCX_FO|586651": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586654": {
     "exchange": "MCX",
@@ -2606,9 +2606,9 @@
   "MCX_FO|586659": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586661": {
     "exchange": "MCX",
@@ -2620,72 +2620,72 @@
   "MCX_FO|586680": {
     "exchange": "MCX",
     "spanMargin": 54137.5,
-    "exposureMargin": 5112.5,
-    "totalMarginPerLot": 59250.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59236.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586681": {
     "exchange": "MCX",
     "spanMargin": 54075.0,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59186.72,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59174.22,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586682": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586683": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586684": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586685": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586686": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586687": {
     "exchange": "MCX",
-    "spanMargin": 57562.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 62674.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 54012.5,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586688": {
     "exchange": "MCX",
-    "spanMargin": 57625.0,
-    "exposureMargin": 5214.84,
-    "totalMarginPerLot": 62839.84,
-    "cached_at_ist": "2026-12-22 23:17 IST"
+    "spanMargin": 54012.5,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586689": {
     "exchange": "MCX",
-    "spanMargin": 56375.0,
-    "exposureMargin": 5214.84,
-    "totalMarginPerLot": 61589.84,
-    "cached_at_ist": "2026-12-22 23:17 IST"
+    "spanMargin": 54012.5,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586690": {
     "exchange": "MCX",
@@ -2704,16 +2704,16 @@
   "MCX_FO|586693": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586695": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586701": {
     "exchange": "MCX",
@@ -2724,171 +2724,171 @@
   },
   "MCX_FO|590192": {
     "exchange": "MCX",
-    "spanMargin": 80525.0,
-    "exposureMargin": 4911.72,
-    "totalMarginPerLot": 85436.72,
-    "cached_at_ist": "2026-12-22 10:07 IST"
+    "spanMargin": 83012.5,
+    "exposureMargin": 4959.38,
+    "totalMarginPerLot": 87971.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590196": {
     "exchange": "MCX",
     "spanMargin": 76325.0,
-    "exposureMargin": 4925.78,
-    "totalMarginPerLot": 81250.78,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4878.13,
+    "totalMarginPerLot": 81203.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590198": {
     "exchange": "MCX",
     "spanMargin": 73512.5,
-    "exposureMargin": 4889.06,
-    "totalMarginPerLot": 78401.56,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4846.09,
+    "totalMarginPerLot": 78358.59,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590200": {
     "exchange": "MCX",
     "spanMargin": 70950.0,
-    "exposureMargin": 4860.16,
-    "totalMarginPerLot": 75810.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4817.19,
+    "totalMarginPerLot": 75767.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590202": {
     "exchange": "MCX",
     "spanMargin": 69012.5,
-    "exposureMargin": 4832.81,
-    "totalMarginPerLot": 73845.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4792.97,
+    "totalMarginPerLot": 73805.47,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590204": {
     "exchange": "MCX",
     "spanMargin": 67325.0,
-    "exposureMargin": 4810.16,
-    "totalMarginPerLot": 72135.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4770.31,
+    "totalMarginPerLot": 72095.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590206": {
     "exchange": "MCX",
     "spanMargin": 65825.0,
-    "exposureMargin": 4792.19,
-    "totalMarginPerLot": 70617.19,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4752.34,
+    "totalMarginPerLot": 70577.34,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590208": {
     "exchange": "MCX",
     "spanMargin": 64637.5,
-    "exposureMargin": 4776.56,
-    "totalMarginPerLot": 69414.06,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4735.16,
+    "totalMarginPerLot": 69372.66,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590210": {
     "exchange": "MCX",
     "spanMargin": 63575.0,
-    "exposureMargin": 4764.06,
-    "totalMarginPerLot": 68339.06,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4724.22,
+    "totalMarginPerLot": 68299.22,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590220": {
     "exchange": "MCX",
     "spanMargin": 59387.5,
-    "exposureMargin": 4713.28,
-    "totalMarginPerLot": 64100.78,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4676.56,
+    "totalMarginPerLot": 64064.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590230": {
     "exchange": "MCX",
     "spanMargin": 57262.5,
-    "exposureMargin": 4687.5,
-    "totalMarginPerLot": 61950.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4651.56,
+    "totalMarginPerLot": 61914.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590239": {
     "exchange": "MCX",
     "spanMargin": 69700.0,
-    "exposureMargin": 4838.28,
-    "totalMarginPerLot": 74538.28,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4816.41,
+    "totalMarginPerLot": 74516.41,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590240": {
     "exchange": "MCX",
     "spanMargin": 67012.5,
-    "exposureMargin": 4810.94,
-    "totalMarginPerLot": 71823.44,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4779.69,
+    "totalMarginPerLot": 71792.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590241": {
     "exchange": "MCX",
     "spanMargin": 64700.0,
-    "exposureMargin": 4780.47,
-    "totalMarginPerLot": 69480.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4750.78,
+    "totalMarginPerLot": 69450.78,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590243": {
     "exchange": "MCX",
     "spanMargin": 60825.0,
-    "exposureMargin": 4731.25,
-    "totalMarginPerLot": 65556.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4701.56,
+    "totalMarginPerLot": 65526.56,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590245": {
     "exchange": "MCX",
     "spanMargin": 58012.5,
-    "exposureMargin": 4698.44,
-    "totalMarginPerLot": 62710.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4667.19,
+    "totalMarginPerLot": 62679.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590246": {
     "exchange": "MCX",
     "spanMargin": 57012.5,
-    "exposureMargin": 4685.16,
-    "totalMarginPerLot": 61697.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4653.91,
+    "totalMarginPerLot": 61666.41,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590490": {
     "exchange": "MCX",
     "spanMargin": 567285.0,
-    "exposureMargin": 55170.38,
-    "totalMarginPerLot": 622455.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55493.25,
+    "totalMarginPerLot": 622778.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589848": {
     "exchange": "MCX",
     "spanMargin": 520560.0,
-    "exposureMargin": 55146.94,
-    "totalMarginPerLot": 575706.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55468.31,
+    "totalMarginPerLot": 576028.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589390": {
     "exchange": "MCX",
     "spanMargin": 475125.0,
-    "exposureMargin": 55138.69,
-    "totalMarginPerLot": 530263.69,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55459.13,
+    "totalMarginPerLot": 530584.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587733": {
     "exchange": "MCX",
-    "spanMargin": 505932.0,
-    "exposureMargin": 55136.81,
-    "totalMarginPerLot": 561068.81,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 430005.0,
+    "exposureMargin": 55456.88,
+    "totalMarginPerLot": 485461.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587728": {
     "exchange": "MCX",
-    "spanMargin": 505827.0,
-    "exposureMargin": 55136.25,
-    "totalMarginPerLot": 560963.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 384960.0,
+    "exposureMargin": 55456.5,
+    "totalMarginPerLot": 440416.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|580261": {
     "exchange": "MCX",
     "spanMargin": 505677.0,
-    "exposureMargin": 55134.38,
-    "totalMarginPerLot": 560811.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55455.19,
+    "totalMarginPerLot": 561132.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|577494": {
     "exchange": "MCX",
     "spanMargin": 505557.0,
-    "exposureMargin": 55132.69,
-    "totalMarginPerLot": 560689.69,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55453.69,
+    "totalMarginPerLot": 561010.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|577489": {
     "exchange": "MCX",
@@ -2900,23 +2900,23 @@
   "MCX_FO|577484": {
     "exchange": "MCX",
     "spanMargin": 505377.0,
-    "exposureMargin": 55131.75,
-    "totalMarginPerLot": 560508.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55452.56,
+    "totalMarginPerLot": 560829.56,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|567818": {
     "exchange": "MCX",
     "spanMargin": 505257.0,
-    "exposureMargin": 55131.75,
-    "totalMarginPerLot": 560388.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55452.94,
+    "totalMarginPerLot": 560709.94,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|566598": {
     "exchange": "MCX",
     "spanMargin": 505212.0,
-    "exposureMargin": 55133.63,
-    "totalMarginPerLot": 560345.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55453.13,
+    "totalMarginPerLot": 560665.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592195": {
     "exchange": "MCX",
@@ -2941,108 +2941,108 @@
   },
   "MCX_FO|592497": {
     "exchange": "MCX",
-    "spanMargin": 546898.8,
-    "exposureMargin": 56500.69,
-    "totalMarginPerLot": 603399.49,
-    "cached_at_ist": "2026-12-21 18:28 IST"
+    "spanMargin": 529992.0,
+    "exposureMargin": 55590.19,
+    "totalMarginPerLot": 585582.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592498": {
     "exchange": "MCX",
     "spanMargin": 525657.0,
-    "exposureMargin": 55257.0,
-    "totalMarginPerLot": 580914.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55555.88,
+    "totalMarginPerLot": 581212.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592502": {
     "exchange": "MCX",
     "spanMargin": 513732.0,
-    "exposureMargin": 55181.63,
-    "totalMarginPerLot": 568913.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55489.88,
+    "totalMarginPerLot": 569221.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593273": {
     "exchange": "MCX",
     "spanMargin": 508722.0,
-    "exposureMargin": 55525.13,
-    "totalMarginPerLot": 564247.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55846.88,
+    "totalMarginPerLot": 564568.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593276": {
     "exchange": "MCX",
     "spanMargin": 508242.0,
-    "exposureMargin": 55150.88,
-    "totalMarginPerLot": 563392.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55467.19,
+    "totalMarginPerLot": 563709.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|593281": {
     "exchange": "MCX",
     "spanMargin": 506817.0,
-    "exposureMargin": 55142.06,
-    "totalMarginPerLot": 561959.06,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55461.56,
+    "totalMarginPerLot": 562278.56,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595050": {
     "exchange": "MCX",
     "spanMargin": 506322.0,
-    "exposureMargin": 55138.88,
-    "totalMarginPerLot": 561460.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55459.69,
+    "totalMarginPerLot": 561781.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595668": {
     "exchange": "MCX",
     "spanMargin": 505722.0,
-    "exposureMargin": 55135.31,
-    "totalMarginPerLot": 560857.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55455.94,
+    "totalMarginPerLot": 561177.94,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595994": {
     "exchange": "MCX",
     "spanMargin": 505632.0,
-    "exposureMargin": 55134.94,
-    "totalMarginPerLot": 560766.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55455.75,
+    "totalMarginPerLot": 561087.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589561": {
     "exchange": "MCX",
     "spanMargin": 80930.0,
-    "exposureMargin": 9288.91,
-    "totalMarginPerLot": 90218.91,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.31,
+    "totalMarginPerLot": 90263.31,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589560": {
     "exchange": "MCX",
     "spanMargin": 79415.0,
-    "exposureMargin": 9288.56,
-    "totalMarginPerLot": 88703.56,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.09,
+    "totalMarginPerLot": 88748.09,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589559": {
     "exchange": "MCX",
-    "spanMargin": 77902.5,
-    "exposureMargin": 9288.44,
-    "totalMarginPerLot": 87190.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 84473.0,
+    "exposureMargin": 9333.06,
+    "totalMarginPerLot": 93806.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589558": {
     "exchange": "MCX",
-    "spanMargin": 84359.1,
-    "exposureMargin": 9288.34,
-    "totalMarginPerLot": 93647.44,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 85253.05,
+    "exposureMargin": 9332.94,
+    "totalMarginPerLot": 94585.99,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589557": {
     "exchange": "MCX",
     "spanMargin": 85248.05,
-    "exposureMargin": 9288.41,
-    "totalMarginPerLot": 94536.46,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.81,
+    "totalMarginPerLot": 94580.86,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587914": {
     "exchange": "MCX",
     "spanMargin": 85200.55,
-    "exposureMargin": 9249.13,
-    "totalMarginPerLot": 94449.68,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 9332.69,
+    "totalMarginPerLot": 94533.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587913": {
     "exchange": "MCX",
@@ -3061,9 +3061,9 @@
   "MCX_FO|587910": {
     "exchange": "MCX",
     "spanMargin": 85175.55,
-    "exposureMargin": 9287.25,
-    "totalMarginPerLot": 94462.8,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.22,
+    "totalMarginPerLot": 94509.77,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587909": {
     "exchange": "MCX",
@@ -3075,72 +3075,72 @@
   "MCX_FO|580308": {
     "exchange": "MCX",
     "spanMargin": 85168.05,
-    "exposureMargin": 9287.09,
-    "totalMarginPerLot": 94455.14,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.16,
+    "totalMarginPerLot": 94502.21,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|580202": {
     "exchange": "MCX",
     "spanMargin": 85160.55,
-    "exposureMargin": 9287.16,
-    "totalMarginPerLot": 94447.71,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.19,
+    "totalMarginPerLot": 94494.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|577825": {
     "exchange": "MCX",
     "spanMargin": 85150.55,
-    "exposureMargin": 9287.06,
-    "totalMarginPerLot": 94437.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.06,
+    "totalMarginPerLot": 94484.61,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|577820": {
     "exchange": "MCX",
     "spanMargin": 85153.05,
-    "exposureMargin": 9286.97,
-    "totalMarginPerLot": 94440.02,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9334.13,
+    "totalMarginPerLot": 94487.17,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|577815": {
     "exchange": "MCX",
     "spanMargin": 85138.05,
-    "exposureMargin": 9286.94,
-    "totalMarginPerLot": 94424.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.97,
+    "totalMarginPerLot": 94472.02,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|568047": {
     "exchange": "MCX",
     "spanMargin": 85135.55,
-    "exposureMargin": 9286.78,
-    "totalMarginPerLot": 94422.33,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.91,
+    "totalMarginPerLot": 94469.46,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|567895": {
     "exchange": "MCX",
     "spanMargin": 85125.55,
-    "exposureMargin": 9286.78,
-    "totalMarginPerLot": 94412.33,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.91,
+    "totalMarginPerLot": 94459.46,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|566799": {
     "exchange": "MCX",
     "spanMargin": 85100.55,
-    "exposureMargin": 9286.53,
-    "totalMarginPerLot": 94387.08,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.69,
+    "totalMarginPerLot": 94434.24,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|566789": {
     "exchange": "MCX",
     "spanMargin": 85093.05,
-    "exposureMargin": 9286.56,
-    "totalMarginPerLot": 94379.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.75,
+    "totalMarginPerLot": 94426.8,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|565741": {
     "exchange": "MCX",
     "spanMargin": 85068.05,
-    "exposureMargin": 9286.13,
-    "totalMarginPerLot": 94354.17,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9333.44,
+    "totalMarginPerLot": 94401.49,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "NSE_FO|60046": {
     "exchange": "NSE",
@@ -5616,16 +5616,16 @@
   "MCX_FO|588669": {
     "exchange": "MCX",
     "spanMargin": 247420.0,
-    "exposureMargin": 9568.25,
-    "totalMarginPerLot": 256988.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9525.5,
+    "totalMarginPerLot": 256945.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588857": {
     "exchange": "MCX",
     "spanMargin": 238790.0,
-    "exposureMargin": 9530.25,
-    "totalMarginPerLot": 248320.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9503.5,
+    "totalMarginPerLot": 248293.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588984": {
     "exchange": "MCX",
@@ -5644,51 +5644,51 @@
   "MCX_FO|596797": {
     "exchange": "MCX",
     "spanMargin": 23613.0,
-    "exposureMargin": 948.47,
-    "totalMarginPerLot": 24561.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.06,
+    "totalMarginPerLot": 24559.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|598236": {
     "exchange": "MCX",
     "spanMargin": 23614.5,
-    "exposureMargin": 948.49,
-    "totalMarginPerLot": 24562.99,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.2,
+    "totalMarginPerLot": 24560.7,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|598237": {
     "exchange": "MCX",
     "spanMargin": 23613.5,
-    "exposureMargin": 948.44,
-    "totalMarginPerLot": 24561.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.17,
+    "totalMarginPerLot": 24559.67,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|559968": {
     "exchange": "MCX",
     "spanMargin": 993286.0,
-    "exposureMargin": 155326.25,
-    "totalMarginPerLot": 1148612.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155486.25,
+    "totalMarginPerLot": 1148772.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587351": {
     "exchange": "MCX",
     "spanMargin": 98760.8,
-    "exposureMargin": 15408.75,
-    "totalMarginPerLot": 114169.55,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 15449.56,
+    "totalMarginPerLot": 114210.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587416": {
     "exchange": "MCX",
-    "spanMargin": 99232.4,
-    "exposureMargin": 15399.38,
-    "totalMarginPerLot": 114631.77,
-    "cached_at_ist": "2026-12-22 23:17 IST"
+    "spanMargin": 98630.8,
+    "exposureMargin": 15447.5,
+    "totalMarginPerLot": 114078.3,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592392": {
     "exchange": "MCX",
     "spanMargin": 98800.8,
-    "exposureMargin": 15442.81,
-    "totalMarginPerLot": 114243.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15449.63,
+    "totalMarginPerLot": 114250.43,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586761": {
     "exchange": "MCX",
@@ -5707,23 +5707,23 @@
   "MCX_FO|590360": {
     "exchange": "MCX",
     "spanMargin": 15865.0,
-    "exposureMargin": 992.66,
-    "totalMarginPerLot": 16857.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 982.66,
+    "totalMarginPerLot": 16847.66,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590361": {
     "exchange": "MCX",
     "spanMargin": 15465.0,
-    "exposureMargin": 987.19,
-    "totalMarginPerLot": 16452.19,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 978.91,
+    "totalMarginPerLot": 16443.91,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590370": {
     "exchange": "MCX",
     "spanMargin": 13440.0,
-    "exposureMargin": 961.72,
-    "totalMarginPerLot": 14401.72,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 953.75,
+    "totalMarginPerLot": 14393.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586593": {
     "exchange": "MCX",
@@ -5742,9 +5742,9 @@
   "MCX_FO|586655": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587586": {
     "exchange": "MCX",
@@ -5755,10 +5755,10 @@
   },
   "MCX_FO|586691": {
     "exchange": "MCX",
-    "spanMargin": 50462.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 55574.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 54012.5,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590147": {
     "exchange": "MCX",
@@ -5770,30 +5770,30 @@
   "MCX_FO|590195": {
     "exchange": "MCX",
     "spanMargin": 77887.5,
-    "exposureMargin": 4943.75,
-    "totalMarginPerLot": 82831.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4893.75,
+    "totalMarginPerLot": 82781.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590249": {
     "exchange": "MCX",
     "spanMargin": 55387.5,
-    "exposureMargin": 4664.84,
-    "totalMarginPerLot": 60052.34,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4632.03,
+    "totalMarginPerLot": 60019.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590253": {
     "exchange": "MCX",
     "spanMargin": 54762.5,
-    "exposureMargin": 4657.81,
-    "totalMarginPerLot": 59420.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4622.66,
+    "totalMarginPerLot": 59385.16,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590692": {
     "exchange": "MCX",
     "spanMargin": 576885.0,
-    "exposureMargin": 55176.0,
-    "totalMarginPerLot": 632061.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55501.69,
+    "totalMarginPerLot": 632386.69,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589851": {
     "exchange": "MCX",
@@ -5805,23 +5805,23 @@
   "MCX_FO|590771": {
     "exchange": "MCX",
     "spanMargin": 85970.55,
-    "exposureMargin": 9295.5,
-    "totalMarginPerLot": 95266.05,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9342.41,
+    "totalMarginPerLot": 95312.96,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587912": {
     "exchange": "MCX",
     "spanMargin": 85193.05,
-    "exposureMargin": 9287.88,
-    "totalMarginPerLot": 94480.93,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9335.06,
+    "totalMarginPerLot": 94528.11,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|595249": {
     "exchange": "MCX",
     "spanMargin": 85243.05,
-    "exposureMargin": 9288.84,
-    "totalMarginPerLot": 94531.89,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9332.72,
+    "totalMarginPerLot": 94575.77,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "NSE_FO|60019": {
     "exchange": "NSE",
@@ -6050,44 +6050,44 @@
   "MCX_FO|588747": {
     "exchange": "MCX",
     "spanMargin": 237300.0,
-    "exposureMargin": 9491.13,
-    "totalMarginPerLot": 246791.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9465.0,
+    "totalMarginPerLot": 246765.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588859": {
     "exchange": "MCX",
     "spanMargin": 238280.0,
-    "exposureMargin": 9518.88,
-    "totalMarginPerLot": 247798.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9492.88,
+    "totalMarginPerLot": 247772.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588972": {
     "exchange": "MCX",
     "spanMargin": 24780.0,
-    "exposureMargin": 956.91,
-    "totalMarginPerLot": 25736.91,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 953.12,
+    "totalMarginPerLot": 25733.12,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591738": {
     "exchange": "MCX",
     "spanMargin": 23615.0,
-    "exposureMargin": 948.61,
-    "totalMarginPerLot": 24563.61,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.28,
+    "totalMarginPerLot": 24561.28,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|580104": {
     "exchange": "MCX",
     "spanMargin": 1016136.0,
-    "exposureMargin": 155495.63,
-    "totalMarginPerLot": 1171631.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155660.63,
+    "totalMarginPerLot": 1171796.63,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587367": {
     "exchange": "MCX",
     "spanMargin": 99310.8,
-    "exposureMargin": 15450.69,
-    "totalMarginPerLot": 114761.49,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15454.88,
+    "totalMarginPerLot": 114765.68,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587339": {
     "exchange": "MCX",
@@ -6099,9 +6099,9 @@
   "MCX_FO|587590": {
     "exchange": "MCX",
     "spanMargin": 10802.5,
-    "exposureMargin": 1022.66,
-    "totalMarginPerLot": 11825.16,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 1020.78,
+    "totalMarginPerLot": 11823.28,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586650": {
     "exchange": "MCX",
@@ -6113,16 +6113,16 @@
   "MCX_FO|590247": {
     "exchange": "MCX",
     "spanMargin": 56387.5,
-    "exposureMargin": 4676.56,
-    "totalMarginPerLot": 61064.06,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4644.53,
+    "totalMarginPerLot": 61032.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590693": {
     "exchange": "MCX",
     "spanMargin": 586620.0,
-    "exposureMargin": 55190.44,
-    "totalMarginPerLot": 641810.44,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55515.19,
+    "totalMarginPerLot": 642135.19,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "BSE_FO|828079": {
     "exchange": "BSE",
@@ -6183,16 +6183,16 @@
   "MCX_FO|588667": {
     "exchange": "MCX",
     "spanMargin": 245680.0,
-    "exposureMargin": 9555.25,
-    "totalMarginPerLot": 255235.25,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9514.75,
+    "totalMarginPerLot": 255194.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588866": {
     "exchange": "MCX",
     "spanMargin": 237370.0,
-    "exposureMargin": 9502.38,
-    "totalMarginPerLot": 246872.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9476.88,
+    "totalMarginPerLot": 246846.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|567596": {
     "exchange": "MCX",
@@ -6204,9 +6204,9 @@
   "MCX_FO|567594": {
     "exchange": "MCX",
     "spanMargin": 1004986.0,
-    "exposureMargin": 155483.75,
-    "totalMarginPerLot": 1160469.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 155612.5,
+    "totalMarginPerLot": 1160598.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|587370": {
     "exchange": "MCX",
@@ -6225,30 +6225,30 @@
   "MCX_FO|587368": {
     "exchange": "MCX",
     "spanMargin": 99400.8,
-    "exposureMargin": 15452.31,
-    "totalMarginPerLot": 114853.11,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 15455.94,
+    "totalMarginPerLot": 114856.74,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590408": {
     "exchange": "MCX",
     "spanMargin": 12465.0,
-    "exposureMargin": 950.0,
-    "totalMarginPerLot": 13415.0,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 945.0,
+    "totalMarginPerLot": 13410.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590194": {
     "exchange": "MCX",
     "spanMargin": 79512.5,
-    "exposureMargin": 4966.41,
-    "totalMarginPerLot": 84478.91,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4915.63,
+    "totalMarginPerLot": 84428.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590238": {
     "exchange": "MCX",
     "spanMargin": 72200.0,
-    "exposureMargin": 4877.34,
-    "totalMarginPerLot": 77077.34,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4853.13,
+    "totalMarginPerLot": 77053.12,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591106": {
     "exchange": "MCX",
@@ -6260,16 +6260,16 @@
   "MCX_FO|590695": {
     "exchange": "MCX",
     "spanMargin": 607020.0,
-    "exposureMargin": 55217.63,
-    "totalMarginPerLot": 662237.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55557.0,
+    "totalMarginPerLot": 662577.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590694": {
     "exchange": "MCX",
     "spanMargin": 596580.0,
-    "exposureMargin": 55203.19,
-    "totalMarginPerLot": 651783.19,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55533.38,
+    "totalMarginPerLot": 652113.38,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591310": {
     "exchange": "MCX",
@@ -6281,23 +6281,23 @@
   "MCX_FO|591309": {
     "exchange": "MCX",
     "spanMargin": 86665.55,
-    "exposureMargin": 9302.5,
-    "totalMarginPerLot": 95968.05,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9351.81,
+    "totalMarginPerLot": 96017.36,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590773": {
     "exchange": "MCX",
     "spanMargin": 86390.55,
-    "exposureMargin": 9299.53,
-    "totalMarginPerLot": 95690.08,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9347.94,
+    "totalMarginPerLot": 95738.49,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590772": {
     "exchange": "MCX",
     "spanMargin": 86140.55,
-    "exposureMargin": 9297.16,
-    "totalMarginPerLot": 95437.71,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9344.88,
+    "totalMarginPerLot": 95485.43,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "NSE_FO|60003": {
     "exchange": "NSE",
@@ -6624,9 +6624,9 @@
   "MCX_FO|588970": {
     "exchange": "MCX",
     "spanMargin": 24599.0,
-    "exposureMargin": 955.58,
-    "totalMarginPerLot": 25554.58,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 952.03,
+    "totalMarginPerLot": 25551.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589147": {
     "exchange": "MCX",
@@ -6673,16 +6673,16 @@
   "MCX_FO|590403": {
     "exchange": "MCX",
     "spanMargin": 15090.0,
-    "exposureMargin": 983.13,
-    "totalMarginPerLot": 16073.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 978.75,
+    "totalMarginPerLot": 16068.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590411": {
     "exchange": "MCX",
     "spanMargin": 11590.0,
-    "exposureMargin": 939.06,
-    "totalMarginPerLot": 12529.06,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 932.97,
+    "totalMarginPerLot": 12522.97,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586678": {
     "exchange": "MCX",
@@ -6708,16 +6708,16 @@
   "MCX_FO|590237": {
     "exchange": "MCX",
     "spanMargin": 75512.5,
-    "exposureMargin": 4915.63,
-    "totalMarginPerLot": 80428.13,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4895.31,
+    "totalMarginPerLot": 80407.81,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590242": {
     "exchange": "MCX",
     "spanMargin": 62762.5,
-    "exposureMargin": 4754.69,
-    "totalMarginPerLot": 67517.19,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4725.0,
+    "totalMarginPerLot": 67487.5,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|591107": {
     "exchange": "MCX",
@@ -6729,37 +6729,37 @@
   "MCX_FO|589178": {
     "exchange": "MCX",
     "spanMargin": 23676.5,
-    "exposureMargin": 949.03,
-    "totalMarginPerLot": 24625.53,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 946.91,
+    "totalMarginPerLot": 24623.41,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588665": {
     "exchange": "MCX",
     "spanMargin": 244140.0,
-    "exposureMargin": 9545.88,
-    "totalMarginPerLot": 253685.88,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9505.75,
+    "totalMarginPerLot": 253645.75,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588663": {
     "exchange": "MCX",
     "spanMargin": 242890.0,
-    "exposureMargin": 9536.38,
-    "totalMarginPerLot": 252426.38,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9498.13,
+    "totalMarginPerLot": 252388.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588662": {
     "exchange": "MCX",
     "spanMargin": 242320.0,
-    "exposureMargin": 9532.5,
-    "totalMarginPerLot": 251852.5,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9495.38,
+    "totalMarginPerLot": 251815.38,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588660": {
     "exchange": "MCX",
     "spanMargin": 241370.0,
-    "exposureMargin": 9525.75,
-    "totalMarginPerLot": 250895.75,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9490.25,
+    "totalMarginPerLot": 250860.25,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588657": {
     "exchange": "MCX",
@@ -6771,9 +6771,9 @@
   "MCX_FO|588656": {
     "exchange": "MCX",
     "spanMargin": 239990.0,
-    "exposureMargin": 9513.63,
-    "totalMarginPerLot": 249503.63,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 9478.88,
+    "totalMarginPerLot": 249468.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588841": {
     "exchange": "MCX",
@@ -6799,23 +6799,23 @@
   "MCX_FO|588969": {
     "exchange": "MCX",
     "spanMargin": 24509.0,
-    "exposureMargin": 955.09,
-    "totalMarginPerLot": 25464.09,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 951.54,
+    "totalMarginPerLot": 25460.54,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588967": {
     "exchange": "MCX",
     "spanMargin": 24372.5,
-    "exposureMargin": 954.06,
-    "totalMarginPerLot": 25326.56,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 950.7,
+    "totalMarginPerLot": 25323.2,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|588964": {
     "exchange": "MCX",
     "spanMargin": 24207.5,
-    "exposureMargin": 952.86,
-    "totalMarginPerLot": 25160.36,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 949.79,
+    "totalMarginPerLot": 25157.29,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|589144": {
     "exchange": "MCX",
@@ -6848,37 +6848,37 @@
   "MCX_FO|590359": {
     "exchange": "MCX",
     "spanMargin": 16427.5,
-    "exposureMargin": 993.44,
-    "totalMarginPerLot": 17420.94,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 985.63,
+    "totalMarginPerLot": 17413.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590363": {
     "exchange": "MCX",
     "spanMargin": 15052.5,
-    "exposureMargin": 979.84,
-    "totalMarginPerLot": 16032.34,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 975.63,
+    "totalMarginPerLot": 16028.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590406": {
     "exchange": "MCX",
     "spanMargin": 13165.0,
-    "exposureMargin": 956.56,
-    "totalMarginPerLot": 14121.56,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 955.94,
+    "totalMarginPerLot": 14120.94,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590199": {
     "exchange": "MCX",
-    "spanMargin": 67962.5,
-    "exposureMargin": 4903.13,
-    "totalMarginPerLot": 72865.63,
-    "cached_at_ist": "2026-12-22 23:17 IST"
+    "spanMargin": 72762.5,
+    "exposureMargin": 4825.78,
+    "totalMarginPerLot": 77588.28,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590212": {
     "exchange": "MCX",
     "spanMargin": 62575.0,
-    "exposureMargin": 4748.44,
-    "totalMarginPerLot": 67323.44,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4710.94,
+    "totalMarginPerLot": 67285.94,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "BSE_FO|834584": {
     "exchange": "BSE",
@@ -7079,23 +7079,23 @@
   "MCX_FO|588968": {
     "exchange": "MCX",
     "spanMargin": 24458.0,
-    "exposureMargin": 954.56,
-    "totalMarginPerLot": 25412.56,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 951.13,
+    "totalMarginPerLot": 25409.13,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590404": {
     "exchange": "MCX",
     "spanMargin": 14390.0,
-    "exposureMargin": 971.72,
-    "totalMarginPerLot": 15361.72,
-    "cached_at_ist": "2026-12-23 09:40 IST"
+    "exposureMargin": 969.53,
+    "totalMarginPerLot": 15359.53,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|590251": {
     "exchange": "MCX",
     "spanMargin": 54762.5,
-    "exposureMargin": 4660.16,
-    "totalMarginPerLot": 59422.66,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 4626.56,
+    "totalMarginPerLot": 59389.06,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "NSE_FO|59596": {
     "exchange": "NSE",
@@ -7302,23 +7302,100 @@
   },
   "MCX_FO|586856": {
     "exchange": "MCX",
-    "spanMargin": 11012.5,
-    "exposureMargin": 1022.97,
-    "totalMarginPerLot": 12035.47,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|586697": {
     "exchange": "MCX",
     "spanMargin": 54012.5,
-    "exposureMargin": 5111.72,
-    "totalMarginPerLot": 59124.22,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   },
   "MCX_FO|592499": {
     "exchange": "MCX",
     "spanMargin": 522582.0,
-    "exposureMargin": 55228.31,
-    "totalMarginPerLot": 577810.31,
-    "cached_at_ist": "2026-12-23 16:35 IST"
+    "exposureMargin": 55530.38,
+    "totalMarginPerLot": 578112.38,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|589169": {
+    "exchange": "MCX",
+    "spanMargin": 23562.5,
+    "exposureMargin": 948.41,
+    "totalMarginPerLot": 24510.91,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|560664": {
+    "exchange": "MCX",
+    "spanMargin": 995436.0,
+    "exposureMargin": 155516.88,
+    "totalMarginPerLot": 1150952.88,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|586860": {
+    "exchange": "MCX",
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|586862": {
+    "exchange": "MCX",
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|596433": {
+    "exchange": "MCX",
+    "spanMargin": 10802.5,
+    "exposureMargin": 1019.53,
+    "totalMarginPerLot": 11822.03,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|590378": {
+    "exchange": "MCX",
+    "spanMargin": 12427.5,
+    "exposureMargin": 942.5,
+    "totalMarginPerLot": 13370.0,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|590413": {
+    "exchange": "MCX",
+    "spanMargin": 11415.0,
+    "exposureMargin": 928.91,
+    "totalMarginPerLot": 12343.91,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|586696": {
+    "exchange": "MCX",
+    "spanMargin": 54012.5,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|586698": {
+    "exchange": "MCX",
+    "spanMargin": 54012.5,
+    "exposureMargin": 5099.22,
+    "totalMarginPerLot": 59111.72,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|590193": {
+    "exchange": "MCX",
+    "spanMargin": 63200.0,
+    "exposureMargin": 4930.47,
+    "totalMarginPerLot": 68130.47,
+    "cached_at_ist": "2026-12-23 23:21 IST"
+  },
+  "MCX_FO|590197": {
+    "exchange": "MCX",
+    "spanMargin": 76325.0,
+    "exposureMargin": 4878.91,
+    "totalMarginPerLot": 81203.91,
+    "cached_at_ist": "2026-12-23 23:21 IST"
   }
 }
