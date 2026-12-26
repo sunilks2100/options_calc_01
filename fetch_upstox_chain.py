@@ -7,7 +7,7 @@ import datetime
 import requests
 
 ACCESS_TOKEN = os.environ["UPSTOX_ACCESS_TOKEN"].strip()
-EVENT_NAME = os.environ.get("GITHUB_EVENT_NAME", "schedule").strip()
+FORCE_REFRESH = os.environ.get("FORCE_REFRESH", "false").strip().lower() == "true"
 
 HEADERS = {
     "Authorization": f"Bearer {ACCESS_TOKEN}",
@@ -53,8 +53,10 @@ UNDERLYINGS = [
 
 MCX_COMMODITIES = list(MCX_PRICE_MULTIPLIERS.keys())
 
+
 def get_now_ist():
     return datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+
 
 def load_existing_contracts():
     if os.path.exists(DATA_FILE):
@@ -65,6 +67,7 @@ def load_existing_contracts():
             pass
     return []
 
+
 def load_margin_cache():
     if os.path.exists(MARGIN_CACHE_FILE):
         try:
@@ -74,6 +77,7 @@ def load_margin_cache():
             pass
     return {}
 
+
 def save_margin_cache(cache_dict):
     try:
         with open(MARGIN_CACHE_FILE, "w") as f:
@@ -81,11 +85,8 @@ def save_margin_cache(cache_dict):
     except Exception as e:
         print(f"Margin cache save warning: {e}")
 
+
 def get_exchange_open_status():
-    """
-    Check Upstox Holiday Calendar & Live Market Status API separately for NSE, BSE, and MCX.
-    Returns (live_open_dict, closed_holidays_set).
-    """
     now_ist = get_now_ist()
     today_iso = now_ist.strftime("%Y-%m-%d")
     is_weekday = now_ist.weekday() < 5
@@ -118,19 +119,16 @@ def get_exchange_open_status():
 
     return live_open, closed_holidays
 
+
 def check_segment_update_eligibility():
-    """
-    - Equity (NSE/BSE): Mon-Fri, 08:45 AM to 04:00 PM IST, AND not an Equity trading holiday.
-    - Commodity (MCX): Mon-Fri, 08:45 AM to 11:55 PM IST, AND not an MCX trading holiday.
-    """
     now_ist = get_now_ist()
     hm = now_ist.hour * 60 + now_ist.minute
     is_weekday = now_ist.weekday() < 5
 
     live_open, closed_holidays = get_exchange_open_status()
 
-    in_equity_window = is_weekday and (8 * 60 + 45 <= hm <= 16 * 60)        # 08:45 to 16:00 IST
-    in_commodity_window = is_weekday and (8 * 60 + 45 <= hm <= 23 * 60 + 55) # 08:45 to 23:55 IST
+    in_equity_window = is_weekday and (8 * 60 + 45 <= hm <= 16 * 60)         # 08:45 to 16:00 IST
+    in_commodity_window = is_weekday and (8 * 60 + 45 <= hm <= 23 * 60 + 55)  # 08:45 to 23:55 IST
 
     equity_is_holiday = ("NSE" in closed_holidays and "BSE" in closed_holidays) or (
         in_equity_window and (9 * 60 + 15 <= hm <= 15 * 60 + 30) and not (live_open.get("NSE") or live_open.get("BSE"))
@@ -145,9 +143,11 @@ def check_segment_update_eligibility():
     print(
         f"IST Time: {now_ist.strftime('%Y-%m-%d %H:%M:%S')} | "
         f"Live Status: {live_open} | Closed Holidays: {sorted(closed_holidays)} | "
-        f"Update Equity: {should_update_equity} | Update Commodity: {should_update_commodity}"
+        f"Update Equity: {should_update_equity} | Update Commodity: {should_update_commodity} | "
+        f"Force Refresh: {FORCE_REFRESH}"
     )
     return should_update_equity, should_update_commodity, live_open
+
 
 def classify_equity_expiries(expiry_dates):
     today = get_now_ist().date()
@@ -166,6 +166,7 @@ def classify_equity_expiries(expiry_dates):
             valid_map[d.strftime("%Y-%m-%d")] = "MONTHLY" if is_monthly else "WEEKLY"
     return valid_map
 
+
 def match_mcx_symbol(tsym, name):
     first_word = tsym.split()[0] if tsym else ""
     if first_word in MCX_COMMODITIES:
@@ -173,6 +174,7 @@ def match_mcx_symbol(tsym, name):
     if name in MCX_COMMODITIES:
         return name
     return None
+
 
 def load_upstox_instruments():
     resp = requests.get(INSTRUMENTS_URL, timeout=30)
@@ -226,6 +228,7 @@ def load_upstox_instruments():
 
     return lot_map, expiries_by_sym, mcx_options
 
+
 def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expiry_type, lot_map):
     params = {"instrument_key": underlying_key, "expiry_date": expiry_iso}
     resp = requests.get(OPTION_CHAIN_URL, headers=HEADERS, params=params, timeout=20)
@@ -254,9 +257,9 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
 
             if ltp <= 0 or oi <= 0 or vol <= 0 or not ikey:
                 continue
-            
+
             ltp_chg_pct = round(((ltp - prev_close) / prev_close) * 100, 2) if prev_close > 0 else None
-            
+
             otm_pct = ((strike - spot) / spot * 100) if opt_type == "CE" else ((spot - strike) / spot * 100)
             if otm_pct < MIN_OTM_PCT:
                 continue
@@ -281,6 +284,7 @@ def fetch_upstox_option_chain(exchange, symbol, underlying_key, expiry_iso, expi
                 "ltpChangePct": ltp_chg_pct,
             })
     return rows
+
 
 def fetch_mcx_via_market_quotes(mcx_options):
     if not mcx_options:
@@ -366,14 +370,8 @@ def fetch_mcx_via_market_quotes(mcx_options):
 
     return rows
 
+
 def attach_upstox_margins(contracts, live_open):
-    """
-    100% pure Upstox Margin API values:
-    - Sends quantity=1 for MCX (Upstox Margin API expects lot count for MCX_FO, not mmBtu/barrel units)
-      and apiLotQty (lotSize) for NSE/BSE.
-    - Updates last_valid_margins.json whenever the exchange is LIVE and Upstox returns total_margin > 0.
-    - Falls back to last_valid_margins.json during off-hours/weekends/holidays.
-    """
     margin_cache = load_margin_cache()
     now_ist_str = get_now_ist().strftime("%Y-%m-%d %H:%M IST")
 
@@ -411,7 +409,6 @@ def attach_upstox_margins(contracts, live_open):
                 raw_responses[c["instrument_key"]] = m
         time.sleep(0.2)
 
-    # Single-item fallback if any instrument was omitted from a batch
     for c in contracts_sorted:
         ikey = c["instrument_key"]
         if ikey not in raw_responses:
@@ -499,7 +496,6 @@ def attach_upstox_margins(contracts, live_open):
     return enriched
 
 
-
 if __name__ == "__main__":
     should_update_eq, should_update_com, live_open = check_segment_update_eligibility()
     existing_contracts = load_existing_contracts()
@@ -507,10 +503,10 @@ if __name__ == "__main__":
     preserved_equity = [c for c in existing_contracts if c.get("exchange") in ("NSE", "BSE")]
     preserved_commodity = [c for c in existing_contracts if c.get("exchange") in ("MCX", "NCO")]
 
-    # Manual workflow_dispatch always refreshes prices/strikes while keeping holiday margin protection intact
-    is_manual = (EVENT_NAME == "workflow_dispatch")
-    run_eq = should_update_eq or is_manual
-    run_com = should_update_com or is_manual
+    # External cron leaves FORCE_REFRESH="false" (strictly follows market hours & holidays).
+    # Manual Refresh button sends FORCE_REFRESH="true" (always runs when clicked).
+    run_eq = should_update_eq or FORCE_REFRESH
+    run_com = should_update_com or FORCE_REFRESH
 
     if not run_eq and not run_com:
         print("Both Equity and Commodity segments are outside trading hours or on holiday. Preserving existing data.json.")

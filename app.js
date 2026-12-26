@@ -735,6 +735,7 @@ async function initData() {
     }
   }
 }
+
 async function silentBackgroundRefresh() {
   try {
     const savedSym = document.getElementById("symbolFilter").value;
@@ -844,6 +845,7 @@ document.addEventListener("visibilitychange", () => {
 initData();
 setInterval(() => refreshUpcomingExpiriesTicker(true), 10000);
 setInterval(silentBackgroundRefresh, 60000);
+
 const WORKFLOW_FILE = "update-chain.yaml"; // <-- Match your exact .github/workflows/<filename>.yml
 const GH_PAT_KEY = "gh_actions_trigger_pat_v2";
 const GH_API_BASE = ["https://", "api.", "github", ".com"].join("");
@@ -905,7 +907,10 @@ async function triggerWorkflowRefresh() {
         "Accept": "application/vnd.github+json",
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ ref: "main" })
+      body: JSON.stringify({
+        ref: "main",
+        inputs: { force_refresh: "true" }
+      })
     });
 
     if (resp.status === 401 || resp.status === 403) {
