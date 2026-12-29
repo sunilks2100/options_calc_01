@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTM Option Seller Margin &amp; Yield Scanner (NSE • BSE • MCX • NCO)</title>
+  <link rel="stylesheet" href="./style.css?v=22" />
+</head>
+<body>
+  <div id="autoNoticeBanner" class="auto-notice" role="status" aria-live="polite"></div>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1>OTM Option Seller Margin &amp; Yield Scanner</h1>
+        <div class="subtitle-row">
+          <span style="font-size: 0.78rem; color: var(--muted);">
+            Ranks liquid ≥5% OTM strikes (OI &gt; 0, ≤ 1 month expiry) using direct Upstox SPAN + Exposure margins
+          </span>
+          <button type="button" id="openHelpBtn" class="help-btn">? Help</button>
+          <span id="headerSpotLevel" class="header-spot-level"></span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="dataModeBadge" class="badge offline">LOADING DATA...</span>
+        <button type="button" id="manualRefreshBtn" class="refresh-btn">↻ Refresh Data</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Scanner Filters">
+      <div class="stepper-control-cell">
+        <label for="capitalInput">Margin (₹)</label>
+        <div class="stepper-group margin-stepper">
+          <button type="button" class="step-btn dec-3" data-target="capitalInput" data-delta="-500000" data-min="50000">«5L</button>
+          <button type="button" class="step-btn dec-2" data-target="capitalInput" data-delta="-200000" data-min="50000">‹2L</button>
+          <button type="button" class="step-btn dec-1" data-target="capitalInput" data-delta="-100000" data-min="50000">-1L</button>
+          <input type="number" id="capitalInput" value="2000000" min="50000" step="50000" />
+          <button type="button" class="step-btn inc-1" data-target="capitalInput" data-delta="100000" data-min="50000">+1L</button>
+          <button type="button" class="step-btn inc-2" data-target="capitalInput" data-delta="200000" data-min="50000">2L›</button>
+          <button type="button" class="step-btn inc-3" data-target="capitalInput" data-delta="500000" data-min="50000">5L»</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="equityExchangeFilter">Equity Exch</label>
+        <select id="equityExchangeFilter">
+          <option value="ALL_EQ" selected>Exchanges</option>
+          <option value="NSE">NSE</option>
+          <option value="BSE">BSE</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="commodityExchangeFilter">Commodity Exch</label>
+        <select id="commodityExchangeFilter">
+          <option value="ALL_COM" selected>Exchanges</option>
+          <option value="MCX">MCX</option>
+          <option value="NCO">NCO</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="symbolFilter">Underlying</label>
+        <select id="symbolFilter">
+          <option value="ALL" selected>Contracts</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="expiryTypeFilter">Expiry Type</label>
+        <select id="expiryTypeFilter">
+          <option value="WEEKLY" selected>Weekly</option>
+          <option value="MONTHLY">Monthly</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="expiryDateFilter">Expiry Date</label>
+        <select id="expiryDateFilter">
+          <option value="NONE">N/A</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="optionTypeFilter">Option Type</label>
+        <select id="optionTypeFilter">
+          <option value="CE">CE</option>
+          <option value="PE">PE</option>
+          <option value="BOTH" selected>CE + PE</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="minVolumeInput">Min Volume</label>
+        <input type="number" id="minVolumeInput" value="1000" min="0" step="10" />
+      </div>
+
+      <div class="stepper-control-cell">
+        <label for="minOtmInput">OTM %</label>
+        <div class="stepper-group otm-stepper">
+          <button type="button" class="step-btn dec-3" data-target="minOtmInput" data-delta="-5" data-min="5" data-max="25">«5%</button>
+          <button type="button" class="step-btn dec-2" data-target="minOtmInput" data-delta="-2" data-min="5" data-max="25">‹2%</button>
+          <button type="button" class="step-btn dec-1" data-target="minOtmInput" data-delta="-1" data-min="5" data-max="25">-1%</button>
+          <input type="number" id="minOtmInput" value="5.0" min="5" max="25" step="0.5" />
+          <button type="button" class="step-btn inc-1" data-target="minOtmInput" data-delta="1" data-min="5" data-max="25">+1%</button>
+          <button type="button" class="step-btn inc-2" data-target="minOtmInput" data-delta="2" data-min="5" data-max="25">2%›</button>
+          <button type="button" class="step-btn inc-3" data-target="minOtmInput" data-delta="5" data-min="5" data-max="25">5%»</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="topPickCard" class="top-pick pending-state" aria-label="Recommended Contract">
+      <div class="pick-row">
+        <div class="pick-inline-text">
+          <h2 id="topPickTitle">Loading Option Chain...</h2>
+          <p id="topPickDesc"><span class="dash-sep"> - </span>Fetching live market data from data.json</p>
+        </div>
+        <div id="topPickStats" class="stats-grid">
+          <div class="stat-box"><span>Margin / Lot</span><strong>--</strong></div>
+          <div class="stat-box"><span>Max Profit</span><strong>--</strong></div>
+          <div class="stat-box"><span>Yield / Lot</span><strong>--</strong></div>
+        </div>
+      </div>
+
+      <div id="lastLiquidPeRow" class="pick-row secondary-pick" style="display: none;">
+        <div class="pick-inline-text">
+          <h2 id="lastLiquidPeTitle"></h2>
+          <p id="lastLiquidPeDesc"></p>
+        </div>
+        <div id="lastLiquidPeStats" class="stats-grid"></div>
+      </div>
+    </section>
+
+    <div class="table-wrap">
+      <div id="tableScrollContainer" class="table-scroll-container">
+        <table>
+          <thead>
+            <tr>
+              <th id="contractHeader" class="sortable-header">Contract / Strike <span class="sort-icon empty">▽</span></th>
+              <th id="expiryHeader" class="sortable-header">Expiry Date <span class="sort-icon empty">▽</span></th>
+              <th class="th-focus-zone">Spot</th>
+              <th id="otmHeader" class="th-focus-zone sortable-header">OTM % <span class="sort-icon empty">▽</span></th>
+              <th class="th-focus-zone">LTP (₹)</th>
+              <th>Open Int (OI)</th>
+              <th>Volume</th>
+              <th>SPAN + Exposure / Lot</th>
+              <th>Sellable Lots</th>
+              <th id="maxProfitHeader" class="sortable-header">Max Profit (₹) <span class="sort-icon active">▼</span></th>
+              <th>ROI / Lot</th>
+            </tr>
+          </thead>
+          <tbody id="scannerBody">
+            <tr>
+              <td colspan="11" style="text-align: center; color: var(--muted); padding: 20px;">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar">
+        <div class="view-mode-switch" role="group" aria-label="Table View Mode">
+          <button type="button" id="pagingModeBtn" class="view-mode-btn active">📄 Paging</button>
+          <button type="button" id="scrollModeBtn" class="view-mode-btn">📜 Scroll</button>
+        </div>
+        <div id="paginationControls" class="pagination-controls">
+          <button type="button" id="prevPageBtn" class="page-btn" disabled>« PREVIOUS</button>
+          <span id="pageNumberInfo">Page 1 of 1</span>
+          <button type="button" id="nextPageBtn" class="page-btn" disabled>NEXT »</button>
+        </div>
+        <div id="pageRangeInfo" class="page-range-right">Showing 0–0 of 0 strikes</div>
+      </div>
+    </div>
+
+    <div id="upcomingExpiriesTicker" class="upcoming-expiries-bar"></div>
+  </div>
+
+  <!-- User Guide Modal -->
+  <div id="helpModal" class="help-overlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-card">
+      <div class="help-card-header">
+        <h2 id="helpModalTitle">User Guide — OTM Option Seller Margin &amp; Yield Scanner</h2>
+        <button type="button" id="closeHelpBtn" class="help-close-btn">✕ Close</button>
+      </div>
+
+      <div class="help-section">
+        <h3>1. Set Capital &amp; Safety Distance</h3>
+        <ul>
+          <li><strong>Margin (₹):</strong> Enter your available capital or tap <strong>-1L / -2L / -5L</strong> and <strong>+1L / +2L / +5L</strong> to calculate how many lots you can sell.</li>
+          <li><strong>OTM %:</strong> Sets the Out-of-the-Money minimum <strong>5%</strong> away from Spot. Use <strong>-1% / -2% / -5%</strong> and <strong>+1% / +2% / +5%</strong> to move closer to or further from Spot.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>2. Filter Exchanges, Contracts &amp; Expiries</h3>
+        <ul>
+          <li><strong>Equity Exch (NSE / BSE) &amp; Commodity Exch (MCX / NCO):</strong> Defaults to all NSE + BSE upcoming expiries; selecting an exchange resets the other dropdown to <em>Exchanges</em> so results stay focused.</li>
+          <li><strong>Underlying, Expiry Type &amp; Expiry Date:</strong> Pick an index or commodity (<em>NIFTY</em>, <em>SENSEX</em>, <em>CRUDEOIL</em>), toggle <strong>Weekly</strong> vs. <strong>Monthly</strong>, and select <strong>Upcoming (Each)</strong> or a specific expiry within 31 days.</li>
+          <li><strong>Option Type &amp; Min Volume:</strong> Filter by <strong>CE</strong>, <strong>PE</strong>, or <strong>CE + PE</strong>, and raise or lower <strong>Min Volume</strong> (defaults to <strong>1,000</strong> for NSE/BSE and <strong>1</strong> for Commodities).</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>3. Read the Recommendation Card</h3>
+        <ul>
+          <li><strong>Best Pick:</strong> Highlights the liquid strike that generates the highest total <strong>Max Profit</strong> within your entered margin.</li>
+          <li><strong>Best CE / Best PE:</strong> Displays the highest-profit liquid strike on the opposite side (CE if Best Pick is PE) within your entered margin.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>4. Table Shortcuts &amp; Live Indicators</h3>
+        <ul>
+          <li><strong>Hover Tooltips:</strong> Hover over <em>SPAN + Exposure / Lot</em> to view the exact <strong>SPAN + Exposure</strong> breakdown, or hover over <em>Sellable Lots</em> to view the <strong>Lot Size</strong> and total quantity.</li>
+          <li><strong>Sort &amp; Paging / Scroll Toggle:</strong> Click any column with a <strong>▽ / ▼</strong> triangle (<strong>Contract / Strike</strong>, <strong>Expiry Date</strong>, <strong>OTM %</strong>, or <strong>Max Profit (₹)</strong>) to sort, and switch between <strong>Paging</strong> and continuous <strong>Scroll</strong> in the bottom bar.</li>
+          <li><strong>Upcoming Expiries Strip:</strong> Row 1 shows NSE expiries followed by BSE expiries, and Row 2 shows Commodity expiries (amber = today/tomorrow, blue = within 7 days); click any pill to filter that expiry.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("error", function (e) {
+      var badge = document.getElementById("dataModeBadge");
+      if (badge) {
+        var file = e.filename ? e.filename.split("/").pop().split("?")[0] : "unknown";
+        badge.className = "badge warn-na";
+        badge.textContent = "JS ERROR (" + file + ":" + e.lineno + "): " + (e.message || "Check console");
+      }
+    });
+  </script>
+  <script src="./state.js?v=22"></script>
+  <script src="./filters.js?v=22"></script>
+  <script src="./renderer.js?v=22"></script>
+  <script src="./app.js?v=22"></script>
+</body>
+</html>

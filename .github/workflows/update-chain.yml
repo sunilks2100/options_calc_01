@@ -1,0 +1,54 @@
+name: Auto-Update OTM Option Scanner (Upstox)
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Bypass market-hours check (true/false)"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstox-data-updater
+  cancel-in-progress: false
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch Live Option Chains & Margins via Upstox
+        env:
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh }}
+        run: python fetch_upstox_chain.py
+
+      - name: Commit data.json and margin cache if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add data.json last_valid_margins.json
+          if ! git diff --staged --quiet; then
+            LAST_MSG=$(git log -1 --pretty=%B)
+            if [ "$LAST_MSG" = "chore: update Upstox option chain & margins" ]; then
+              git commit --amend -m "chore: update Upstox option chain & margins"
+              git push --force-with-lease origin main
+            else
+              git commit -m "chore: update Upstox option chain & margins"
+              git push origin main
+            fi
+          fi
